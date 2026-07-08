@@ -23,7 +23,7 @@ function initJoinButton() {
   if (!link) return;
 
   const serverName = 'D & GK Survival';
-  const address = '132.145.58.0:25565';
+  const address = 'survival.dgk.he4d.net';
 
   link.href = `minecraft://?addServer=${encodeURIComponent(serverName)}|${address}`;
 }
