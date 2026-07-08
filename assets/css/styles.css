@@ -1,0 +1,1119 @@
+/* =============================================================
+   D & GK Survival — landing page styles
+   Brutalist monochrome. Based on he4d_gaming_page aesthetic.
+   Anton for display only, Akzidenz Grotesk BE for everything else.
+   ============================================================= */
+
+/* ---------- 0. @font-face ---------- */
+@font-face {
+  font-family: 'Anton';
+  src: url('../fonts/Anton-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'AkzidenzGroteskBE';
+  src: url('../fonts/Berthold-Akzidenz-Grotesk-BE-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  --bg: #fff;
+  --text: #000;
+  --line: #000;
+  --shadow: rgba(0, 0, 0, 0.25);
+  --surface: rgba(0, 0, 0, 0.03);
+  --border: rgba(0, 0, 0, 0.15);
+  --border-strong: rgba(0, 0, 0, 0.3);
+  --fg-dim: rgba(0, 0, 0, 0.6);
+  --fg-muted: rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] {
+  --bg: #0a0a0a;
+  --text: #f0f0f0;
+  --line: #f0f0f0;
+  --shadow: rgba(0, 0, 0, 0.6);
+  --surface: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.15);
+  --border-strong: rgba(255, 255, 255, 0.3);
+  --fg-dim: rgba(240, 240, 240, 0.6);
+  --fg-muted: rgba(240, 240, 240, 0.35);
+}
+
+/* ---------- 2. Reset + base ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100vh;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'AkzidenzGroteskBE', 'Arial Narrow', Helvetica, sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+main {
+  width: 100%;
+  max-width: 920px;
+  text-align: center;
+  padding: 60px 24px 80px;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+a {
+  color: var(--text);
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+a:hover,
+a:focus-visible {
+  opacity: 0.6;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 1px solid var(--text);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 3. Hero ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero h1 {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(64px, 15vw, 126px);
+  letter-spacing: 0;
+  margin-bottom: -20px;
+  text-shadow: 1px 1px 1px var(--shadow);
+}
+
+.hero-subtitle {
+  font-family: 'AkzidenzGroteskBE', sans-serif;
+  font-size: 20px;
+  letter-spacing: 16px;
+  margin-right: -16px;
+  text-transform: uppercase;
+  color: var(--text);
+  text-shadow: 1px 1px 1px var(--shadow);
+}
+
+/* ---------- 4. Divider line ---------- */
+.divider {
+  width: 90%;
+  height: 2px;
+  background-color: var(--line);
+  box-shadow: 1px 1px 1px var(--shadow);
+  margin: 16px 0;
+}
+
+/* ---------- 5. Typing tagline ---------- */
+.typing-tagline {
+  font-family: 'AkzidenzGroteskBE', sans-serif;
+  font-size: 14px;
+  letter-spacing: 5px;
+  margin-top: 8px;
+  color: var(--text);
+}
+
+.typing-cursor {
+  animation: blink 0.7s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ---------- 6. Status widget ---------- */
+.status-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  color: var(--fg-dim);
+  margin-top: 8px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--fg-muted);
+  transition: background-color 0.3s;
+}
+
+.status-dot.loading {
+  animation: status-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  0%, 100% { background-color: var(--fg-muted); }
+  50% { background-color: var(--fg-dim); }
+}
+
+.status-dot.online {
+  background-color: var(--text);
+  animation: none;
+}
+
+.status-dot.offline {
+  background-color: var(--text);
+  border: 1px solid var(--text);
+  animation: none;
+}
+
+.status-text {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 7. Hero actions: join + map ---------- */
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  width: 100%;
+  max-width: 480px;
+}
+
+.join-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 16px 24px;
+  font-family: 'AkzidenzGroteskBE', sans-serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--text);
+  border: 1px solid var(--text);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  text-decoration: none;
+}
+
+.join-button:hover {
+  color: var(--text);
+  background: var(--bg);
+}
+
+.join-button:active {
+  opacity: 0.8;
+}
+
+.join-button-label {
+  display: inline-block;
+}
+
+.join-hint {
+  color: var(--fg-dim);
+  font-size: 13px;
+}
+
+.join-fallback {
+  color: var(--fg-muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* Map button — secondary */
+.map-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px 16px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+
+.map-button:hover,
+.map-button:focus-visible {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--fg-muted);
+  border: 1px solid var(--border);
+}
+
+/* ---------- 8. Address chip ---------- */
+.server-address {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.server-address .label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--fg-muted);
+}
+
+.address-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 10px 16px;
+  font: inherit;
+  font-family: 'AkzidenzGroteskBE', monospace;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.address-chip code {
+  font-size: 14px;
+  color: var(--text);
+  letter-spacing: 1px;
+}
+
+.address-chip .copy-icon,
+.address-chip .copy-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fg-dim);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.address-chip:hover,
+.address-chip:focus-visible {
+  border-color: var(--text);
+}
+
+.address-chip:active {
+  opacity: 0.8;
+}
+
+.address-chip.is-copied {
+  border-color: var(--text);
+}
+
+.address-chip.is-copied .copy-icon,
+.address-chip.is-copied .copy-label {
+  color: var(--text);
+}
+
+.address-hint {
+  color: var(--fg-muted);
+  font-size: 12px;
+}
+
+.copy-confirmation {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 9. Section titles ---------- */
+.section-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 36px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  color: var(--text);
+  text-shadow: 1px 1px 1px var(--shadow);
+}
+
+.section-desc {
+  margin: 0 0 16px;
+  text-align: center;
+  color: var(--fg-dim);
+  font-size: 13px;
+}
+
+/* ---------- 10. Install steps ---------- */
+.install-steps {
+  margin: 56px auto 0;
+  max-width: 640px;
+  text-align: left;
+}
+
+.install-steps .section-title {
+  text-align: center;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.step-number {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  font-family: 'Anton', sans-serif;
+  font-size: 18px;
+  color: var(--bg);
+  background: var(--text);
+}
+
+.step-body {
+  text-align: left;
+}
+
+.step-title {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.step-desc {
+  color: var(--fg-dim);
+  font-size: 13px;
+}
+
+/* ---------- 11. Cards (mod list) ---------- */
+.links {
+  display: grid;
+  gap: 16px;
+  text-align: left;
+  margin-top: 40px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 18px;
+  line-height: 1.5;
+  transition: border-color 0.15s ease;
+}
+
+.card:hover {
+  border-color: var(--border-strong);
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.card p {
+  margin: 8px 0;
+  color: var(--fg-dim);
+  font-size: 13px;
+}
+
+.card-cta {
+  margin-top: 12px !important;
+}
+
+.card-cta a {
+  font-weight: bold;
+}
+
+.mods-updated {
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+
+.mods-updated .mods-updated-value {
+  color: var(--fg-dim);
+  font-weight: 500;
+}
+
+.mods-list {
+  margin-top: 8px;
+  display: grid;
+  gap: 6px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.mods-list:empty {
+  display: none;
+}
+
+.mod-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.mod-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mod-name a {
+  color: var(--text);
+}
+
+.mod-name a:hover {
+  opacity: 0.6;
+}
+
+.mod-meta {
+  flex: 0 0 auto;
+  color: var(--fg-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mod-skeleton {
+  height: 38px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+.mods-empty {
+  margin: 8px 0;
+  color: var(--fg-muted);
+  font-size: 13px;
+}
+
+.mods-error {
+  margin: 8px 0;
+  color: var(--fg-dim);
+  font-size: 13px;
+  text-decoration: underline;
+}
+
+.retry-button {
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.retry-button:hover,
+.retry-button:focus-visible {
+  border-color: var(--text);
+}
+
+.retry-button:active {
+  opacity: 0.8;
+}
+
+/* ---------- 12. Rules ---------- */
+.rules {
+  margin-top: 48px;
+  text-align: left;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.rules .section-title {
+  text-align: center;
+}
+
+.rules-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.rules-list li {
+  position: relative;
+  padding: 10px 14px 10px 36px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--fg-dim);
+  font-size: 13px;
+}
+
+.rules-list li::before {
+  content: "\25A0";
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text);
+  font-size: 8px;
+}
+
+.rules-list strong {
+  color: var(--text);
+}
+
+/* ---------- 13. Footer note ---------- */
+.note {
+  margin-top: 36px;
+  font-size: 12px;
+  color: var(--fg-muted);
+  font-style: italic;
+}
+
+/* ---------- 14. Mobile polish ---------- */
+@media (max-width: 480px) {
+  main {
+    padding: 40px 16px 60px;
+  }
+
+  .hero h1 {
+    font-size: clamp(48px, 12vw, 80px);
+    margin-bottom: -12px;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+    letter-spacing: 12px;
+    margin-right: -12px;
+  }
+
+  .join-button {
+    padding: 14px 20px;
+  }
+
+  .address-chip {
+    font-size: 13px;
+    padding: 8px 10px 8px 14px;
+  }
+
+  .address-chip code {
+    font-size: 13px;
+  }
+
+  .step {
+    padding: 12px 14px;
+  }
+
+  .powered-by {
+    font-size: 10px;
+    bottom: 12px;
+    right: 12px;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- 15. Notice (mods required) ---------- */
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  max-width: 640px;
+  padding: 12px 16px;
+  margin-top: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--fg-dim);
+  font-size: 13px;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.notice:empty {
+  display: none;
+}
+
+.notice strong {
+  flex: 0 0 auto;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 11px;
+  padding-right: 12px;
+  border-right: 1px solid var(--border);
+  font-weight: bold;
+}
+
+/* ---------- 16. Connect / Server list ---------- */
+.connect {
+  margin: 56px auto 0;
+  max-width: 640px;
+  text-align: left;
+}
+
+.connect .section-title {
+  text-align: center;
+}
+
+.server-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.server-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.server-row__name {
+  flex: 0 0 auto;
+  font-weight: bold;
+  font-size: 12px;
+  color: var(--text);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  min-width: 96px;
+}
+
+.server-row__address {
+  flex: 1 1 auto;
+  font-family: 'AkzidenzGroteskBE', monospace;
+  font-size: 14px;
+  color: var(--fg-dim);
+}
+
+.server-row--planned {
+  opacity: 0.4;
+}
+
+.server-row__badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+}
+
+@media (max-width: 480px) {
+  .server-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .server-row__address {
+    width: 100%;
+    flex-basis: 100%;
+  }
+}
+
+/* ---------- 17. Releases section ---------- */
+.releases {
+  margin: 56px auto 0;
+  max-width: 720px;
+  text-align: left;
+}
+
+.releases .section-title {
+  text-align: center;
+}
+
+.releases-list {
+  display: grid;
+  gap: 14px;
+}
+
+.release-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 18px;
+  transition: border-color 0.15s ease;
+}
+
+.release-card:hover {
+  border-color: var(--border-strong);
+}
+
+.release-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.release-card__title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.release-card__title {
+  font-size: 14px;
+  font-weight: bold;
+  margin: 0;
+  color: var(--text);
+}
+
+.release-card__tag {
+  font-family: 'AkzidenzGroteskBE', monospace;
+  font-size: 11px;
+  color: var(--fg-dim);
+  padding: 2px 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.release-card__date {
+  flex: 0 0 auto;
+  color: var(--fg-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.release-card__desc {
+  margin: 8px 0;
+  color: var(--fg-dim);
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+
+.release-card__assets {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.release-card .asset {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.release-card .asset a {
+  flex: 1 1 auto;
+  font-family: 'AkzidenzGroteskBE', monospace;
+  font-size: 12px;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.release-card .asset a:hover {
+  opacity: 0.6;
+}
+
+.asset__type {
+  flex: 0 0 auto;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+}
+
+.release-skeleton {
+  height: 100px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.releases-empty,
+.news-empty {
+  margin: 12px 0;
+  color: var(--fg-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.releases-error,
+.news-error {
+  margin: 12px 0;
+  color: var(--fg-dim);
+  font-size: 13px;
+}
+
+/* ---------- 18. News section ---------- */
+.news {
+  margin: 56px auto 0;
+  max-width: 720px;
+  text-align: left;
+}
+
+.news .section-title {
+  text-align: center;
+}
+
+.news-list {
+  display: grid;
+  gap: 14px;
+}
+
+.news-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 18px;
+  transition: border-color 0.15s ease;
+}
+
+.news-card:hover {
+  border-color: var(--border-strong);
+}
+
+.news-card--hidden {
+  display: none;
+}
+
+.news-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.news-card__title {
+  font-size: 14px;
+  font-weight: bold;
+  margin: 0;
+  color: var(--text);
+}
+
+.news-card__date {
+  color: var(--fg-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.news-card__body {
+  color: var(--fg-dim);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.news-card__body p:first-child {
+  margin-top: 0;
+}
+
+.news-card__body p:last-child {
+  margin-bottom: 0;
+}
+
+.news-card__body h1,
+.news-card__body h2,
+.news-card__body h3 {
+  margin-top: 16px;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.news-card__body code {
+  background: var(--bg);
+  padding: 2px 6px;
+  font-size: 0.9em;
+}
+
+.news-card__body a {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.news-card__body a:hover {
+  opacity: 0.6;
+}
+
+.news__expand {
+  display: block;
+  margin: 8px auto 0;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.news__expand:hover,
+.news__expand:focus-visible {
+  border-color: var(--text);
+}
+
+.news__expand:active {
+  opacity: 0.8;
+}
+
+.news-skeleton {
+  height: 80px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+/* ---------- 19. Powered by watermark ---------- */
+.powered-by {
+  position: fixed;
+  bottom: 16px;
+  right: 20px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  text-decoration: none;
+  padding: 6px 10px;
+  border: none;
+  background: transparent;
+  z-index: 50;
+  transition: color 0.15s ease;
+}
+
+.powered-by:hover,
+.powered-by:focus-visible {
+  color: var(--fg-dim);
+}
+
+.powered-by .he4d-brand {
+  font-family: 'Anton', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+/* ---------- 20. Theme toggle ---------- */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  font-size: 24px;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 50;
+  opacity: 0.6;
+  transition: opacity 0.15s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  opacity: 1;
+}
+
+@media (max-width: 480px) {
+  .theme-toggle {
+    top: 12px;
+    right: 12px;
+    font-size: 20px;
+  }
+}
