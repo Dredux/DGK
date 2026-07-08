@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dgk-minecraft",
+  "compatibility_date": "2026-07-08",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": ".",
+    "exclude": [
+      "mods/**",
+      "scripts/**",
+      ".gitlab-ci.yml"
+    ]
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
+  ]
+}
