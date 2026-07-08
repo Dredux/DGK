@@ -3,7 +3,7 @@
 // This file is a build-time helper, not part of the deployed site —
 // keep it next to the image, but it doesn't ship to Cloudflare Pages.
 //
-// Run:  node assets/img/generate-og.js
+// Run:  node scripts/generate-og.js
 //
 // PNG byte layout is written by hand: signature + IHDR + IDAT (zlib
 // deflate of raw RGBA scanlines with the standard PNG filter byte 0)
@@ -18,7 +18,7 @@ const zlib = require('node:zlib');
 
 const W = 1200;
 const H = 630;
-const OUT = path.resolve(__dirname, 'og-image.png');
+const OUT = path.resolve(__dirname, '..', 'assets', 'img', 'og-image.png');
 
 // ----- 5x7 bitmap font (only the glyphs we need) -----
 // Each glyph is 7 rows of 5 bits, MSB = leftmost pixel.

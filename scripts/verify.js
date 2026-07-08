@@ -30,7 +30,7 @@ ok('og:image meta',                  /<meta\s+property="og:image"/.test(html));
 ok('og:type meta',                   /<meta\s+property="og:type"/.test(html));
 ok('preconnect mcsrvstat',           /<link[^>]+preconnect[^>]+api\.mcsrvstat\.us/.test(html));
 ok('preconnect gitlab',              /<link[^>]+preconnect[^>]+gitlab\.com/.test(html));
-ok('favicon link',                   /<link[^>]+rel="icon"[^>]+favicon\.svg/.test(html));
+ok('favicon link',                   /<link[^>]+rel="icon"[^>]+favicon\.ico/.test(html));
 ok('module script tag',              /<script\s+type="module"[^>]+assets\/js\/main\.js/.test(html));
 ok('NO <style> tags',                (html.match(/<style\b/g) || []).length === 0);
 ok('NO style=" attributes',          (html.match(/\sstyle="/g) || []).length === 0);
@@ -95,7 +95,7 @@ ok('imports status.js',              /import\s+\{[^}]*startStatusPolling[^}]*\}\
 ok('imports address.js',             /import\s+\{[^}]*initAddressChip[^}]*\}\s+from\s+['"]\.\/address\.js['"]/.test(main));
 ok('imports mods.js',                /import\s+\{[^}]*initModsList[^}]*\}\s+from\s+['"]\.\/mods\.js['"]/.test(main));
 ok('minecraft:// URI builder',       /minecraft:\/\/\?addServer=/.test(main));
-ok('encodeURIComponent for name',    /encodeURIComponent\(serverName\)/.test(main));
+ok('encodeURIComponent for name',    /encodeURIComponent\(server\.name\)/.test(main));
 ok('DOMContentLoaded gate',          /DOMContentLoaded/.test(main));
 ok('NO innerHTML in main.js',        !/innerHTML/.test(main));
 
@@ -136,7 +136,7 @@ ok('Referrer-Policy',                /Referrer-Policy:/.test(headers));
 ok('asset cache rule',               /\/assets\/\*\s*[\s\S]*Cache-Control:\s*public/.test(headers));
 
 console.log('\n--- assets/img ---');
-ok('favicon.svg exists',             fs.existsSync(path.join(root, 'assets/img/favicon.svg')));
+ok('favicon.ico exists',             fs.existsSync(path.join(root, 'assets/img/favicon.ico')));
 ok('og-image.png exists',            fs.existsSync(path.join(root, 'assets/img/og-image.png')));
 const ogStat = fs.statSync(path.join(root, 'assets/img/og-image.png'));
 ok('og-image.png size > 10 KB',      ogStat.size > 10_000);

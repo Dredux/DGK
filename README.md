@@ -45,7 +45,8 @@ Dark/light theme toggle with localStorage persistence.
     │   ├── theme.js    # dark/light theme toggle
     │   └── typing.js   # typing tagline animation
     └── img/
-        ├── favicon.svg
+        ├── favicon.ico
+        ├── favicon_dark.ico
         └── og-image.png  # 1200×630 social preview
 ```
 
@@ -129,26 +130,28 @@ The page reads three data sources from a single GitLab repo:
    - Or find it in the GitLab API: `curl https://gitlab.com/api/v4/projects?search=dgk-modpack`
 
 4. **Update the landing page**:
-   - In `index.html`, find line 40:
+   - In `index.html`, find the meta tag:
      ```html
-     <meta name="gitlab-project" content="OWNER%2FREPO" />
+     <meta name="gitlab-project" content="YOUR_URL_ENCODED_PROJECT" />
      ```
-   - Replace `OWNER%2FREPO` with your URL-encoded project (e.g., `he4d%2Fdgk-modpack`)
+   - Replace the content with your URL-encoded project (e.g., `he4d%2Fdgk-modpack`)
    - Commit and push → Cloudflare Pages redeploys automatically
 
-The page will work (releases / news / mods sections show an error +
-retry button) even if the placeholder is left in place, so it's safe
-to ship a first deploy before this step is done.
+#### CI/CD (no extra setup needed)
 
-#### GitLab Personal Access Token (optional)
+The `.gitlab-ci.yml` in the repo handles release packaging automatically.
+When you push a version tag (`git tag v1.X && git push --tags`), CI:
 
-For programmatic access (CI/CD, scripts), create a Personal Access Token:
+1. Zips the `mods/` folder
+2. Uploads the ZIP as a project attachment
+3. Creates a GitLab Release with the ZIP as a download link
 
-1. Go to https://gitlab.com/-/user_settings/personal_access_tokens
-2. Create token with scopes:
-   - `read_repository` (for reading mods/releases)
-   - `write_repository` (for pushing mods, creating releases)
-3. Store securely — never commit to the repo
+This uses GitLab's built-in `CI_JOB_TOKEN` — no Personal Access Token or
+CI variables to configure. It works out of the box.
+
+> **Note**: The CI runner needs to be enabled for your project. For
+> GitLab.com repos it's enabled by default. For self-hosted instances,
+> go to Settings → CI/CD → Runners and ensure a runner is available.
 
 #### GitLab instance URL
 
@@ -179,16 +182,16 @@ git push
 
 The page picks up the new file on next load — no rebuild, no code change.
 
-### Publishing a new release (your friend)
+### Publishing a new release
+
+Push a version tag — CI handles the rest:
 
 ```bash
-cd dgk-modpack
-zip -r dgk-modpack.zip mods/
-glab release create v1.3 ./dgk-modpack.zip \
-  --title "Modpack v1.3" \
-  --notes "Added new-mod, removed obsolete-mod. Requires NeoForge 47.x+."
+git tag v1.3
+git push --tags
 ```
 
+CI will zip `mods/` and create a GitLab Release with the ZIP attached.
 The release shows up in the page's Releases section on next refresh.
 
 ### Posting a news entry (your friend)

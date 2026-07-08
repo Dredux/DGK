@@ -2,7 +2,8 @@
 //
 // Reads initial theme from localStorage; falls back to
 // prefers-color-scheme media query. Toggling writes to localStorage,
-// flips data-theme on <html>, and swaps the theme toggle icon.
+// flips data-theme on <html>, swaps the theme toggle icon, and
+// swaps the favicon between light/dark variants.
 
 const STORAGE_KEY = 'dgk-theme';
 
@@ -23,10 +24,17 @@ function updateToggleIcon(theme) {
   }
 }
 
+function updateFavicon(theme) {
+  const link = document.getElementById('favicon');
+  if (!link) return;
+  link.href = theme === 'dark' ? 'assets/img/favicon_dark.ico' : 'assets/img/favicon.ico';
+}
+
 export function initThemeToggle() {
   const theme = getPreferredTheme();
   document.documentElement.setAttribute('data-theme', theme);
   updateToggleIcon(theme);
+  updateFavicon(theme);
 
   const btn = document.getElementById('theme-toggle');
   if (!btn) return;
@@ -37,5 +45,6 @@ export function initThemeToggle() {
     document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem(STORAGE_KEY, next);
     updateToggleIcon(next);
+    updateFavicon(next);
   });
 }
