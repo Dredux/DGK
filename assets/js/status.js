@@ -1,0 +1,70 @@
+// status.js — server status widget (mcsrvstat.us).
+//
+// Behavior:
+//   - On load and every STATUS_REFRESH_MS, fetch the server status.
+//   - AbortController enforces a STATUS_TIMEOUT_MS ceiling on each fetch.
+//   - The dot is the source of truth for state:
+//       .loading  → grey, pulsing (CSS keyframes), shown until first response
+//       .online   → green, fixed
+//       .offline  → red, fixed
+//       (no class)→ grey, fixed (used on error: API unreachable / timeout)
+//   - All dynamic text is written via textContent / DOM nodes — never
+//     innerHTML — so a hostile API payload can't inject markup.
+//   - The container has role="status" + aria-live="polite" + aria-atomic="true"
+//     in the HTML, so screen readers announce changes as a whole.
+
+const SERVER_IP = '132.145.58.0';
+const STATUS_TIMEOUT_MS = 5000;
+const STATUS_REFRESH_MS = 60_000;
+
+function buildPlayerText(textEl, online, max) {
+  textEl.textContent = '';
+  const prefix = document.createTextNode('Servidor Online | Jugadores: ');
+  const strong = document.createElement('strong');
+  strong.textContent = `${online}/${max}`;
+  textEl.appendChild(prefix);
+  textEl.appendChild(strong);
+}
+
+export function checkServerStatus() {
+  const dot = document.getElementById('status-dot');
+  const text = document.getElementById('status-text');
+  if (!dot || !text) return;
+
+  dot.className = 'status-dot loading';
+  text.textContent = 'Comprobando servidor...';
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), STATUS_TIMEOUT_MS);
+
+  fetch(`https://api.mcsrvstat.us/2/${SERVER_IP}`, { signal: controller.signal })
+    .then(response => {
+      clearTimeout(timeoutId);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    })
+    .then(data => {
+      if (data && data.online) {
+        dot.className = 'status-dot online';
+        const players = data.players || {};
+        const online = players.online ?? '?';
+        const max = players.max ?? '?';
+        buildPlayerText(text, online, max);
+      } else {
+        dot.className = 'status-dot offline';
+        text.textContent = 'Servidor Offline';
+      }
+    })
+    .catch(err => {
+      clearTimeout(timeoutId);
+      // AbortError fires when our 5s timeout elapses — same UX as any other failure.
+      console.warn('mcsrvstat.us fetch failed:', err && err.message);
+      dot.className = 'status-dot';
+      text.textContent = 'No se pudo obtener el estado';
+    });
+}
+
+export function startStatusPolling() {
+  checkServerStatus();
+  setInterval(checkServerStatus, STATUS_REFRESH_MS);
+}

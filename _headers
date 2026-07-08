@@ -1,0 +1,29 @@
+# Cloudflare Pages headers.
+# Reference: https://developers.cloudflare.com/pages/configuration/headers/
+
+# Whole-site defaults
+/*
+  # Content Security Policy — strict, allowlist-based.
+  # - default-src 'self': no inline scripts, no eval, no remote scripts.
+  #   Exception: marked.js loaded from jsDelivr CDN. If you self-host
+  #   marked.js in assets/js/vendor/, remove the jsdelivr entry from script-src.
+  # - script-src 'self' https://cdn.jsdelivr.net: page scripts + marked.js CDN.
+  # - style-src 'self' 'unsafe-inline': the page uses an external stylesheet;
+  #   'unsafe-inline' is a safety net for any future inline style attributes.
+  # - img-src 'self' data:: all images live under /assets/img; data: covers
+  #   any inline SVG/data-URI fallbacks.
+  # - connect-src 'self' + the two APIs the page calls: mcsrvstat.us for
+  #   server status, gitlab.com for releases + mods + news.
+  # - form-action 'self': no form submissions to external origins.
+  # - frame-ancestors 'none': no embedding (clickjacking defence).
+  # - base-uri 'self': prevents <base href> injection.
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://api.mcsrvstat.us https://gitlab.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+# Cache hashed/static assets aggressively. index.html is intentionally NOT
+# covered here, so the default (no Cache-Control) lets Cloudflare revalidate
+# the page on every visit — fine for a tiny static landing page.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
