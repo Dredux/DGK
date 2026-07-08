@@ -20,12 +20,20 @@ export const SERVERS = [
   // { name: 'Vanilla',  address: 'vanilla.dgk.he4d.net',  mode: 'planned' },
 ];
 
+let selectedServerIndex = 0;
+
+export function getSelectedServer() {
+  return SERVERS[selectedServerIndex] || SERVERS[0];
+}
+
 export function renderServers(container) {
   if (!container) return;
-  const rows = SERVERS.map(s => {
+  const rows = SERVERS.map((s, i) => {
     const isPlanned = s.mode === 'planned';
+    const isSelected = i === selectedServerIndex;
     return `
-      <li class="server-row${isPlanned ? ' server-row--planned' : ''}">
+      <li class="server-row${isPlanned ? ' server-row--planned' : ''}${isSelected ? ' server-row--selected' : ''}"
+          data-index="${i}" ${isPlanned ? 'aria-disabled="true"' : 'role="button" tabindex="0"'}>
         <span class="server-row__name">${escapeHtml(s.name)}</span>
         <code class="server-row__address">${escapeHtml(s.address)}</code>
         ${isPlanned ? '<span class="server-row__badge">Pronto</span>' : ''}
@@ -33,6 +41,30 @@ export function renderServers(container) {
     `;
   }).join('');
   container.innerHTML = `<ul class="server-list">${rows}</ul>`;
+
+  // Add click handlers for selectable rows
+  container.querySelectorAll('.server-row:not(.server-row--planned)').forEach(row => {
+    row.addEventListener('click', () => {
+      const index = parseInt(row.dataset.index, 10);
+      if (!isNaN(index) && index !== selectedServerIndex) {
+        selectedServerIndex = index;
+        updateSelection(container);
+      }
+    });
+    row.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        row.click();
+      }
+    });
+  });
+}
+
+function updateSelection(container) {
+  container.querySelectorAll('.server-row').forEach(row => {
+    const index = parseInt(row.dataset.index, 10);
+    row.classList.toggle('server-row--selected', index === selectedServerIndex);
+  });
 }
 
 function escapeHtml(s) {

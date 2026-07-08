@@ -9,7 +9,7 @@ import { initAddressChip } from './address.js';
 import { initModsList } from './mods.js';
 import { initReleases } from './releases.js';
 import { initNews } from './news.js';
-import { renderServers } from './servers.js';
+import { renderServers, getSelectedServer } from './servers.js';
 import { initThemeToggle } from './theme.js';
 import { initTypingTagline } from './typing.js';
 
@@ -22,10 +22,15 @@ function initJoinButton() {
   const link = document.getElementById('join-server');
   if (!link) return;
 
-  const serverName = 'D & GK Survival';
-  const address = '132.145.58.0:25565';
-
-  link.href = `minecraft://?addServer=${encodeURIComponent(serverName)}|${address}`;
+  // Update join button href when clicked, using the currently selected server
+  link.addEventListener('click', (e) => {
+    const server = getSelectedServer();
+    if (server && server.mode === 'live') {
+      link.href = `minecraft://?addServer=${encodeURIComponent(server.name)}|${server.address}`;
+    } else {
+      e.preventDefault();
+    }
+  });
 }
 
 function initServerList() {

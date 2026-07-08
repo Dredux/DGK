@@ -13,7 +13,7 @@
 //   - The container has role="status" + aria-live="polite" + aria-atomic="true"
 //     in the HTML, so screen readers announce changes as a whole.
 
-const SERVER_IP = '132.145.58.0';
+const SERVER_IP = 'survival.dgk.he4d.net';
 const STATUS_TIMEOUT_MS = 5000;
 const STATUS_REFRESH_MS = 60_000;
 

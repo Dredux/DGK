@@ -783,6 +783,20 @@ button:focus-visible {
   opacity: 0.4;
 }
 
+.server-row:not(.server-row--planned) {
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.server-row:not(.server-row--planned):hover {
+  border-color: var(--text);
+}
+
+.server-row--selected {
+  border-color: var(--text);
+  border-width: 2px;
+}
+
 .server-row__badge {
   flex: 0 0 auto;
   display: inline-flex;
