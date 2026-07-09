@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>DGK — 404</title>
+    <link rel="canonical" href="https://dgk.he4d.net/" />
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" id="favicon" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script>
+      (function() {
+        var stored = localStorage.getItem('dgk-theme');
+        var theme = (stored === 'light' || stored === 'dark') ? stored
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+    <style>
+      .error-page {
+        min-height: 100vh;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        padding: 40px 20px;
+        font-family: 'AkzidenzGroteskBE', system-ui, sans-serif;
+      }
+      .error-page h1 {
+        font-family: 'Anton', sans-serif;
+        font-size: clamp(4rem, 12vw, 8rem);
+        margin: 0;
+        line-height: 1;
+      }
+      .error-page p {
+        margin: 16px 0 32px;
+        color: var(--fg-dim);
+      }
+      .error-page a {
+        color: var(--text);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="error-page">
+      <h1>404</h1>
+      <p>Esta página no existe.</p>
+      <a href="/">Volver al inicio</a>
+    </div>
+  </body>
+</html>

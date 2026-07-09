@@ -14,13 +14,29 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://dgk.he4d.net/" />
+    <meta property="og:image:alt" content="D & GK Minecraft Survival Server" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="D & GK Survival Server" />
+    <meta name="twitter:image" content="https://dgk.he4d.net/assets/img/og-image.png" />
 
     <!-- Preconnect to data-source origins (DNS + TLS warm-up) -->
     <link rel="preconnect" href="https://api.mcsrvstat.us" />
     <link rel="preconnect" href="https://gitlab.com" />
 
+    <link rel="canonical" href="https://dgk.he4d.net/" />
     <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" id="favicon" />
     <link rel="stylesheet" href="assets/css/styles.css" />
+    <script>
+      // Prevent FOUC: set theme before first paint
+      (function() {
+        var stored = localStorage.getItem('dgk-theme');
+        var theme = (stored === 'light' || stored === 'dark') ? stored
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
 
     <title>DGK — Minecraft Server</title>
 
@@ -31,6 +47,7 @@
     <meta name="gitlab-project" content="he4d_crew%2Fdgk_minecraft" />
   </head>
   <body>
+    <noscript><p class="noscript-msg">Habilita JavaScript para ver el estado del servidor y las novedades.</p></noscript>
     <main>
       <!-- ============================================================
            HERO — title, status widget, join button, address chip.
@@ -83,7 +100,7 @@
 
         <div class="server-address">
           <span class="label">IP del Servidor</span>
-          <button class="address-chip" id="copy-address" type="button">
+          <button class="address-chip" id="copy-address" type="button" aria-label="Copiar dirección del servidor al portapapeles">
             <code id="address-value">survival.dgk.he4d.net</code>
             <span class="copy-icon" aria-hidden="true">COPY</span>
             <span class="copy-label">Copiar</span>

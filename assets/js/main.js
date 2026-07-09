@@ -21,6 +21,12 @@ function updateAddressChip(server) {
   if (code) code.textContent = server.address;
 }
 
+function updateNotice(server) {
+  const notice = document.querySelector('.notice');
+  if (!notice) return;
+  notice.textContent = server.notice || '';
+}
+
 function updateInstallSteps(server) {
   const stepsSection = document.querySelector('.install-steps');
   if (!stepsSection) return;
@@ -80,6 +86,9 @@ function initServerList() {
   renderServers(container);
 }
 
+let modsInitialized = false;
+let releasesInitialized = false;
+
 function applyServerConfig(server) {
   // Update status polling to new server address
   startStatusPolling(server.address);
@@ -89,6 +98,12 @@ function applyServerConfig(server) {
   setModsVisible(isModded);
   setReleasesVisible(isModded);
 
+  // Lazy-init mods and releases only when first needed (modded server)
+  if (isModded) {
+    if (!modsInitialized) { initModsList(); modsInitialized = true; }
+    if (!releasesInitialized) { initReleases(); releasesInitialized = true; }
+  }
+
   // Update typing taglines
   updateTypingTaglines(server.type);
 
@@ -97,6 +112,9 @@ function applyServerConfig(server) {
 
   // Update install steps
   updateInstallSteps(server);
+
+  // Update notice
+  updateNotice(server);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -107,8 +125,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initJoinButton();
   initServerList();
   initAddressChip();
-  initReleases();
-  initModsList();
   initNews();
 
   // Apply initial server config and start polling

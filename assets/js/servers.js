@@ -7,6 +7,7 @@
 //   address: hostname the player adds in Minecraft
 //   mode:    'live' shows normally; 'planned' shows muted with a "Pronto" badge
 //   type:    'modded' shows mods + CurseForge steps; 'vanilla' hides them
+//   notice:  optional message shown in the hero notice area (e.g. maintenance)
 //
 // To add a new mode (e.g. Hardcore):
 //   1. Create the SRV record on Cloudflare DNS:

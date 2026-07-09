@@ -3,6 +3,8 @@
 // Behavior:
 //   - On load and every STATUS_REFRESH_MS, fetch the server status.
 //   - AbortController enforces a STATUS_TIMEOUT_MS ceiling on each fetch.
+//   - Previous in-flight requests are aborted when a new one starts
+//     (prevents stale data from winning on rapid server switches).
 //   - The dot is the source of truth for state:
 //       .loading  → grey, pulsing (CSS keyframes), shown until first response
 //       .online   → green, fixed
@@ -20,6 +22,7 @@ const STATUS_REFRESH_MS = 60_000;
 
 let currentAddress = null;
 let refreshTimer = null;
+let activeController = null;
 
 function buildPlayerText(textEl, online, max) {
   textEl.textContent = '';
@@ -38,10 +41,14 @@ export function checkServerStatus(address) {
   const text = document.getElementById('status-text');
   if (!dot || !text) return;
 
+  // Abort previous in-flight request
+  if (activeController) activeController.abort();
+  activeController = new AbortController();
+  const controller = activeController;
+
   dot.className = 'status-dot loading';
   text.textContent = 'Comprobando servidor...';
 
-  const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), STATUS_TIMEOUT_MS);
 
   fetch(`https://api.mcsrvstat.us/2/${currentAddress}`, { signal: controller.signal })
@@ -51,6 +58,9 @@ export function checkServerStatus(address) {
       return response.json();
     })
     .then(data => {
+      // Skip if this was aborted (a newer request is in flight)
+      if (controller.signal.aborted) return;
+
       if (data && data.online) {
         dot.className = 'status-dot online';
         const players = data.players || {};
@@ -64,6 +74,7 @@ export function checkServerStatus(address) {
     })
     .catch(err => {
       clearTimeout(timeoutId);
+      if (err.name === 'AbortError') return; // intentional abort, not an error
       console.warn('mcsrvstat.us fetch failed:', err && err.message);
       dot.className = 'status-dot';
       text.textContent = 'No se pudo obtener el estado';

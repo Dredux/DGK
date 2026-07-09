@@ -45,6 +45,12 @@
 }
 
 /* ---------- 2. Reset + base ---------- */
+.noscript-msg {
+  text-align: center;
+  padding: 40px;
+  font-family: system-ui, sans-serif;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -198,12 +204,12 @@ button:focus-visible {
 }
 
 .status-dot.offline {
-  background-color: var(--text);
-  border: 1px solid var(--text);
+  background-color: var(--bg);
+  border: 2px solid var(--text);
   animation: none;
 }
 
-.status-text {
+#status-text {
   font-variant-numeric: tabular-nums;
 }
 
