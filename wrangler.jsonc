@@ -5,13 +5,11 @@
   "observability": {
     "enabled": true
   },
+  "build": {
+    "command": "rm -rf dist && mkdir dist && cp -r index.html _headers assets dist/"
+  },
   "assets": {
-    "directory": ".",
-    "exclude": [
-      "mods/**",
-      "scripts/**",
-      ".gitlab-ci.yml"
-    ]
+    "directory": "dist"
   },
   "compatibility_flags": [
     "nodejs_compat"
