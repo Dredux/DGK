@@ -1,22 +1,43 @@
 // typing.js — typing tagline animation.
 //
-// Cycles through TAGLINES, typing each character then erasing,
-// with a pause between each word. Restarts after CYCLE_MS.
+// Cycles through taglines, typing each character then erasing,
+// with a pause between each word. Taglines update when the
+// selected server changes.
 
-const TAGLINES = ['SURVIVAL.DGK.HE4D.NET'];
 const TYPE_SPEED_MS = 80;
 const ERASE_SPEED_MS = 40;
 const PAUSE_MS = 3000;
-const CYCLE_MS = 10_000;
 
-function typeLoop(el) {
+let currentTaglines = [];
+let activeTimer = null;
+
+const TAGLINES_BY_TYPE = {
+  modded: [
+    'SURVIVAL.DGK.HE4D.NET',
+    'MODDED · NEOFORGE 1.21.1',
+    'D & GK CUSTOM SERVER',
+  ],
+  vanilla: [
+    'VANILLA.DGK.HE4D.NET',
+    'VANILLA · 1.21.1',
+    'D & GK PURE SURVIVAL',
+  ],
+};
+
+function stopLoop() {
+  if (activeTimer) {
+    clearTimeout(activeTimer);
+    activeTimer = null;
+  }
+}
+
+function typeLoop(el, taglines) {
   let lineIdx = 0;
   let charIdx = 0;
   let erasing = false;
-  let timer = null;
 
   function tick() {
-    const line = TAGLINES[lineIdx];
+    const line = taglines[lineIdx];
 
     if (!erasing) {
       charIdx++;
@@ -24,29 +45,46 @@ function typeLoop(el) {
 
       if (charIdx === line.length) {
         erasing = true;
-        timer = setTimeout(tick, PAUSE_MS);
+        activeTimer = setTimeout(tick, PAUSE_MS);
         return;
       }
-      timer = setTimeout(tick, TYPE_SPEED_MS);
+      activeTimer = setTimeout(tick, TYPE_SPEED_MS);
     } else {
       charIdx--;
       el.textContent = line.slice(0, charIdx);
 
       if (charIdx === 0) {
         erasing = false;
-        lineIdx = (lineIdx + 1) % TAGLINES.length;
-        timer = setTimeout(tick, TYPE_SPEED_MS);
+        lineIdx = (lineIdx + 1) % taglines.length;
+        activeTimer = setTimeout(tick, TYPE_SPEED_MS);
         return;
       }
-      timer = setTimeout(tick, ERASE_SPEED_MS);
+      activeTimer = setTimeout(tick, ERASE_SPEED_MS);
     }
   }
 
   tick();
 }
 
+export function updateTypingTaglines(serverType) {
+  const el = document.getElementById('typing-text');
+  if (!el) return;
+
+  const taglines = TAGLINES_BY_TYPE[serverType] || TAGLINES_BY_TYPE.modded;
+  const taglineKey = taglines.join('|');
+
+  // Only restart if taglines actually changed
+  if (taglineKey === currentTaglines.join('|')) return;
+  currentTaglines = taglines;
+
+  stopLoop();
+  el.textContent = '';
+  typeLoop(el, taglines);
+}
+
 export function initTypingTagline() {
   const el = document.getElementById('typing-text');
   if (!el) return;
-  typeLoop(el);
+  currentTaglines = TAGLINES_BY_TYPE.modded;
+  typeLoop(el, currentTaglines);
 }

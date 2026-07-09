@@ -10,11 +10,11 @@
 import { checkServerStatus, startStatusPolling } from './status.js';
 import { initAddressChip } from './address.js';
 import { initModsList, setModsVisible } from './mods.js';
-import { initReleases } from './releases.js';
+import { initReleases, setReleasesVisible } from './releases.js';
 import { initNews } from './news.js';
 import { renderServers, getSelectedServer, onServerChange } from './servers.js';
 import { initThemeToggle } from './theme.js';
-import { initTypingTagline } from './typing.js';
+import { initTypingTagline, updateTypingTaglines } from './typing.js';
 
 function updateAddressChip(server) {
   const code = document.getElementById('address-value');
@@ -84,8 +84,13 @@ function applyServerConfig(server) {
   // Update status polling to new server address
   startStatusPolling(server.address);
 
-  // Show/hide mods based on server type
-  setModsVisible(server.type === 'modded');
+  // Show/hide mods and releases based on server type
+  const isModded = server.type === 'modded';
+  setModsVisible(isModded);
+  setReleasesVisible(isModded);
+
+  // Update typing taglines
+  updateTypingTaglines(server.type);
 
   // Update address chip
   updateAddressChip(server);

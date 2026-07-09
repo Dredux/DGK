@@ -190,6 +190,13 @@ async function fetchReleases() {
   }
 }
 
+export function setReleasesVisible(visible) {
+  const section = document.querySelector('.releases');
+  if (section) {
+    section.style.display = visible ? '' : 'none';
+  }
+}
+
 export function initReleases() {
   fetchReleases();
 }
