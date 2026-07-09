@@ -292,6 +292,12 @@ button:focus-visible {
   color: var(--text);
 }
 
+.map-button--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 .badge {
   display: inline-flex;
   align-items: center;

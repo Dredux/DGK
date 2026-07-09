@@ -28,6 +28,21 @@ function updateAddressChip(server) {
   if (code) code.textContent = server.address;
 }
 
+function updateMapButton(server) {
+  const btn = document.querySelector('.map-button');
+  if (!btn) return;
+  const badge = btn.querySelector('.badge');
+  if (server.map) {
+    btn.href = server.map;
+    btn.classList.remove('map-button--disabled');
+    if (badge) badge.style.display = 'none';
+  } else {
+    btn.href = '#';
+    btn.classList.add('map-button--disabled');
+    if (badge) badge.style.display = '';
+  }
+}
+
 function updateNotice(server) {
   const notice = document.querySelector('.notice');
   if (!notice) return;
@@ -116,6 +131,9 @@ function applyServerConfig(server) {
 
   // Update address chip
   updateAddressChip(server);
+
+  // Update map link
+  updateMapButton(server);
 
   // Update install steps
   updateInstallSteps(server);
