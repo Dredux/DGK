@@ -17,7 +17,7 @@
 //   3. Push. Page picks it up next refresh.
 
 export const SERVERS = [
-  { name: 'Survival', address: 'survival.dgk.he4d.net', mode: 'live', type: 'modded',  map: 'https://map.dgk.he4d.net/' },
+  { name: 'Survival', address: 'survival.dgk.he4d.net', mode: 'live', type: 'modded',  map: 'https://survival.dgk.he4d.net/map' },
   { name: 'Vanilla',  address: 'vanilla.dgk.he4d.net',  mode: 'live', type: 'vanilla', map: '' },
   // { name: 'Hardcore', address: 'hardcore.dgk.he4d.net', mode: 'planned', type: 'modded', map: '' },
 ];
