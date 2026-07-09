@@ -394,7 +394,6 @@ button:focus-visible {
   text-transform: uppercase;
   margin-bottom: 16px;
   color: var(--text);
-  text-shadow: 1px 1px 1px var(--shadow);
 }
 
 .section-desc {
