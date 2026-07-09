@@ -3,6 +3,8 @@
 // Behavior:
 //   - On load and every STATUS_REFRESH_MS, fetch the server status.
 //   - AbortController enforces a STATUS_TIMEOUT_MS ceiling on each fetch.
+//   - Previous in-flight requests are aborted when a new one starts
+//     (prevents stale data from winning on rapid server switches).
 //   - The dot is the source of truth for state:
 //       .loading  → grey, pulsing (CSS keyframes), shown until first response
 //       .online   → green, fixed
@@ -12,10 +14,15 @@
 //     innerHTML — so a hostile API payload can't inject markup.
 //   - The container has role="status" + aria-live="polite" + aria-atomic="true"
 //     in the HTML, so screen readers announce changes as a whole.
+//
+// The status endpoint is dynamic — it updates when the selected server changes.
 
-const SERVER_IP = 'survival.dgk.he4d.net';
 const STATUS_TIMEOUT_MS = 5000;
 const STATUS_REFRESH_MS = 60_000;
+
+let currentAddress = null;
+let refreshTimer = null;
+let activeController = null;
 
 function buildPlayerText(textEl, online, max) {
   textEl.textContent = '';
@@ -26,24 +33,34 @@ function buildPlayerText(textEl, online, max) {
   textEl.appendChild(strong);
 }
 
-export function checkServerStatus() {
+export function checkServerStatus(address) {
+  if (address) currentAddress = address;
+  if (!currentAddress) return;
+
   const dot = document.getElementById('status-dot');
   const text = document.getElementById('status-text');
   if (!dot || !text) return;
 
+  // Abort previous in-flight request
+  if (activeController) activeController.abort();
+  activeController = new AbortController();
+  const controller = activeController;
+
   dot.className = 'status-dot loading';
   text.textContent = 'Comprobando servidor...';
 
-  const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), STATUS_TIMEOUT_MS);
 
-  fetch(`https://api.mcsrvstat.us/2/${SERVER_IP}`, { signal: controller.signal })
+  fetch(`https://api.mcsrvstat.us/2/${currentAddress}`, { signal: controller.signal })
     .then(response => {
       clearTimeout(timeoutId);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return response.json();
     })
     .then(data => {
+      // Skip if this was aborted (a newer request is in flight)
+      if (controller.signal.aborted) return;
+
       if (data && data.online) {
         dot.className = 'status-dot online';
         const players = data.players || {};
@@ -57,14 +74,16 @@ export function checkServerStatus() {
     })
     .catch(err => {
       clearTimeout(timeoutId);
-      // AbortError fires when our 5s timeout elapses — same UX as any other failure.
+      if (err.name === 'AbortError') return; // intentional abort, not an error
       console.warn('mcsrvstat.us fetch failed:', err && err.message);
       dot.className = 'status-dot';
       text.textContent = 'No se pudo obtener el estado';
     });
 }
 
-export function startStatusPolling() {
+export function startStatusPolling(address) {
+  currentAddress = address;
   checkServerStatus();
-  setInterval(checkServerStatus, STATUS_REFRESH_MS);
+  if (refreshTimer) clearInterval(refreshTimer);
+  refreshTimer = setInterval(checkServerStatus, STATUS_REFRESH_MS);
 }

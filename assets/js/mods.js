@@ -11,14 +11,11 @@
 // in index.html. If the placeholder is still in place, we bail with a
 // console warning so the page doesn't spam a 404 from GitLab.
 //
-// Rendering contract (elements must exist in index.html):
-//   - <div id="mods-list"> — receives skeleton / list / error UI
-//   - <span class="mods-updated-value"> — receives the formatted last-modified date
-//
-// The container has aria-live="polite" + aria-busy toggling in index.html,
-// so screen readers get the loading → loaded transition.
+// The mods section is hidden for vanilla servers (no mods to show).
 
 const PLACEHOLDER_PROJECT = 'OWNER%2FREPO';
+let cachedData = null;
+let cachedProject = null;
 
 function getProject() {
   const meta = document.querySelector('meta[name="gitlab-project"]');
@@ -127,6 +124,12 @@ async function fetchMods() {
     return;
   }
 
+  // Use cached data if available
+  if (cachedData && cachedProject === project) {
+    renderList(container, project, cachedData);
+    return;
+  }
+
   renderLoading(container);
 
   const url =
@@ -138,6 +141,8 @@ async function fetchMods() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     const files = Array.isArray(data) ? data.filter(f => f.type === 'blob') : [];
+    cachedData = files;
+    cachedProject = project;
     if (files.length === 0) {
       renderEmpty(container);
     } else {
@@ -146,6 +151,13 @@ async function fetchMods() {
   } catch (err) {
     console.error('GitLab API fetch failed:', err);
     renderError(container, fetchMods);
+  }
+}
+
+export function setModsVisible(visible) {
+  const section = document.querySelector('.links');
+  if (section) {
+    section.style.display = visible ? '' : 'none';
   }
 }
 
