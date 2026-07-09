@@ -10,9 +10,9 @@ Dark/light theme toggle with localStorage persistence.
 ## Table of Contents
 
 - [Architecture](#architecture)
+- [Project structure](#project-structure)
 - [Design](#design)
 - [Data sources](#data-sources)
-- [Setup](#setup)
 - [Deployment](#deployment)
 - [Day-to-day operations](#day-to-day-operations)
 - [Local dev](#local-dev)
@@ -20,46 +20,57 @@ Dark/light theme toggle with localStorage persistence.
 - [Files you might edit](#files-you-might-edit)
 - [Files you should NOT need to touch](#files-you-should-not-need-to-touch)
 
+## Architecture
+
+| Layer         | Source                                                  |
+| ------------- | ------------------------------------------------------- |
+| Hosting       | Cloudflare Pages (custom domain `dgk.he4d.net`)         |
+| Server status | [mcsrvstat.us](https://mcsrvstat.us) (client-side)     |
+| Releases      | GitLab Releases API v4 (client-side, no auth)           |
+| Mod list      | GitLab repository tree API (client-side, no auth)       |
+| News          | GitLab repo `/news/` folder + marked.js for rendering   |
+| CI/CD         | GitLab CI — auto-zips mods on tag push                  |
+| DNS / TLS     | Cloudflare                                              |
+
+The GitLab repo (`he4d_crew/dgk_minecraft`) is **public** — this is
+required for the client-side API calls to work without authentication.
+
+## Project structure
+
 ```
 .
-├── index.html          # structure only — no inline styles or scripts
-├── _headers            # Cloudflare Pages: CSP + asset caching
+├── index.html            # structure only — no inline styles or scripts
+├── _headers              # Cloudflare Pages: CSP + asset caching
+├── wrangler.jsonc        # Cloudflare deploy config (excludes mods from deploy)
+├── .gitlab-ci.yml        # CI pipeline: zip mods + create release on tag push
 ├── README.md
-├── news/               # news/info markdown files (consumed by news.js)
-│   ├── index.json      # manifest of news entries
-│   └── *.md            # one markdown file per news item
-├── mods/               # .jar files (reference copy; GitLab repo is source)
+├── mods/                 # .jar files — tracked in repo, excluded from deploy
+├── news/                 # news/info markdown files (consumed by news.js)
+│   ├── index.json        # manifest of news entries
+│   └── *.md              # one markdown file per news item
+├── scripts/
+│   ├── generate-og.js    # builds og-image.png (Node, no deps)
+│   └── verify.js         # project health check
 └── assets/
-    ├── css/styles.css  # single stylesheet, brutalist monochrome
-    ├── fonts/          # self-hosted TTF fonts
+    ├── css/styles.css    # single stylesheet, brutalist monochrome
+    ├── fonts/            # self-hosted TTF fonts
     │   ├── Anton-Regular.ttf
     │   └── Berthold-Akzidenz-Grotesk-BE-Regular.ttf
     ├── js/
-    │   ├── main.js     # entry point
-    │   ├── status.js   # mcsrvstat.us widget
-    │   ├── address.js  # server address chip + copy-to-clipboard
-    │   ├── mods.js     # GitLab repo /mods/ folder listing
-    │   ├── releases.js # GitLab Releases API listing
-    │   ├── news.js     # news manifest + markdown renderer
-    │   ├── servers.js  # server address list (config-driven)
-    │   ├── theme.js    # dark/light theme toggle
-    │   └── typing.js   # typing tagline animation
+    │   ├── main.js       # entry point
+    │   ├── status.js     # mcsrvstat.us widget
+    │   ├── address.js    # server address chip + copy-to-clipboard
+    │   ├── mods.js       # GitLab repo /mods/ folder listing
+    │   ├── releases.js   # GitLab Releases API listing
+    │   ├── news.js       # news manifest + markdown renderer
+    │   ├── servers.js    # server address list (config-driven)
+    │   ├── theme.js      # dark/light theme toggle + favicon swap
+    │   └── typing.js     # typing tagline animation
     └── img/
-        ├── favicon.ico
-        ├── favicon_dark.ico
-        └── og-image.png  # 1200×630 social preview
+        ├── favicon.ico       # light theme favicon
+        ├── favicon_dark.ico  # dark theme favicon
+        └── og-image.png      # 1200×630 social preview
 ```
-
-## Architecture
-
-| Layer        | Source                                                  |
-| ------------ | ------------------------------------------------------- |
-| Hosting      | Cloudflare Pages (custom domain `dgk.he4d.net`)         |
-| Server status | [mcsrvstat.us](https://mcsrvstat.us) (client-side)    |
-| Releases     | GitLab Releases API v4 (client-side, no auth)           |
-| Mod list     | GitLab repository tree API (client-side, no auth)       |
-| News         | GitLab repo `/news/` folder + marked.js for rendering   |
-| DNS / TLS    | Cloudflare                                              |
 
 ## Design
 
@@ -73,10 +84,7 @@ no shadows. Black, white, and grey only.
 
 **Theme toggle**: top-right corner. Clicks flip `data-theme` on `<html>`
 between `dark` (default) and `light`. Persisted via `localStorage`.
-
-The friend who runs the Minecraft server only ever interacts with the
-GitLab repo — pushes mods, runs `glab release create`, drops news
-markdown files. They never clone or edit this repo.
+The favicon swaps between `favicon.ico` and `favicon_dark.ico` to match.
 
 ## Data sources
 
@@ -97,83 +105,39 @@ markdown files. They never clone or edit this repo.
    followed by `https://gitlab.com/{owner}/{repo}/-/raw/main/news/<file>`
    for each entry. Markdown is rendered client-side with marked.js.
 
-## Setup
+## Deployment
 
-### One-time: Cloudflare Pages project
+### Cloudflare Pages
 
-Already configured. Custom domain `dgk.he4d.net` is bound. The build
-command is empty, the output directory is the repo root.
+Push to `main` on the Git remote that Cloudflare Pages is watching.
+Cloudflare builds and deploys automatically within ~30 seconds.
 
-### One-time: GitLab project setup
+The `wrangler.jsonc` config uses a build step that copies only deployable
+files (`index.html`, `_headers`, `assets/`) into a `dist/` folder. The
+`mods/` directory is large (hundreds of MB) and is excluded from the
+deploy — it only exists in the Git repo for CI to zip up for releases.
 
-The page reads three data sources from a single GitLab repo:
+### GitLab CI releases
 
-- `/mods/` folder of `.jar` files (browsable mod list)
-- Releases (modpack ZIP downloads)
-- `/news/` folder of markdown files + `index.json` manifest
-
-#### Creating the GitLab repository
-
-1. **Create a public GitLab repo** (e.g., `he4d/dgk-modpack`):
-   - Go to https://gitlab.com/projects/new
-   - Name: `dgk-modpack`
-   - Visibility: Public (required for API access without auth)
-   - Initialize with README: Yes
-
-2. **Add your friend as a collaborator**:
-   - Go to Settings → Members → Invite members
-   - Add their GitLab username with "Developer" role
-   - They can now push mods and create releases
-
-3. **Get the project identifier**:
-   - URL-encode the project path: `he4d/dgk-modpack` → `he4d%2Fdgk-modpack`
-   - Or find it in the GitLab API: `curl https://gitlab.com/api/v4/projects?search=dgk-modpack`
-
-4. **Update the landing page**:
-   - In `index.html`, find the meta tag:
-     ```html
-     <meta name="gitlab-project" content="YOUR_URL_ENCODED_PROJECT" />
-     ```
-   - Replace the content with your URL-encoded project (e.g., `he4d%2Fdgk-modpack`)
-   - Commit and push → Cloudflare Pages redeploys automatically
-
-#### CI/CD (no extra setup needed)
-
-The `.gitlab-ci.yml` in the repo handles release packaging automatically.
-When you push a version tag (`git tag v1.X && git push --tags`), CI:
+The `.gitlab-ci.yml` handles release packaging automatically.
+When you push a version tag, CI:
 
 1. Zips the `mods/` folder
-2. Uploads the ZIP as a project attachment
+2. Stores the ZIP as a CI artifact
 3. Creates a GitLab Release with the ZIP as a download link
 
-This uses GitLab's built-in `CI_JOB_TOKEN` — no Personal Access Token or
-CI variables to configure. It works out of the box.
+This uses GitLab's built-in `CI_JOB_TOKEN` — no Personal Access Token
+or CI variables to configure. It works out of the box.
 
 > **Note**: The CI runner needs to be enabled for your project. For
 > GitLab.com repos it's enabled by default. For self-hosted instances,
 > go to Settings → CI/CD → Runners and ensure a runner is available.
 
-#### GitLab instance URL
-
-- **GitLab.com**: `https://gitlab.com` (default)
-- **Self-hosted**: `https://gitlab.your-domain.com`
-
-The landing page uses `https://gitlab.com` by default. For self-hosted instances, update the API URLs in:
-- `assets/js/mods.js` (line 31, 132-134)
-- `assets/js/releases.js` (line 176)
-- `assets/js/news.js` (line 174)
-
-## Deployment
-
-Push to `main` on the Git remote that Cloudflare Pages is watching.
-The page redeploys automatically within ~30 seconds. No build step.
-
 ## Day-to-day operations
 
-### Updating the mod list (your friend)
+### Updating the mod list
 
 ```bash
-cd dgk-modpack
 cp /path/to/new-mod-1.2.3.jar mods/
 git add mods/new-mod-1.2.3.jar
 git commit -m "Add new-mod 1.2.3"
@@ -194,7 +158,7 @@ git push --tags
 CI will zip `mods/` and create a GitLab Release with the ZIP attached.
 The release shows up in the page's Releases section on next refresh.
 
-### Posting a news entry (your friend)
+### Posting a news entry
 
 1. Create a markdown file in `news/`, e.g. `2026-07-12-event.md`:
    ```markdown
@@ -277,132 +241,21 @@ node scripts/generate-og.js
 Uses only Node's built-in modules — no `npm install`. The script lives
 outside `assets/` so it doesn't get deployed with the site.
 
+### Health check
+
+Run the verification script to check the project is in good shape:
+
+```bash
+node scripts/verify.js
+```
+
+Checks HTML structure, CSS rules, JS imports, file existence, and more.
+
 ## Cloudflare Workers Enhancements (Optional)
 
-The landing page works without Workers, but these enhancements can improve performance and reliability:
-
-### API Proxy + Caching (Recommended)
-
-**Problem:** Client-side API calls to mcsrvstat.us and GitLab are subject to:
-- CORS restrictions (if APIs change policy)
-- Rate limiting (100 requests/hour for mcsrvstat.us)
-- No caching (every visitor fetches fresh data)
-
-**Solution:** A Cloudflare Worker that proxies and caches API responses:
-
-```javascript
-// worker.js — API proxy with edge caching
-export default {
-  async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-    
-    // Route: /api/status → mcsrvstat.us
-    if (url.pathname === '/api/status') {
-      const cacheKey = new Request(url.toString(), request);
-      const cache = caches.default;
-      
-      let response = await cache.match(cacheKey);
-      if (!response) {
-        response = await fetch('https://api.mcsrvstat.us/2/132.145.58.0');
-        response = new Response(response.body, response);
-        response.headers.append('Cache-Control', 's-maxage=30'); // 30s cache
-        ctx.waitUntil(cache.put(cacheKey, response.clone()));
-      }
-      return response;
-    }
-    
-    // Route: /api/mods → GitLab repository tree
-    if (url.pathname === '/api/mods') {
-      const projectId = env.GITLAB_PROJECT_ID || 'OWNER%2FREPO';
-      const cacheKey = new Request(url.toString(), request);
-      const cache = caches.default;
-      
-      let response = await cache.match(cacheKey);
-      if (!response) {
-        response = await fetch(
-          `https://gitlab.com/api/v4/projects/${projectId}/repository/tree?path=mods&per_page=100`
-        );
-        response = new Response(response.body, response);
-        response.headers.append('Cache-Control', 's-maxage=300'); // 5min cache
-        ctx.waitUntil(cache.put(cacheKey, response.clone()));
-      }
-      return response;
-    }
-    
-    // Route: /api/releases → GitLab Releases API
-    if (url.pathname === '/api/releases') {
-      const projectId = env.GITLAB_PROJECT_ID || 'OWNER%2FREPO';
-      const cacheKey = new Request(url.toString(), request);
-      const cache = caches.default;
-      
-      let response = await cache.match(cacheKey);
-      if (!response) {
-        response = await fetch(
-          `https://gitlab.com/api/v4/projects/${projectId}/releases?per_page=5`
-        );
-        response = new Response(response.body, response);
-        response.headers.append('Cache-Control', 's-maxage=300'); // 5min cache
-        ctx.waitUntil(cache.put(cacheKey, response.clone()));
-      }
-      return response;
-    }
-    
-    return new Response('Not found', { status: 404 });
-  },
-};
-```
-
-**Benefits:**
-- 30s cache for server status (reduces mcsrvstat.us load)
-- 5min cache for mods/releases (reduces GitLab API calls)
-- Single endpoint for all API calls (simpler client code)
-- No CORS issues (same-origin requests)
-
-**Setup:**
-1. Install Wrangler CLI: `npm install -g wrangler`
-2. Create Worker: `wrangler init dgk-api-proxy`
-3. Add `worker.js` code above
-4. Configure `wrangler.toml`:
-   ```toml
-   name = "dgk-api-proxy"
-   main = "worker.js"
-   compatibility_date = "2024-01-01"
-   
-   [vars]
-   GITLAB_PROJECT_ID = "he4d%2Fdgk-modpack"
-   ```
-5. Deploy: `wrangler deploy`
-6. Update client-side JS to use `/api/status`, `/api/mods`, `/api/releases`
-
-### Geolocation (Optional)
-
-Show server region based on visitor location:
-
-```javascript
-// In the Worker
-const country = request.cf?.country || 'US';
-const region = request.cf?.region || 'Unknown';
-// Pass to client via header or response body
-```
-
-### Bot Protection (Optional)
-
-Enable Cloudflare Bot Management in the dashboard:
-1. Go to Security → Bots
-2. Enable Bot Fight Mode
-3. Configure rules for the landing page
-
-### A/B Testing (Optional)
-
-Test different hero text or layouts:
-
-```javascript
-// In the Worker
-const variant = Math.random() < 0.5 ? 'A' : 'B';
-// Inject variant into HTML or serve different static assets
-```
-
-**Recommendation:** Start with **API Proxy + Caching** — it solves real problems (CORS, rate limits, latency) without complexity. The other enhancements are optional and can be added later.
+The landing page works without Workers, but these enhancements can improve
+performance and reliability. See the [GitLab project](https://gitlab.com/he4d_crew/dgk_minecraft)
+for future work on a `_worker.js` API proxy.
 
 ## Files you might edit
 
@@ -426,3 +279,7 @@ const variant = Math.random() < 0.5 ? 'A' : 'B';
   new external resource.
 - `assets/fonts/` — drop new TTF files here if changing fonts, but
   update `@font-face` in styles.css to reference them.
+- `wrangler.jsonc` — Cloudflare deploy config. Only change if you add
+  new files that need deploying.
+- `.gitlab-ci.yml` — CI pipeline. Only change if you modify the release
+  workflow.
