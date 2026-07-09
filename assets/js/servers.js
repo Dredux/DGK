@@ -16,8 +16,8 @@
 
 export const SERVERS = [
   { name: 'Survival', address: 'survival.dgk.he4d.net', mode: 'live' },
+  { name: 'Vanilla',  address: 'vanilla.dgk.he4d.net',  mode: 'live' },
   // { name: 'Hardcore', address: 'hardcore.dgk.he4d.net', mode: 'planned' },
-  // { name: 'Vanilla',  address: 'vanilla.dgk.he4d.net',  mode: 'planned' },
 ];
 
 let selectedServerIndex = 0;
