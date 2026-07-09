@@ -49,7 +49,7 @@ const ids = [
 for (const id of ids) {
   ok(`id="${id}" present`, html.includes(`id="${id}"`));
 }
-const classes = ['copy-icon', 'copy-label'];
+const classes = ['copy-icon', 'copy-check'];
 for (const cls of classes) {
   ok(`class="${cls}" present`, html.includes(`class="${cls}"`));
 }

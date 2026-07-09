@@ -55,7 +55,7 @@
            The status widget updates when the selected server changes.
            ============================================================ -->
       <header class="hero">
-        <h1>D &amp; GK</h1>
+        <h1>D&amp;GK</h1>
         <div class="divider"></div>
         <p class="hero-subtitle">CUSTOM</p>
 
@@ -80,7 +80,6 @@
           <a class="join-button" href="#" id="join-server">
             <span class="join-button-label">Unirse al Servidor</span>
           </a>
-          <p class="join-hint">Abre Minecraft y agrega el servidor automáticamente</p>
           <p class="join-fallback">¿El botón no abrió Minecraft? Copia la IP de abajo y agrégala manualmente.</p>
 
           <a
@@ -103,10 +102,15 @@
           <span class="label">IP del Servidor</span>
           <button class="address-chip" id="copy-address" type="button" aria-label="Copiar dirección del servidor al portapapeles">
             <code id="address-value">survival.dgk.he4d.net</code>
-            <span class="copy-icon" aria-hidden="true">COPY</span>
-            <span class="copy-label">Copiar</span>
+            <svg class="copy-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <svg class="copy-check" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
           </button>
-          <p class="address-hint">Copia y pega en Minecraft Multijugador · Puerto 25565</p>
+          <p class="address-hint">Puerto 25565</p>
           <span id="copy-confirmation" class="copy-confirmation sr-only" aria-live="polite"></span>
         </div>
       </header>

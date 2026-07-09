@@ -16,6 +16,13 @@ import { renderServers, getSelectedServer, onServerChange } from './servers.js';
 import { initThemeToggle } from './theme.js';
 import { initTypingTagline, updateTypingTaglines } from './typing.js';
 
+function detectPlatform() {
+  const ua = navigator.userAgent || '';
+  if (/android|iphone|ipad|ipod|windows phone|mobile/i.test(ua)) {
+    document.body.classList.add('platform-no-java');
+  }
+}
+
 function updateAddressChip(server) {
   const code = document.getElementById('address-value');
   if (code) code.textContent = server.address;
@@ -118,6 +125,8 @@ function applyServerConfig(server) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  detectPlatform();
+
   const server = getSelectedServer();
 
   initThemeToggle();

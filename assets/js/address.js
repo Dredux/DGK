@@ -1,46 +1,34 @@
 // address.js — server address chip with copy-to-clipboard.
 //
-// The chip is a single <button>. Clicking anywhere on it copies the
-// textContent of <code id="address-value"> to the clipboard, then
-// swaps the icon to ✓ and the label to "Copiado" for 1.5s.
+// Clicking the chip copies the server address to the clipboard.
+// The clipboard icon swaps to a checkmark for 1.5s on success.
 //
 // Accessibility:
 //   - The button is a real <button type="button">, so keyboard focus
 //     and Enter/Space already work.
 //   - A separate sr-only <span id="copy-confirmation" aria-live="polite">
 //     receives a confirmation string after a successful copy so screen
-//     readers announce the outcome (the visible label change is purely
-//     visual and lives inside the button).
+//     readers announce the outcome.
 
 const CONFIRMATION_DURATION_MS = 1500;
-const COPIED_ICON = 'OK';
-const COPIED_LABEL = 'Copiado';
-const FALLBACK_ICON = 'COPY';
-const FALLBACK_LABEL = 'Copiar';
 
 export function initAddressChip() {
   const chip = document.getElementById('copy-address');
   if (!chip) return;
 
   const valueEl = document.getElementById('address-value');
-  const iconEl = chip.querySelector('.copy-icon');
-  const labelEl = chip.querySelector('.copy-label');
   const confirmationEl = document.getElementById('copy-confirmation');
-  if (!valueEl || !iconEl || !labelEl) return;
+  if (!valueEl) return;
 
   let resetTimer = null;
 
   const showCopiedState = () => {
-    iconEl.textContent = COPIED_ICON;
-    labelEl.textContent = COPIED_LABEL;
     chip.classList.add('is-copied');
     if (confirmationEl) {
       confirmationEl.textContent = 'Dirección del servidor copiada al portapapeles';
     }
     if (resetTimer) clearTimeout(resetTimer);
     resetTimer = setTimeout(() => {
-      iconEl.textContent = FALLBACK_ICON;
-      labelEl.textContent = FALLBACK_LABEL;
       chip.classList.remove('is-copied');
       if (confirmationEl) confirmationEl.textContent = '';
       resetTimer = null;
@@ -48,9 +36,6 @@ export function initAddressChip() {
   };
 
   const fallbackCopy = (text) => {
-    // Last-resort path for non-secure contexts where navigator.clipboard
-    // is unavailable. Cloudflare Pages serves over HTTPS, so this
-    // shouldn't fire in production, but it's a cheap safety net.
     const ta = document.createElement('textarea');
     ta.value = text;
     ta.setAttribute('readonly', '');

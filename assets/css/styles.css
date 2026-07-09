@@ -251,19 +251,21 @@ button:focus-visible {
   opacity: 0.8;
 }
 
-.join-button-label {
-  display: inline-block;
+.join-button.is-offline {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
-.join-hint {
-  color: var(--fg-dim);
-  font-size: 13px;
+.join-button-label {
+  display: inline-block;
 }
 
 .join-fallback {
   color: var(--fg-muted);
   font-size: 12px;
   font-style: italic;
+  margin-bottom: 8px;
 }
 
 /* Map button — secondary */
@@ -341,14 +343,22 @@ button:focus-visible {
 }
 
 .address-chip .copy-icon,
-.address-chip .copy-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.address-chip .copy-check {
+  flex-shrink: 0;
   color: var(--fg-dim);
-  font-size: 11px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  transition: color 0.15s ease;
+}
+
+.address-chip .copy-check {
+  display: none;
+}
+
+.address-chip.is-copied .copy-icon {
+  display: none;
+}
+
+.address-chip.is-copied .copy-check {
+  display: block;
 }
 
 .address-chip:hover,
@@ -365,13 +375,14 @@ button:focus-visible {
 }
 
 .address-chip.is-copied .copy-icon,
-.address-chip.is-copied .copy-label {
+.address-chip.is-copied .copy-check {
   color: var(--text);
 }
 
 .address-hint {
   color: var(--fg-muted);
   font-size: 12px;
+  margin-bottom: 8px;
 }
 
 .copy-confirmation {
@@ -677,6 +688,17 @@ button:focus-visible {
     bottom: 12px;
     right: 12px;
   }
+}
+
+/* ---------- 14b. Hide join flow on mobile / no-Java platforms ---------- */
+.platform-no-java .join-button,
+.platform-no-java .join-fallback,
+.platform-no-java .server-address,
+.platform-no-java .connect,
+.platform-no-java .install-steps,
+.platform-no-java .links,
+.platform-no-java .releases {
+  display: none;
 }
 
 /* Respect users who prefer reduced motion */
