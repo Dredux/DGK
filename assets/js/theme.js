@@ -20,7 +20,7 @@ function updateToggleIcon(theme) {
   if (!btn) return;
   const icon = btn.querySelector('.theme-toggle__icon');
   if (icon) {
-    icon.innerHTML = theme === 'dark' ? '&#9788;' : '&#9790;';
+    icon.textContent = theme === 'dark' ? '\u2600' : '\u263E';
   }
 }
 

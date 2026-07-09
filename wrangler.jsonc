@@ -6,7 +6,7 @@
     "enabled": true
   },
   "build": {
-    "command": "rm -rf dist && mkdir dist && cp -r index.html _headers assets dist/"
+    "command": "rm -rf dist && mkdir dist && cp -r index.html 404.html robots.txt _headers assets dist/"
   },
   "assets": {
     "directory": "dist"

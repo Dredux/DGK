@@ -491,24 +491,6 @@ button:focus-visible {
   font-size: 13px;
 }
 
-.card-cta {
-  margin-top: 12px !important;
-}
-
-.card-cta a {
-  font-weight: bold;
-}
-
-.mods-updated {
-  font-size: 12px;
-  color: var(--fg-muted);
-}
-
-.mods-updated .mods-updated-value {
-  color: var(--fg-dim);
-  font-weight: 500;
-}
-
 .mods-list {
   margin-top: 8px;
   display: grid;

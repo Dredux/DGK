@@ -9,7 +9,8 @@
   #   marked.js in assets/js/vendor/, remove the jsdelivr entry from script-src.
   # - script-src 'self' https://cdn.jsdelivr.net: page scripts + marked.js CDN.
   # - style-src 'self' 'unsafe-inline': the page uses an external stylesheet;
-  #   'unsafe-inline' is a safety net for any future inline style attributes.
+  #   'unsafe-inline' needed for 404.html inline styles.
+  # - object-src 'none': block plugins (Flash, Java, PDF embeds).
   # - img-src 'self' data:: all images live under /assets/img; data: covers
   #   any inline SVG/data-URI fallbacks.
   # - connect-src 'self' + the two APIs the page calls: mcsrvstat.us for
@@ -17,7 +18,8 @@
   # - form-action 'self': no form submissions to external origins.
   # - frame-ancestors 'none': no embedding (clickjacking defence).
   # - base-uri 'self': prevents <base href> injection.
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-mkG+iRZ4XsgluYDWSYNP6lpQg45AYqctUUdiJF98QX0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://api.mcsrvstat.us https://gitlab.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-mkG+iRZ4XsgluYDWSYNP6lpQg45AYqctUUdiJF98QX0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://api.mcsrvstat.us https://gitlab.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=()
