@@ -3,26 +3,67 @@
 // Wires up the feature modules. Each module owns its own DOM bindings
 // and lifecycle; main.js is just the orchestrator that fires everything
 // on DOMContentLoaded.
+//
+// Server selection drives multiple sections: status, mods visibility,
+// install steps, and the address chip.
 
-import { startStatusPolling } from './status.js';
+import { checkServerStatus, startStatusPolling } from './status.js';
 import { initAddressChip } from './address.js';
-import { initModsList } from './mods.js';
+import { initModsList, setModsVisible } from './mods.js';
 import { initReleases } from './releases.js';
 import { initNews } from './news.js';
-import { renderServers, getSelectedServer } from './servers.js';
+import { renderServers, getSelectedServer, onServerChange } from './servers.js';
 import { initThemeToggle } from './theme.js';
 import { initTypingTagline } from './typing.js';
 
-// Build the minecraft:// URI at runtime so the server name stays as
-// the single source of truth. encodeURIComponent handles special
-// characters like the "&" in "D & GK Survival" safely, and using
-// the explicit IP + port (rather than the SRV hostname) inside the
-// URI is more reliable across launcher versions.
+function updateAddressChip(server) {
+  const code = document.getElementById('address-value');
+  if (code) code.textContent = server.address;
+}
+
+function updateInstallSteps(server) {
+  const stepsSection = document.querySelector('.install-steps');
+  if (!stepsSection) return;
+
+  const isModded = server.type === 'modded';
+
+  // Step 1: CurseForge (modded) or Java (vanilla)
+  const step1Title = stepsSection.querySelector('.step:nth-child(1) .step-title');
+  const step1Desc = stepsSection.querySelector('.step:nth-child(1) .step-desc');
+  if (step1Title && step1Desc) {
+    if (isModded) {
+      step1Title.textContent = 'Instala CurseForge';
+      step1Desc.textContent = 'Cliente de modpacks compatible con NeoForge 1.21.1.';
+    } else {
+      step1Title.textContent = 'Instala Minecraft Java';
+      step1Desc.textContent = 'Asegúrate de tener Minecraft Java Edition 1.21.1.';
+    }
+  }
+
+  // Step 2: Download modpack (modded) or direct join (vanilla)
+  const step2Title = stepsSection.querySelector('.step:nth-child(2) .step-title');
+  const step2Desc = stepsSection.querySelector('.step:nth-child(2) .step-desc');
+  if (step2Title && step2Desc) {
+    if (isModded) {
+      step2Title.textContent = 'Descarga el modpack';
+      step2Desc.textContent = 'Descarga el ZIP de la release más reciente abajo y cárgalo en CurseForge; los mods se instalan solos.';
+    } else {
+      step2Title.textContent = 'Agrega el servidor';
+      step2Desc.textContent = 'Pulsa "Unirse al Servidor" arriba, o copia la IP manualmente.';
+    }
+  }
+
+  // Step 3: Join (modded) or hide (vanilla — only 2 steps needed)
+  const step3 = stepsSection.querySelector('.step:nth-child(3)');
+  if (step3) {
+    step3.style.display = isModded ? '' : 'none';
+  }
+}
+
 function initJoinButton() {
   const link = document.getElementById('join-server');
   if (!link) return;
 
-  // Update join button href when clicked, using the currently selected server
   link.addEventListener('click', (e) => {
     const server = getSelectedServer();
     if (server && server.mode === 'live') {
@@ -39,14 +80,35 @@ function initServerList() {
   renderServers(container);
 }
 
+function applyServerConfig(server) {
+  // Update status polling to new server address
+  startStatusPolling(server.address);
+
+  // Show/hide mods based on server type
+  setModsVisible(server.type === 'modded');
+
+  // Update address chip
+  updateAddressChip(server);
+
+  // Update install steps
+  updateInstallSteps(server);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  const server = getSelectedServer();
+
   initThemeToggle();
   initTypingTagline();
   initJoinButton();
   initServerList();
-  startStatusPolling();
   initAddressChip();
-  initModsList();
   initReleases();
+  initModsList();
   initNews();
+
+  // Apply initial server config and start polling
+  applyServerConfig(server);
+
+  // React to server selection changes
+  onServerChange(applyServerConfig);
 });

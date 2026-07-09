@@ -33,9 +33,8 @@
   <body>
     <main>
       <!-- ============================================================
-           HERO — primary CTA lives here. The Join Server button is the
-           first interactive element below the title; the address chip
-           is the manual fallback for when the URI handler doesn't fire.
+           HERO — title, status widget, join button, address chip.
+           The status widget updates when the selected server changes.
            ============================================================ -->
       <header class="hero">
         <h1>D &amp; GK</h1>
@@ -96,6 +95,7 @@
 
       <!-- ============================================================
            CONNECT — server list, fed from assets/js/servers.js.
+           Selecting a server updates status, mods, install steps.
            ============================================================ -->
       <section class="connect" aria-label="Servidores disponibles">
         <h2 class="section-title">Conectar</h2>
@@ -103,7 +103,38 @@
       </section>
 
       <!-- ============================================================
-           INSTALL STEPS — 3-step path from zero to in-game.
+           NEWS — GitLab repo's /news/ folder (assets/js/news.js).
+           Placed high for visibility — shows the server is active.
+           ============================================================ -->
+      <section class="news" aria-label="Novedades del servidor">
+        <h2 class="section-title">Novedades</h2>
+        <p class="section-desc">Actualizaciones generales del servidor, eventos y anuncios.</p>
+        <div
+          id="news-list"
+          class="news-list"
+          aria-live="polite"
+          aria-busy="true"
+        ></div>
+      </section>
+
+      <!-- ============================================================
+           RELEASES — GitLab Releases API (assets/js/releases.js).
+           ============================================================ -->
+      <section class="releases" aria-label="Releases del modpack">
+        <h2 class="section-title">Releases</h2>
+        <p class="section-desc">Cada release incluye el modpack completo. Descarga la versión más reciente e impórtala en CurseForge.</p>
+        <div
+          id="releases-list"
+          class="releases-list"
+          aria-live="polite"
+          aria-busy="true"
+        ></div>
+      </section>
+
+      <!-- ============================================================
+           INSTALL STEPS — contextual per server type.
+           Modded: CurseForge → Download modpack → Join.
+           Vanilla: Install Java → Join (2 steps).
            ============================================================ -->
       <section class="install-steps" aria-label="Cómo unirse al servidor">
         <h2 class="section-title">Cómo unirse</h2>
@@ -133,22 +164,8 @@
       </section>
 
       <!-- ============================================================
-           RELEASES — GitLab Releases API (assets/js/releases.js).
-           ============================================================ -->
-      <section class="releases" aria-label="Releases del modpack">
-        <h2 class="section-title">Releases</h2>
-        <p class="section-desc">Cada release incluye el modpack completo. Descarga la versión más reciente e impórtala en CurseForge.</p>
-        <div
-          id="releases-list"
-          class="releases-list"
-          aria-live="polite"
-          aria-busy="true"
-        ></div>
-      </section>
-
-      <!-- ============================================================
            MODS — GitLab repo's /mods/ folder (assets/js/mods.js).
-           Friend pushes .jar files to /mods/ in GitLab; page picks them up.
+           Hidden for vanilla servers (no mods to show).
            ============================================================ -->
       <section class="links" aria-label="Mods individuales">
         <article class="card">
@@ -167,23 +184,7 @@
       </section>
 
       <!-- ============================================================
-           NEWS — GitLab repo's /news/ folder (assets/js/news.js).
-           Friend drops .md files in /news/ + adds entries to /news/index.json.
-           ============================================================ -->
-      <section class="news" aria-label="Novedades del servidor">
-        <h2 class="section-title">Novedades</h2>
-        <p class="section-desc">Actualizaciones generales del servidor, eventos y anuncios.</p>
-        <div
-          id="news-list"
-          class="news-list"
-          aria-live="polite"
-          aria-busy="true"
-        ></div>
-      </section>
-
-      <!-- ============================================================
-           RULES — friend maintains this list. Edit the <li> items
-           directly; no JS or data source involved.
+           RULES — static list maintained manually.
            ============================================================ -->
       <section class="rules" aria-label="Reglas del servidor">
         <h2 class="section-title">Qué esperar</h2>

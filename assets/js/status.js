@@ -12,10 +12,14 @@
 //     innerHTML — so a hostile API payload can't inject markup.
 //   - The container has role="status" + aria-live="polite" + aria-atomic="true"
 //     in the HTML, so screen readers announce changes as a whole.
+//
+// The status endpoint is dynamic — it updates when the selected server changes.
 
-const SERVER_IP = 'survival.dgk.he4d.net';
 const STATUS_TIMEOUT_MS = 5000;
 const STATUS_REFRESH_MS = 60_000;
+
+let currentAddress = null;
+let refreshTimer = null;
 
 function buildPlayerText(textEl, online, max) {
   textEl.textContent = '';
@@ -26,7 +30,10 @@ function buildPlayerText(textEl, online, max) {
   textEl.appendChild(strong);
 }
 
-export function checkServerStatus() {
+export function checkServerStatus(address) {
+  if (address) currentAddress = address;
+  if (!currentAddress) return;
+
   const dot = document.getElementById('status-dot');
   const text = document.getElementById('status-text');
   if (!dot || !text) return;
@@ -37,7 +44,7 @@ export function checkServerStatus() {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), STATUS_TIMEOUT_MS);
 
-  fetch(`https://api.mcsrvstat.us/2/${SERVER_IP}`, { signal: controller.signal })
+  fetch(`https://api.mcsrvstat.us/2/${currentAddress}`, { signal: controller.signal })
     .then(response => {
       clearTimeout(timeoutId);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -57,14 +64,15 @@ export function checkServerStatus() {
     })
     .catch(err => {
       clearTimeout(timeoutId);
-      // AbortError fires when our 5s timeout elapses — same UX as any other failure.
       console.warn('mcsrvstat.us fetch failed:', err && err.message);
       dot.className = 'status-dot';
       text.textContent = 'No se pudo obtener el estado';
     });
 }
 
-export function startStatusPolling() {
+export function startStatusPolling(address) {
+  currentAddress = address;
   checkServerStatus();
-  setInterval(checkServerStatus, STATUS_REFRESH_MS);
+  if (refreshTimer) clearInterval(refreshTimer);
+  refreshTimer = setInterval(checkServerStatus, STATUS_REFRESH_MS);
 }

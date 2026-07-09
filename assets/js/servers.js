@@ -6,24 +6,35 @@
 //   name:    display name (Spanish OK)
 //   address: hostname the player adds in Minecraft
 //   mode:    'live' shows normally; 'planned' shows muted with a "Pronto" badge
+//   type:    'modded' shows mods + CurseForge steps; 'vanilla' hides them
 //
 // To add a new mode (e.g. Hardcore):
 //   1. Create the SRV record on Cloudflare DNS:
 //        _minecraft._tcp.hardcore.dgk.he4d.net  SRV  ...
 //   2. Add an entry below:
-//        { name: 'Hardcore', address: 'hardcore.dgk.he4d.net', mode: 'live' },
+//        { name: 'Hardcore', address: 'hardcore.dgk.he4d.net', mode: 'live', type: 'modded' },
 //   3. Push. Page picks it up next refresh.
 
 export const SERVERS = [
-  { name: 'Survival', address: 'survival.dgk.he4d.net', mode: 'live' },
-  // { name: 'Hardcore', address: 'hardcore.dgk.he4d.net', mode: 'planned' },
-  // { name: 'Vanilla',  address: 'vanilla.dgk.he4d.net',  mode: 'planned' },
+  { name: 'Survival', address: 'survival.dgk.he4d.net', mode: 'live', type: 'modded' },
+  { name: 'Vanilla',  address: 'vanilla.dgk.he4d.net',  mode: 'live', type: 'vanilla' },
+  // { name: 'Hardcore', address: 'hardcore.dgk.he4d.net', mode: 'planned', type: 'modded' },
 ];
 
 let selectedServerIndex = 0;
+const listeners = [];
 
 export function getSelectedServer() {
   return SERVERS[selectedServerIndex] || SERVERS[0];
+}
+
+export function onServerChange(callback) {
+  listeners.push(callback);
+}
+
+function notifyListeners() {
+  const server = getSelectedServer();
+  for (const cb of listeners) cb(server);
 }
 
 export function renderServers(container) {
@@ -42,13 +53,13 @@ export function renderServers(container) {
   }).join('');
   container.innerHTML = `<ul class="server-list">${rows}</ul>`;
 
-  // Add click handlers for selectable rows
   container.querySelectorAll('.server-row:not(.server-row--planned)').forEach(row => {
     row.addEventListener('click', () => {
       const index = parseInt(row.dataset.index, 10);
       if (!isNaN(index) && index !== selectedServerIndex) {
         selectedServerIndex = index;
         updateSelection(container);
+        notifyListeners();
       }
     });
     row.addEventListener('keydown', (e) => {
