@@ -171,8 +171,8 @@ async function fetchNews() {
   renderLoading(container);
 
   try {
-    const basePath = `https://gitlab.com/${decodeURIComponent(project)}/-/raw/main`;
-    const manifestRes = await fetch(`${basePath}/news/index.json`);
+    const apiBase = `https://gitlab.com/api/v4/projects/${project}/repository/files`;
+    const manifestRes = await fetch(`${apiBase}/news%2Findex.json/raw?ref=main`);
     if (!manifestRes.ok) {
       // Empty manifest is a valid state — show "no news yet" rather than error.
       if (manifestRes.status === 404) {
@@ -190,7 +190,7 @@ async function fetchNews() {
 
     const items = await Promise.all(manifest.map(async entry => {
       try {
-        const mdRes = await fetch(`${basePath}/news/${entry.file}`);
+        const mdRes = await fetch(`${apiBase}/${encodeURIComponent('news/' + entry.file)}/raw?ref=main`);
         if (!mdRes.ok) {
           return { ...entry, html: '<p><em>(contenido no disponible)</em></p>' };
         }
