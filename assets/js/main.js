@@ -119,6 +119,10 @@ function applyServerConfig(server) {
   const isModded = server.type === 'modded';
   setModsVisible(isModded);
   setReleasesVisible(isModded);
+  const modpackIntro = document.querySelector('.modpack-intro');
+  if (modpackIntro) {
+    modpackIntro.style.display = isModded ? '' : 'none';
+  }
 
   // Lazy-init mods and releases only when first needed (modded server)
   if (isModded) {

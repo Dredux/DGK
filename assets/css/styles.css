@@ -484,6 +484,15 @@ button:focus-visible {
   margin-top: 40px;
 }
 
+.modpack-intro {
+  margin-top: 40px;
+  text-align: left;
+}
+
+.modpack-intro .section-title {
+  text-align: center;
+}
+
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -506,6 +515,18 @@ button:focus-visible {
   margin: 8px 0;
   color: var(--fg-dim);
   font-size: 13px;
+}
+
+.modpack-pillar {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.modpack-pillar:first-of-type {
+  margin-top: 12px;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .mods-list {
