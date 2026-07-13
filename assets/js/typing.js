@@ -1,8 +1,7 @@
 // typing.js — typing tagline animation.
 //
 // Cycles through taglines, typing each character then erasing,
-// with a pause between each word. Taglines update when the
-// selected server changes. Order is shuffled on each cycle.
+// with a pause between each word. Order is shuffled on each cycle.
 
 const TYPE_SPEED_MS = 80;
 const ERASE_SPEED_MS = 40;
@@ -20,20 +19,12 @@ const SHARED_LINES = [
   'BUILT FOR THE COMMUNITY',
 ];
 
-const SERVER_LINES = {
-  modded: [
-    'SURVIVAL.DGK.HE4D.NET',
-    'MODDED · NEOFORGE 1.21.1',
-    'CUSTOM MODPACK SERVER',
-    'CREATE · ICE AND FIRE · MORE',
-  ],
-  vanilla: [
-    'VANILLA.DGK.HE4D.NET',
-    'VANILLA · 1.21.1',
-    'PURE MINECRAFT SURVIVAL',
-    'NO MODS · NO LIMITS',
-  ],
-};
+const SERVER_LINES = [
+  'SURVIVAL.DGK.HE4D.NET',
+  'MODDED · NEOFORGE 1.21.1',
+  'CUSTOM MODPACK SERVER',
+  'CREATE · ICE AND FIRE · MORE',
+];
 
 function shuffle(arr) {
   const a = [...arr];
@@ -44,11 +35,8 @@ function shuffle(arr) {
   return a;
 }
 
-function buildTaglines(serverType) {
-  const server = SERVER_LINES[serverType] || SERVER_LINES.modded;
-  // Interleave: 2 server-specific, then 1 shared, repeat
-  const pool = shuffle([...server, ...SHARED_LINES]);
-  return pool;
+function buildTaglines() {
+  return shuffle([...SERVER_LINES, ...SHARED_LINES]);
 }
 
 function stopLoop() {
@@ -85,7 +73,7 @@ function typeLoop(el, taglines) {
         lineIdx = (lineIdx + 1) % taglines.length;
         // Reshuffle when we've cycled through all
         if (lineIdx === 0) {
-          const reshuffled = buildTaglines(currentServerType);
+          const reshuffled = buildTaglines();
           taglines.length = 0;
           taglines.push(...reshuffled);
         }
@@ -99,15 +87,12 @@ function typeLoop(el, taglines) {
   tick();
 }
 
-let currentServerType = 'modded';
-
-export function updateTypingTaglines(serverType) {
+export function updateTypingTaglines() {
   const el = document.getElementById('typing-text');
   if (!el) return;
-  if (serverType === currentServerType && currentTaglines.length > 0) return;
+  if (currentTaglines.length > 0) return;
 
-  currentServerType = serverType;
-  currentTaglines = buildTaglines(serverType);
+  currentTaglines = buildTaglines();
 
   stopLoop();
   el.textContent = '';
@@ -117,6 +102,6 @@ export function updateTypingTaglines(serverType) {
 export function initTypingTagline() {
   const el = document.getElementById('typing-text');
   if (!el) return;
-  currentTaglines = buildTaglines('modded');
+  currentTaglines = buildTaglines();
   typeLoop(el, currentTaglines);
 }

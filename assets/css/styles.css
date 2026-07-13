@@ -268,36 +268,6 @@ button:focus-visible {
   margin-bottom: 8px;
 }
 
-/* Map button — secondary */
-.map-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 8px;
-  padding: 8px 16px;
-  font-size: 13px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--text);
-  background: transparent;
-  border: 1px solid var(--border);
-  text-decoration: none;
-  transition: border-color 0.15s ease;
-}
-
-.map-button:hover,
-.map-button:focus-visible {
-  border-color: var(--text);
-  color: var(--text);
-}
-
-.map-button--disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
 .badge {
   display: inline-flex;
   align-items: center;

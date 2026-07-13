@@ -28,63 +28,32 @@ function updateAddressChip(server) {
   if (code) code.textContent = server.address;
 }
 
-function updateMapButton(server) {
-  const btn = document.querySelector('.map-button');
-  if (!btn) return;
-  const badge = btn.querySelector('.badge');
-  if (server.map) {
-    btn.href = server.map;
-    btn.classList.remove('map-button--disabled');
-    if (badge) badge.style.display = 'none';
-  } else {
-    btn.href = '#';
-    btn.classList.add('map-button--disabled');
-    if (badge) badge.style.display = '';
-  }
-}
-
 function updateNotice(server) {
   const notice = document.querySelector('.notice');
   if (!notice) return;
   notice.textContent = server.notice || '';
 }
 
-function updateInstallSteps(server) {
+function updateInstallSteps() {
   const stepsSection = document.querySelector('.install-steps');
   if (!stepsSection) return;
-
-  const isModded = server.type === 'modded';
-
-  // Step 1: CurseForge (modded) or Java (vanilla)
   const step1Title = stepsSection.querySelector('.step:nth-child(1) .step-title');
   const step1Desc = stepsSection.querySelector('.step:nth-child(1) .step-desc');
   if (step1Title && step1Desc) {
-    if (isModded) {
-      step1Title.textContent = 'Instala CurseForge';
-      step1Desc.textContent = 'Cliente de modpacks compatible con NeoForge 1.21.1.';
-    } else {
-      step1Title.textContent = 'Instala Minecraft Java';
-      step1Desc.textContent = 'Asegúrate de tener Minecraft Java Edition 1.21.1.';
-    }
+    step1Title.textContent = 'Instala CurseForge';
+    step1Desc.textContent = 'Cliente de modpacks compatible con NeoForge 1.21.1.';
   }
 
-  // Step 2: Download modpack (modded) or direct join (vanilla)
   const step2Title = stepsSection.querySelector('.step:nth-child(2) .step-title');
   const step2Desc = stepsSection.querySelector('.step:nth-child(2) .step-desc');
   if (step2Title && step2Desc) {
-    if (isModded) {
-      step2Title.textContent = 'Descarga el modpack';
-      step2Desc.textContent = 'Descarga el ZIP de la release más reciente abajo y cárgalo en CurseForge; los mods se instalan solos.';
-    } else {
-      step2Title.textContent = 'Agrega el servidor';
-      step2Desc.textContent = 'Pulsa "Unirse al Servidor" arriba, o copia la IP manualmente.';
-    }
+    step2Title.textContent = 'Descarga el modpack';
+    step2Desc.textContent = 'Descarga el ZIP de la release más reciente abajo y cárgalo en CurseForge; los mods se instalan solos.';
   }
 
-  // Step 3: Join (modded) or hide (vanilla — only 2 steps needed)
   const step3 = stepsSection.querySelector('.step:nth-child(3)');
   if (step3) {
-    step3.style.display = isModded ? '' : 'none';
+    step3.style.display = '';
   }
 }
 
@@ -131,16 +100,13 @@ function applyServerConfig(server) {
   }
 
   // Update typing taglines
-  updateTypingTaglines(server.type);
+  updateTypingTaglines();
 
   // Update address chip
   updateAddressChip(server);
 
-  // Update map link
-  updateMapButton(server);
-
   // Update install steps
-  updateInstallSteps(server);
+  updateInstallSteps();
 
   // Update notice
   updateNotice(server);

@@ -6,7 +6,7 @@
 //   name:    display name (Spanish OK)
 //   address: hostname the player adds in Minecraft
 //   mode:    'live' shows normally; 'planned' shows muted with a "Pronto" badge
-//   type:    'modded' shows mods + CurseForge steps; 'vanilla' hides them
+//   type:    'modded' shows mods + CurseForge steps
 //   notice:  optional message shown in the hero notice area (e.g. maintenance)
 //
 // To add a new mode (e.g. Hardcore):
@@ -17,8 +17,7 @@
 //   3. Push. Page picks it up next refresh.
 
 export const SERVERS = [
-  { name: 'Survival', address: 'survival.dgk.he4d.net', mode: 'live', type: 'modded',  map: 'https://survival.dgk.he4d.net/map' },
-  { name: 'Vanilla',  address: 'vanilla.dgk.he4d.net',  mode: 'live', type: 'vanilla', map: '' },
+  { name: 'Survival', address: 'survival.dgk.he4d.net', mode: 'live', type: 'modded' },
   // { name: 'Hardcore', address: 'hardcore.dgk.he4d.net', mode: 'planned', type: 'modded', map: '' },
 ];
 

@@ -75,7 +75,6 @@ ok('aria-atomic on status',          /id="status-container"[^>]*aria-atomic=/.te
 console.log('\n--- styles.css (sanity) ---');
 ok('no innerHTML in CSS',            !/innerHTML/.test(css));
 ok('join-button rule',               /\.join-button\s*\{/.test(css));
-ok('.map-button rule',               /\.map-button\s*\{/.test(css));
 ok('.address-chip rule',             /\.address-chip\s*\{/.test(css));
 ok('.status-dot.loading rule',       /\.status-dot\.loading/.test(css));
 ok('@keyframes status-pulse',        /@keyframes\s+status-pulse/.test(css));
