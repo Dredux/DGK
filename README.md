@@ -191,17 +191,6 @@ The release shows up in the page's Releases section on next refresh.
    ```
 3. Push. The Connect section updates automatically.
 
-### Flipping the map button from "Próximamente" to live
-
-When the BlueMap deployment at `https://map.dgk.he4d.net/` is ready:
-
-1. Open `index.html`.
-2. Find the `<a class="map-button">` block.
-3. Delete the `<span class="badge badge--soon">Próximamente</span>` line.
-4. Save → push to `main`. Done.
-
-The comment above the badge in the HTML explains the same change.
-
 ### Swapping the server address
 
 If the SRV record on Cloudflare is set up and resolving, the chip
@@ -260,8 +249,8 @@ for future work on a `_worker.js` API proxy.
 ## Files you might edit
 
 - `index.html` — copy, the IP chip value, the rules list, the meta
-  description, the og-image, the "Próximamente" badge on the map button,
-  the GitLab project meta tag, the notice content, the hero subtitle.
+  description, the og-image, the GitLab project meta tag, the notice content,
+  the hero subtitle.
 - `assets/css/styles.css` — design tokens in `:root` (lines 30–47) cover
   most visual tweaks. Section comments group the rest by feature.
 - `assets/js/main.js` — server name + address used to build the

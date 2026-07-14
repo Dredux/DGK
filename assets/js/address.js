@@ -1,37 +1,86 @@
-// address.js — server address chip with copy-to-clipboard.
+// address.js — join button copy-to-clipboard behavior.
 //
-// Clicking the chip copies the server address to the clipboard.
-// The clipboard icon swaps to a checkmark for 1.5s on success.
+// Clicking the CTA copies the server address to the clipboard and
+// temporarily swaps the label to confirm the action.
 //
 // Accessibility:
-//   - The button is a real <button type="button">, so keyboard focus
-//     and Enter/Space already work.
-//   - A separate sr-only <span id="copy-confirmation" aria-live="polite">
-//     receives a confirmation string after a successful copy so screen
-//     readers announce the outcome.
+//   - The CTA remains a standard focusable control, so keyboard behavior
+//     stays native.
 
-const CONFIRMATION_DURATION_MS = 1500;
+const CONFIRMATION_DURATION_MS = 2200;
+const DEFAULT_LABEL = 'Unirse al Servidor';
+const COPIED_LABEL = 'IP Copiada';
+const TYPE_SPEED_MS = 65;
+const ERASE_SPEED_MS = 35;
+const TRANSITION_PAUSE_MS = 80;
 
 export function initAddressChip() {
-  const chip = document.getElementById('copy-address');
-  if (!chip) return;
+  const button = document.getElementById('join-server');
+  if (!button) return;
 
-  const valueEl = document.getElementById('address-value');
-  const confirmationEl = document.getElementById('copy-confirmation');
-  if (!valueEl) return;
+  const labelEl = button.querySelector('.join-button-label') || button;
+  const cursorEl = button.querySelector('.join-button-cursor');
 
   let resetTimer = null;
+  let animationToken = 0;
+
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  const setCursorVisible = (visible) => {
+    if (!cursorEl) return;
+    cursorEl.hidden = !visible;
+  };
+
+  const cancelPendingAnimation = () => {
+    animationToken++;
+    if (resetTimer) {
+      clearTimeout(resetTimer);
+      resetTimer = null;
+    }
+  };
+
+  const animateLabelChange = async (targetText, token) => {
+    const startText = labelEl.textContent || '';
+
+    for (let index = startText.length; index >= 0; index--) {
+      if (token !== animationToken) return;
+      labelEl.textContent = startText.slice(0, index);
+      await sleep(ERASE_SPEED_MS);
+    }
+
+    await sleep(TRANSITION_PAUSE_MS);
+
+    for (let index = 0; index <= targetText.length; index++) {
+      if (token !== animationToken) return;
+      labelEl.textContent = targetText.slice(0, index);
+      await sleep(TYPE_SPEED_MS);
+    }
+  };
 
   const showCopiedState = () => {
-    chip.classList.add('is-copied');
-    if (confirmationEl) {
-      confirmationEl.textContent = 'Dirección del servidor copiada al portapapeles';
-    }
-    if (resetTimer) clearTimeout(resetTimer);
+    cancelPendingAnimation();
+    const token = animationToken;
+    button.classList.add('is-copied');
+    setCursorVisible(true);
+
+    animateLabelChange(COPIED_LABEL, token).catch((err) => {
+      console.error('Could not animate copied label.', err);
+    });
+
     resetTimer = setTimeout(() => {
-      chip.classList.remove('is-copied');
-      if (confirmationEl) confirmationEl.textContent = '';
-      resetTimer = null;
+      cancelPendingAnimation();
+      const resetToken = animationToken;
+      button.classList.remove('is-copied');
+      setCursorVisible(true);
+      animateLabelChange(DEFAULT_LABEL, resetToken)
+        .catch((err) => {
+          console.error('Could not animate default label.', err);
+        })
+        .finally(() => {
+          if (resetToken === animationToken) {
+            setCursorVisible(false);
+          }
+        });
     }, CONFIRMATION_DURATION_MS);
   };
 
@@ -54,8 +103,10 @@ export function initAddressChip() {
     return ok;
   };
 
-  chip.addEventListener('click', async () => {
-    const text = (valueEl.textContent || '').trim();
+  button.addEventListener('click', async (event) => {
+    event.preventDefault();
+
+    const text = (button.dataset.address || '').trim();
     if (!text) return;
 
     let copied = false;
@@ -73,7 +124,9 @@ export function initAddressChip() {
     if (copied) {
       showCopiedState();
     } else {
-      console.error('Could not copy address to clipboard.');
+      console.error('Could not copy server address to clipboard.');
     }
   });
+
+  setCursorVisible(false);
 }
