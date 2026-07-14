@@ -10,6 +10,7 @@ const css = read('assets/css/styles.css');
 const main = read('assets/js/main.js');
 const status = read('assets/js/status.js');
 const address = read('assets/js/address.js');
+const servers = read('assets/js/servers.js');
 const mods = read('assets/js/mods.js');
 
 let pass = 0, fail = 0;
@@ -61,6 +62,14 @@ ok('<section class="links">',        /<section\s+class="links"/.test(html));
 ok('<section class="releases">',     /<section\s+class="releases"/.test(html));
 ok('<section class="news">',         /<section\s+class="news"/.test(html));
 ok('<section class="rules">',        /<section\s+class="rules"/.test(html));
+ok('NO connect section',              !/<section\s+class="connect"/.test(html));
+ok('NO server-list hook',             !html.includes('id="server-list"'));
+ok('join button label text',          /Unirse al Servidor/.test(html));
+ok('join button aria-label',          /aria-label="Copiar la IP del servidor al portapapeles"/.test(html));
+ok('join button cursor',              /join-button-cursor/.test(html));
+ok('NO copy-address hook',            !html.includes('id="copy-address"'));
+ok('NO address-value hook',           !html.includes('id="address-value"'));
+ok('NO copy-confirmation hook',       !html.includes('id="copy-confirmation"'));
 ok('h1 in hero',                     /<header[\s\S]*<h1/.test(html));
 ok('hero-subtitle',                  /class="hero-subtitle"/.test(html));
 ok('divider line',                    /class="divider"/.test(html));
@@ -95,8 +104,9 @@ console.log('\n--- main.js (entry) ---');
 ok('imports status.js',              /import\s+\{[^}]*startStatusPolling[^}]*\}\s+from\s+['"]\.\/status\.js['"]/.test(main));
 ok('imports address.js',             /import\s+\{[^}]*initAddressChip[^}]*\}\s+from\s+['"]\.\/address\.js['"]/.test(main));
 ok('imports mods.js',                /import\s+\{[^}]*initModsList[^}]*\}\s+from\s+['"]\.\/mods\.js['"]/.test(main));
-ok('minecraft:// URI builder',       /minecraft:\/\/\?addServer=/.test(main));
-ok('encodeURIComponent for name',    /encodeURIComponent\(server\.name\)/.test(main));
+ok('imports servers config only',    /import\s+\{[^}]*getSelectedServer[^}]*\}\s+from\s+['"]\.\/servers\.js['"]/.test(main));
+ok('join CTA stores address in dataset', /dataset\.address\s*=\s*server\.address/.test(main));
+ok('join CTA toggles copied class',   /classList\.add\('is-copied'\)/.test(address));
 ok('DOMContentLoaded gate',          /DOMContentLoaded/.test(main));
 ok('NO innerHTML in main.js',        !/innerHTML/.test(main));
 
@@ -111,10 +121,19 @@ ok('textContent used',               /textContent/.test(status));
 
 console.log('\n--- address.js ---');
 ok('navigator.clipboard.writeText',  /navigator\.clipboard\.writeText/.test(address));
-ok('aria-live confirmation',         /aria-live/.test(address) || html.includes('aria-live'));
-ok('1.5s reset window',              /CONFIRMATION_DURATION_MS\s*=\s*1500/.test(address));
+ok('join-server handler',            /join-server/.test(address));
+ok('IP Copiada label',               /IP Copiada/.test(address));
+ok('Unirse al Servidor reset label', /Unirse al Servidor/.test(address));
+ok('2.2s reset window',              /CONFIRMATION_DURATION_MS\s*=\s*2200/.test(address));
+ok('typing cursor used',             /join-button-cursor/.test(address) || /typing-cursor/.test(html));
 ok('initAddressChip exported',       /export\s+function\s+initAddressChip/.test(address));
 ok('NO innerHTML in address.js',     !/innerHTML/.test(address));
+
+console.log('\n--- servers.js ---');
+ok('single active server',            /export\s+const\s+SERVERS\s*=\s*\[\s*\{[\s\S]*\}\s*\];/.test(servers));
+ok('getSelectedServer exported',      /export\s+function\s+getSelectedServer/.test(servers));
+ok('NO renderServers export',         !/export\s+function\s+renderServers/.test(servers));
+ok('NO onServerChange export',        !/export\s+function\s+onServerChange/.test(servers));
 
 console.log('\n--- mods.js ---');
 ok('GitLab repository tree endpoint', /gitlab\.com\/api\/v4\/projects/.test(mods));

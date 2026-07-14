@@ -1,0 +1,21 @@
+Moonlight Lib:
+added new native config screen
+fixed a server side issue
+
+AsyncParticles:
+Added a warning for potential race conditions during particle rendering.
+Added an option GPU Only Async Particle Tick.
+If enabled, only GPU particles will be ticked asynchronously.
+Refactored the light cache to avoid unnecessary refresh for GPU particles.
+
+MCA Reborn:
+7.7.21
+Fixed Villagers not being able to get through doors cause of their width.
+7.7.20
+Fixed Rumours not working and throwing an error.
+Fixed villager name changes not applying
+Fixed typo in pastries.json which caused an error
+
+Xaero's Minimap & Xaero's World Map:
+Improved block texture lookup and block translucency detection. It is now also exactly the same between the minimap and the world map mods as it was moved to a shared library.
+Map regions now save a lot more frequently when "Force Fast Writing" is used.

@@ -1,7 +1,6 @@
-// servers.js — server address list.
+// servers.js — active server configuration.
 //
-// Edit this file to add more game modes. Each entry shows up as a row
-// in the Connect section.
+// Edit this file to change the active server address or settings.
 //
 //   name:    display name (Spanish OK)
 //   address: hostname the player adds in Minecraft
@@ -18,68 +17,8 @@
 
 export const SERVERS = [
   { name: 'Survival', address: 'survival.dgk.he4d.net', mode: 'live', type: 'modded' },
-  // { name: 'Hardcore', address: 'hardcore.dgk.he4d.net', mode: 'planned', type: 'modded', map: '' },
 ];
 
-let selectedServerIndex = 0;
-const listeners = [];
-
 export function getSelectedServer() {
-  return SERVERS[selectedServerIndex] || SERVERS[0];
-}
-
-export function onServerChange(callback) {
-  listeners.push(callback);
-}
-
-function notifyListeners() {
-  const server = getSelectedServer();
-  for (const cb of listeners) cb(server);
-}
-
-export function renderServers(container) {
-  if (!container) return;
-  const rows = SERVERS.map((s, i) => {
-    const isPlanned = s.mode === 'planned';
-    const isSelected = i === selectedServerIndex;
-    return `
-      <li class="server-row${isPlanned ? ' server-row--planned' : ''}${isSelected ? ' server-row--selected' : ''}"
-          data-index="${i}" ${isPlanned ? 'aria-disabled="true"' : 'role="button" tabindex="0"'}>
-        <span class="server-row__name">${escapeHtml(s.name)}</span>
-        <code class="server-row__address">${escapeHtml(s.address)}</code>
-        ${isPlanned ? '<span class="server-row__badge">Pronto</span>' : ''}
-      </li>
-    `;
-  }).join('');
-  container.innerHTML = `<ul class="server-list">${rows}</ul>`;
-
-  container.querySelectorAll('.server-row:not(.server-row--planned)').forEach(row => {
-    row.addEventListener('click', () => {
-      const index = parseInt(row.dataset.index, 10);
-      if (!isNaN(index) && index !== selectedServerIndex) {
-        selectedServerIndex = index;
-        updateSelection(container);
-        notifyListeners();
-      }
-    });
-    row.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        row.click();
-      }
-    });
-  });
-}
-
-function updateSelection(container) {
-  container.querySelectorAll('.server-row').forEach(row => {
-    const index = parseInt(row.dataset.index, 10);
-    row.classList.toggle('server-row--selected', index === selectedServerIndex);
-  });
-}
-
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-  }[c]));
+  return SERVERS[0];
 }
