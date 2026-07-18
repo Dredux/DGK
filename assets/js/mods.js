@@ -11,7 +11,7 @@
 // in index.html. If the placeholder is still in place, we bail with a
 // console warning so the page doesn't spam a 404 from GitLab.
 //
-// The mods section is hidden for vanilla servers (no mods to show).
+// The mods section is hidden when there are no mods to show.
 
 const PLACEHOLDER_PROJECT = 'OWNER%2FREPO';
 let cachedData = null;

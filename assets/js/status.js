@@ -15,7 +15,7 @@
 //   - The container has role="status" + aria-live="polite" + aria-atomic="true"
 //     in the HTML, so screen readers announce changes as a whole.
 //
-// The status endpoint is dynamic — it updates when the selected server changes.
+// The status endpoint is dynamic — it updates when the active server changes.
 
 const STATUS_TIMEOUT_MS = 5000;
 const STATUS_REFRESH_MS = 60_000;
@@ -23,12 +23,6 @@ const STATUS_REFRESH_MS = 60_000;
 let currentAddress = null;
 let refreshTimer = null;
 let activeController = null;
-
-function setJoinButtonState(online) {
-  const btn = document.getElementById('join-server');
-  if (!btn) return;
-  btn.classList.toggle('is-offline', !online);
-}
 
 function buildPlayerText(textEl, online, max) {
   textEl.textContent = '';
@@ -53,7 +47,6 @@ export function checkServerStatus(address) {
   const controller = activeController;
 
   dot.className = 'status-dot loading';
-  setJoinButtonState(true);
   text.textContent = 'Comprobando servidor...';
 
   const timeoutId = setTimeout(() => controller.abort(), STATUS_TIMEOUT_MS);
@@ -70,14 +63,12 @@ export function checkServerStatus(address) {
 
       if (data && data.online) {
         dot.className = 'status-dot online';
-        setJoinButtonState(true);
         const players = data.players || {};
         const online = players.online ?? '?';
         const max = players.max ?? '?';
         buildPlayerText(text, online, max);
       } else {
         dot.className = 'status-dot offline';
-        setJoinButtonState(false);
         text.textContent = 'Servidor Offline';
       }
     })
@@ -86,7 +77,6 @@ export function checkServerStatus(address) {
       if (err.name === 'AbortError') return; // intentional abort, not an error
       console.warn('mcsrvstat.us fetch failed:', err && err.message);
       dot.className = 'status-dot';
-      setJoinButtonState(false);
       text.textContent = 'No se pudo obtener el estado';
     });
 }
