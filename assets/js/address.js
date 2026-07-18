@@ -8,7 +8,7 @@
 //     stays native.
 
 const CONFIRMATION_DURATION_MS = 2200;
-const DEFAULT_LABEL = 'Unirse al Servidor';
+const DEFAULT_LABEL = 'Copiar IP';
 const COPIED_LABEL = 'IP Copiada';
 const TYPE_SPEED_MS = 65;
 const ERASE_SPEED_MS = 35;

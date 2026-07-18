@@ -1015,6 +1015,30 @@ button:focus-visible {
   animation: skeleton-pulse 1.4s ease-in-out infinite;
 }
 
+/* Truncamiento individual del cuerpo de la noticia */
+.news-card__body--clamped {
+  max-height: 120px;        /* mismo valor que MAX_BODY_HEIGHT en JS */
+  overflow: hidden;
+  position: relative;
+}
+
+/* Degradado opcional para insinuar contenido oculto */
+.news-card__body--clamped::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2em;
+  background: linear-gradient(to bottom, transparent, var(--surface));
+  pointer-events: none;
+}
+
+/* Oculta las tarjetas más allá del límite */
+.news-card--hidden {
+  display: none;
+}
+
 /* ---------- 19. Powered by watermark ---------- */
 .powered-by {
   position: fixed;
