@@ -1,4 +1,4 @@
-# 📰 Últimas novedades
+# 📰 Notas del parche
 
 ## 🛠️ Correcciones generales
 

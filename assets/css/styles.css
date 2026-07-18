@@ -615,6 +615,150 @@ button:focus-visible {
   opacity: 0.8;
 }
 
+/* ---------- 11b. About page ---------- */
+.about-page {
+  align-items: stretch;
+}
+
+.about-main {
+  width: 100%;
+  max-width: 980px;
+  text-align: left;
+  padding: 48px 24px 96px;
+}
+
+.about-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  color: var(--fg-muted);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.about-hero {
+  margin-bottom: 28px;
+}
+
+.about-eyebrow {
+  color: var(--fg-muted);
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.about-hero h1 {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(32px, 5vw, 48px);
+  margin-bottom: 12px;
+  max-width: 760px;
+}
+
+.about-intro {
+  max-width: 760px;
+  color: var(--fg-dim);
+  font-size: 15px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.about-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px;
+}
+
+.about-card--image {
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  border: 0;
+}
+
+.about-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.about-card h2 {
+  font-family: 'Anton', sans-serif;
+  font-size: 22px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.about-card p,
+.about-card li {
+  color: var(--fg-dim);
+  font-size: 13px;
+  margin: 0 0 10px;
+}
+
+.about-list {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  padding: 0;
+}
+
+.about-list li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.about-list li::before {
+  content: "■";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--text);
+  font-size: 8px;
+}
+
+.about-section {
+  margin-top: 16px;
+}
+
+.about-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.about-cta {
+  display: inline-flex;
+  justify-content: center;
+  width: auto;
+  max-width: 240px;
+  margin-top: 16px;
+}
+
+@media (max-width: 720px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-image {
+    min-height: 220px;
+  }
+}
+
 /* ---------- 12. Rules ---------- */
 .rules {
   margin-top: 48px;
