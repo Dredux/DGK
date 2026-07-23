@@ -469,11 +469,75 @@ button:focus-visible {
 
 .modpack-intro {
   margin-top: 40px;
-  text-align: left;
+  text-align: center;
 }
 
-.modpack-intro .section-title {
+.modpack-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 18px;
+  background: linear-gradient(135deg, rgba(96,165,250,0.06), rgba(125,211,252,0.03));
+  border: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+  transition: transform 0.28s ease, opacity 0.36s ease;
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.modpack-card.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.modpack-body {
   text-align: center;
+  max-width: 640px;
+}
+
+.modpack-lead {
+  color: var(--fg-dim);
+  font-size: 15px;
+  margin: 8px 0 12px;
+}
+
+.modpack-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.button.small {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 1px solid var(--text);
+}
+
+.button.small.secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 720px) {
+  .modpack-card {
+    padding: 14px;
+  }
 }
 
 .card {
@@ -498,6 +562,17 @@ button:focus-visible {
   margin: 8px 0;
   color: var(--fg-dim);
   font-size: 13px;
+}
+
+/* Make card images responsive and adaptable to different sizes */
+.card-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  object-fit: cover;
 }
 
 .modpack-pillar {

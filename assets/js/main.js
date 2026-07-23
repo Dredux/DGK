@@ -15,6 +15,7 @@ import { initNews } from './news.js?v=1';
 import { getSelectedServer } from './servers.js';
 import { initThemeToggle } from './theme.js';
 import { initTypingTagline, updateTypingTaglines } from './typing.js';
+import { initModpackIntro } from './intro.js';
 
 function detectPlatform() {
   const ua = navigator.userAgent || '';
@@ -64,6 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initThemeToggle();
   initTypingTagline();
+  initModpackIntro();
   initAddressChip();
   initNews();
 

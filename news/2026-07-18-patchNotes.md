@@ -1,5 +1,3 @@
-# 📰 Notas del parche
-
 ## 🛠️ Correcciones generales
 
 Mejorada la compatibilidad entre múltiples mods y corregidos diversos cierres inesperados.

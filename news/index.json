@@ -1,15 +1,22 @@
 [
   {
     "id": "patchNotes",
-    "title": "Novedades 18/07/2026",
+    "title": "Notas del parche 18/07/2026",
     "date": "2026-07-18",
     "file": "2026-07-18-patchNotes.md"
   }
 
   ,{
     "id": "patchNotes",
-    "title": "Novedades 08/07/2026",
+    "title": "Notas del parche 08/07/2026",
     "date": "2026-07-08",
     "file": "2026-07-08-patchNotes.md"
+  }
+
+  ,{
+    "id": "patchNotes",
+    "title": "Notas del parche 23/07/2026",
+    "date": "2026-07-23",
+    "file": "2026-07-23-patchNotes.md"
   }
 ]
