@@ -202,7 +202,7 @@ function renderList(container, items) {
 
     const updateGlobal = () => {
       hiddenCards.forEach(card =>
-        card.classList.toggle('news-card--hidden', expanded)
+        card.classList.toggle('news-card--hidden', !expanded)
       );
       globalBtn.textContent = expanded
         ? 'Ver menos'
