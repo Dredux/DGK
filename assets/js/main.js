@@ -11,7 +11,7 @@ import { checkServerStatus, startStatusPolling } from './status.js';
 import { initAddressChip } from './address.js';
 import { initModsList, setModsVisible } from './mods.js';
 import { initReleases, setReleasesVisible } from './releases.js';
-import { initNews } from './news.js?v=1';
+import { initNews } from './news.js?v=2';
 import { getSelectedServer } from './servers.js';
 import { initThemeToggle } from './theme.js';
 import { initTypingTagline, updateTypingTaglines } from './typing.js';
