@@ -469,11 +469,75 @@ button:focus-visible {
 
 .modpack-intro {
   margin-top: 40px;
-  text-align: left;
+  text-align: center;
 }
 
-.modpack-intro .section-title {
+.modpack-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 18px;
+  background: linear-gradient(135deg, rgba(96,165,250,0.06), rgba(125,211,252,0.03));
+  border: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+  transition: transform 0.28s ease, opacity 0.36s ease;
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.modpack-card.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.modpack-body {
   text-align: center;
+  max-width: 640px;
+}
+
+.modpack-lead {
+  color: var(--fg-dim);
+  font-size: 15px;
+  margin: 8px 0 12px;
+}
+
+.modpack-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.button.small {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 1px solid var(--text);
+}
+
+.button.small.secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 720px) {
+  .modpack-card {
+    padding: 14px;
+  }
 }
 
 .card {
@@ -498,6 +562,17 @@ button:focus-visible {
   margin: 8px 0;
   color: var(--fg-dim);
   font-size: 13px;
+}
+
+/* Make card images responsive and adaptable to different sizes */
+.card-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  object-fit: cover;
 }
 
 .modpack-pillar {
@@ -613,6 +688,150 @@ button:focus-visible {
 
 .retry-button:active {
   opacity: 0.8;
+}
+
+/* ---------- 11b. About page ---------- */
+.about-page {
+  align-items: stretch;
+}
+
+.about-main {
+  width: 100%;
+  max-width: 980px;
+  text-align: left;
+  padding: 48px 24px 96px;
+}
+
+.about-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  color: var(--fg-muted);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.about-hero {
+  margin-bottom: 28px;
+}
+
+.about-eyebrow {
+  color: var(--fg-muted);
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.about-hero h1 {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(32px, 5vw, 48px);
+  margin-bottom: 12px;
+  max-width: 760px;
+}
+
+.about-intro {
+  max-width: 760px;
+  color: var(--fg-dim);
+  font-size: 15px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.about-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px;
+}
+
+.about-card--image {
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  border: 0;
+}
+
+.about-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.about-card h2 {
+  font-family: 'Anton', sans-serif;
+  font-size: 22px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.about-card p,
+.about-card li {
+  color: var(--fg-dim);
+  font-size: 13px;
+  margin: 0 0 10px;
+}
+
+.about-list {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  padding: 0;
+}
+
+.about-list li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.about-list li::before {
+  content: "■";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--text);
+  font-size: 8px;
+}
+
+.about-section {
+  margin-top: 16px;
+}
+
+.about-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.about-cta {
+  display: inline-flex;
+  justify-content: center;
+  width: auto;
+  max-width: 240px;
+  margin-top: 16px;
+}
+
+@media (max-width: 720px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-image {
+    min-height: 220px;
+  }
 }
 
 /* ---------- 12. Rules ---------- */
@@ -1013,6 +1232,30 @@ button:focus-visible {
   background: var(--surface);
   border: 1px solid var(--border);
   animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+/* Truncamiento individual del cuerpo de la noticia */
+.news-card__body--clamped {
+  max-height: 120px;        /* mismo valor que MAX_BODY_HEIGHT en JS */
+  overflow: hidden;
+  position: relative;
+}
+
+/* Degradado opcional para insinuar contenido oculto */
+.news-card__body--clamped::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2em;
+  background: linear-gradient(to bottom, transparent, var(--surface));
+  pointer-events: none;
+}
+
+/* Oculta las tarjetas más allá del límite */
+.news-card--hidden {
+  display: none;
 }
 
 /* ---------- 19. Powered by watermark ---------- */

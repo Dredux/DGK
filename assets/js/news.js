@@ -11,12 +11,11 @@
 //   ]
 //
 // Each .md file is rendered with marked.js (loaded via CDN in index.html).
-// First NEWS_LIMIT items are always visible; "Ver todo (N más)" reveals the rest.
-//
-// Rendering contract (elements must exist in index.html):
-//   - <div id="news-list"> — receives skeleton / list / error UI
+// - Only the first NEWS_LIMIT articles are visible; a "Ver todo" button reveals the rest.
+// - Inside each article, body text is clamped to MAX_BODY_HEIGHT px with its own "ver más".
 
-const NEWS_LIMIT = 3;
+const NEWS_LIMIT = 2;          // artículos visibles al inicio
+const MAX_BODY_HEIGHT = 120;   // altura máxima antes del truncado individual
 
 function getProject() {
   const meta = document.querySelector('meta[name="gitlab-project"]');
@@ -45,6 +44,8 @@ function clearNode(node) {
   while (node.firstChild) node.removeChild(node.firstChild);
 }
 
+// ---- Render states ----
+
 function renderLoading(container) {
   clearNode(container);
   container.setAttribute('aria-busy', 'true');
@@ -67,7 +68,6 @@ function renderEmpty(container) {
 function renderError(container, retry) {
   clearNode(container);
   container.setAttribute('aria-busy', 'false');
-
   const wrap = document.createElement('div');
   wrap.style.display = 'grid';
   wrap.style.gap = '8px';
@@ -91,10 +91,11 @@ function renderError(container, retry) {
   container.appendChild(wrap);
 }
 
-function renderItem(item, hidden) {
+// ---- Construcción de una tarjeta (con truncado individual) ----
+
+function renderItem(item) {
   const article = document.createElement('article');
   article.className = 'news-card';
-  if (hidden) article.classList.add('news-card--hidden');
 
   const head = document.createElement('header');
   head.className = 'news-card__head';
@@ -116,8 +117,6 @@ function renderItem(item, hidden) {
 
   const body = document.createElement('div');
   body.className = 'news-card__body';
-  // innerHTML is OK here — content comes from a controlled repo file,
-  // but we strip scripts defensively in case marked.js is unavailable.
   if (typeof marked !== 'undefined') {
     body.innerHTML = marked.parse(item.html || '');
   } else {
@@ -125,38 +124,108 @@ function renderItem(item, hidden) {
   }
   article.appendChild(body);
 
+  // Botón individual "ver más" (se mostrará solo si el contenido lo necesita)
+  const expandBtn = document.createElement('button');
+  expandBtn.type = 'button';
+  expandBtn.className = 'news__expand';
+  expandBtn.textContent = 'Ver más';
+  expandBtn.setAttribute('aria-label', 'Ampliar contenido de la noticia');
+  expandBtn.style.display = 'none'; // se decidirá al aplicar el clamp
+  article.appendChild(expandBtn);
+
+  let expanded = false;
+  expandBtn.addEventListener('click', () => {
+    expanded = !expanded;
+    if (expanded) {
+      body.classList.remove('news-card__body--clamped');
+      expandBtn.textContent = 'Ver menos';
+    } else {
+      body.classList.add('news-card__body--clamped');
+      expandBtn.textContent = 'Ver más';
+    }
+  });
+
   return article;
 }
+
+// ---- Aplica el truncado a los artículos actualmente visibles ----
+
+function applyClampToVisibleCards(container) {
+  const cards = container.querySelectorAll('.news-card:not(.news-card--hidden)');
+  cards.forEach(card => {
+    const body = card.querySelector('.news-card__body');
+    const btn = card.querySelector('.news__expand');
+    if (!body || !btn) return;
+
+    // Resetea el estado: sin clamp y botón oculto
+    body.classList.remove('news-card__body--clamped');
+    btn.style.display = 'none';
+
+    // Comprueba si necesita clamp (scrollHeight > MAX_BODY_HEIGHT)
+    if (body.scrollHeight > MAX_BODY_HEIGHT) {
+      body.classList.add('news-card__body--clamped');
+      btn.style.display = '';   // muestra el botón
+    }
+  });
+}
+
+// ---- Renderiza la lista completa ----
 
 function renderList(container, items) {
   clearNode(container);
   container.setAttribute('aria-busy', 'false');
 
-  const hasMore = items.length > NEWS_LIMIT;
+  if (!items.length) {
+    renderEmpty(container);
+    return;
+  }
 
-  items.forEach((item, i) => {
-    container.appendChild(renderItem(item, i >= NEWS_LIMIT));
+  // 1. Crear todas las tarjetas
+  items.forEach(item => container.appendChild(renderItem(item)));
+
+  // 2. Ocultar las que exceden NEWS_LIMIT
+  const cards = container.querySelectorAll('.news-card');
+  const hiddenCards = [];
+  cards.forEach((card, i) => {
+    if (i >= NEWS_LIMIT) {
+      card.classList.add('news-card--hidden');
+      hiddenCards.push(card);
+    }
   });
 
-  if (!hasMore) return;
+  // 3. Botón global "Ver todo" si hay artículos ocultos
+  if (hiddenCards.length > 0) {
+    const globalBtn = document.createElement('button');
+    globalBtn.type = 'button';
+    globalBtn.className = 'news__expand';
+    let expanded = false;
 
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'news__expand';
+    const updateGlobal = () => {
+      hiddenCards.forEach(card =>
+        card.classList.toggle('news-card--hidden', expanded)
+      );
+      globalBtn.textContent = expanded
+        ? 'Ver menos'
+        : `Ver todo (${hiddenCards.length} más)`;
 
-  let expanded = false;
-  const update = () => {
-    const hidden = container.querySelectorAll('.news-card--hidden');
-    hidden.forEach(el => el.classList.toggle('news-card--hidden', expanded));
-    btn.textContent = expanded
-      ? 'Ver menos'
-      : `Ver todo (${items.length - NEWS_LIMIT} más)`;
-  };
+      // Reaplica el clamp a los artículos que acaban de mostrarse/ocultarse
+      applyClampToVisibleCards(container);
+    };
 
-  btn.addEventListener('click', () => { expanded = !expanded; update(); });
-  update();
-  container.appendChild(btn);
+    globalBtn.addEventListener('click', () => {
+      expanded = !expanded;
+      updateGlobal();
+    });
+
+    updateGlobal(); // establece el texto inicial y aplica el clamp a los visibles
+    container.appendChild(globalBtn);
+  } else {
+    // Si no hay ocultos, solo aplica el clamp a los primeros (todos)
+    applyClampToVisibleCards(container);
+  }
 }
+
+// ---- Fetch principal ----
 
 async function fetchNews() {
   const container = document.getElementById('news-list');
@@ -174,7 +243,6 @@ async function fetchNews() {
     const apiBase = `https://gitlab.com/api/v4/projects/${project}/repository/files`;
     const manifestRes = await fetch(`${apiBase}/news%2Findex.json/raw?ref=main`);
     if (!manifestRes.ok) {
-      // Empty manifest is a valid state — show "no news yet" rather than error.
       if (manifestRes.status === 404) {
         renderEmpty(container);
         return;

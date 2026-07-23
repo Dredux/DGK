@@ -173,7 +173,7 @@ async function fetchReleases() {
 
   renderLoading(container);
 
-  const url = `https://gitlab.com/api/v4/projects/${project}/releases?per_page=5`;
+  const url = `https://gitlab.com/api/v4/projects/${project}/releases?per_page=1`;
 
   try {
     const res = await fetch(url);
