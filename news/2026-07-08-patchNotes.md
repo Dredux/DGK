@@ -1,5 +1,3 @@
-# 📰 Notas del parche
-
 ## 🛠️ Correcciones generales
 Solucionados diversos problemas de compatibilidad entre mods.
 Corregidos varios errores relacionados con JEI y la deduplicación de ingredientes.
