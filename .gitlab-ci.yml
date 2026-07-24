@@ -11,17 +11,16 @@ pack-and-release:
   script:
     - ZIP_NAME="dgk-modpack-${CI_COMMIT_TAG}.zip"
     - zip -r "$ZIP_NAME" mods/
-    - >
-      curl --fail
-      --header "JOB-TOKEN: ${CI_JOB_TOKEN}"
-      --header "Content-Type: application/json"
-      --data '{"tag_name":"'"${CI_COMMIT_TAG}"'","name":"Modpack '"${CI_COMMIT_TAG}"'","description":"Automated release","assets":{"links":[{"name":"'"${ZIP_NAME}"'","url":"'"${CI_PROJECT_URL}"'/-/'"jobs/${CI_JOB_ID}"'/artifacts/raw/'"${ZIP_NAME}"'","link_type":"package"}]}}'
-      "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/releases"
     - |
+      RELEASE_DATA='{"tag_name":"'"${CI_COMMIT_TAG}"'","name":"Modpack '"${CI_COMMIT_TAG}"'","description":"Automated release","assets":{"links":[{"name":"'"${ZIP_NAME}"'","url":"'"${CI_PROJECT_URL}"'/-/'"jobs/${CI_JOB_ID}"'/artifacts/raw/'"${ZIP_NAME}"'","link_type":"package"}]}}'
+
+      if ! curl --fail --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --header "Content-Type: application/json" --data "$RELEASE_DATA" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/releases"; then
+        echo "Release already exists, updating..."
+        curl --fail --request PUT --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --header "Content-Type: application/json" --data "$RELEASE_DATA" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/releases/${CI_COMMIT_TAG}"
+      fi
+
       echo "Enviando notificación a los jugadores en Discord..."
-      curl -X POST \
-      -H "Content-Type: application/json" \
-      -d '{
+      curl -X POST -H "Content-Type: application/json" -d '{
         "content": "🚀 **¡Nueva actualización del servidor disponible!**",
         "embeds": [{
           "title": "DgK Modpack - '"$CI_COMMIT_TAG"'",
