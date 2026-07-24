@@ -13,13 +13,64 @@ const COPIED_LABEL = 'IP Copiada';
 const TYPE_SPEED_MS = 65;
 const ERASE_SPEED_MS = 35;
 const TRANSITION_PAUSE_MS = 80;
+const TOAST_DURATION_MS = 2000;
+
+// Toast element cache
+let toastElement = null;
+let toastTimeout = null;
+
+function createToast(message) {
+  // Remove any existing toast
+  if (toastElement) {
+    toastElement.remove();
+    toastElement = null;
+  }
+  if (toastTimeout) {
+    clearTimeout(toastTimeout);
+    toastTimeout = null;
+  }
+
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.setAttribute('role', 'status');
+  el.setAttribute('aria-live', 'polite');
+  el.textContent = message;
+  document.body.appendChild(el);
+  toastElement = el;
+
+  // Force reflow to trigger transition
+  void el.offsetWidth;
+  el.classList.add('toast--visible');
+
+  // Auto-hide after TOAST_DURATION_MS
+  toastTimeout = setTimeout(() => {
+    if (el) {
+      el.classList.remove('toast--visible');
+      // Remove from DOM after transition
+      setTimeout(() => {
+        if (el.parentNode) {
+          el.remove();
+        }
+        if (toastElement === el) {
+          toastElement = null;
+        }
+      }, 400);
+    }
+    toastTimeout = null;
+  }, TOAST_DURATION_MS);
+}
 
 export function initAddressChip() {
-  const button = document.getElementById('join-server');
-  if (!button) return;
+  const copyButtons = [
+    document.getElementById('join-server'),
+    document.getElementById('copy-address'),
+  ].filter(Boolean);
 
-  const labelEl = button.querySelector('.join-button-label') || button;
-  const cursorEl = button.querySelector('.join-button-cursor');
+  if (!copyButtons.length) return;
+
+  const primaryButton = document.getElementById('join-server');
+  const primaryLabelEl = primaryButton?.querySelector('.join-button-label') || primaryButton;
+  const primaryCursorEl = primaryButton?.querySelector('.join-button-cursor');
 
   let resetTimer = null;
   let animationToken = 0;
@@ -27,8 +78,8 @@ export function initAddressChip() {
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
   const setCursorVisible = (visible) => {
-    if (!cursorEl) return;
-    cursorEl.hidden = !visible;
+    if (!primaryCursorEl) return;
+    primaryCursorEl.hidden = !visible;
   };
 
   const cancelPendingAnimation = () => {
@@ -39,12 +90,12 @@ export function initAddressChip() {
     }
   };
 
-  const animateLabelChange = async (targetText, token) => {
-    const startText = labelEl.textContent || '';
+  const animateLabelChange = async (labelEl, targetText, token) => {
+    const startText = labelEl?.textContent || '';
 
     for (let index = startText.length; index >= 0; index--) {
       if (token !== animationToken) return;
-      labelEl.textContent = startText.slice(0, index);
+      if (labelEl) labelEl.textContent = startText.slice(0, index);
       await sleep(ERASE_SPEED_MS);
     }
 
@@ -52,7 +103,7 @@ export function initAddressChip() {
 
     for (let index = 0; index <= targetText.length; index++) {
       if (token !== animationToken) return;
-      labelEl.textContent = targetText.slice(0, index);
+      if (labelEl) labelEl.textContent = targetText.slice(0, index);
       await sleep(TYPE_SPEED_MS);
     }
   };
@@ -60,19 +111,22 @@ export function initAddressChip() {
   const showCopiedState = () => {
     cancelPendingAnimation();
     const token = animationToken;
-    button.classList.add('is-copied');
+    primaryButton?.classList.add('is-copied');
     setCursorVisible(true);
 
-    animateLabelChange(COPIED_LABEL, token).catch((err) => {
+    animateLabelChange(primaryLabelEl, COPIED_LABEL, token).catch((err) => {
       console.error('Could not animate copied label.', err);
     });
+
+    // Show toast notification
+    createToast('IP copiada al portapapeles');
 
     resetTimer = setTimeout(() => {
       cancelPendingAnimation();
       const resetToken = animationToken;
-      button.classList.remove('is-copied');
+      primaryButton?.classList.remove('is-copied');
       setCursorVisible(true);
-      animateLabelChange(DEFAULT_LABEL, resetToken)
+      animateLabelChange(primaryLabelEl, DEFAULT_LABEL, resetToken)
         .catch((err) => {
           console.error('Could not animate default label.', err);
         })
@@ -103,10 +157,11 @@ export function initAddressChip() {
     return ok;
   };
 
-  button.addEventListener('click', async (event) => {
+  const handleCopyClick = async (event) => {
     event.preventDefault();
 
-    const text = (button.dataset.address || '').trim();
+    const target = event.currentTarget;
+    const text = (target?.dataset.address || '').trim();
     if (!text) return;
 
     let copied = false;
@@ -126,7 +181,18 @@ export function initAddressChip() {
     } else {
       console.error('Could not copy server address to clipboard.');
     }
-  });
+  };
+
+    const handleCopyKeydown = (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+      event.currentTarget.click();
+    };
+
+    copyButtons.forEach((button) => {
+      button.addEventListener('click', handleCopyClick);
+      button.addEventListener('keydown', handleCopyKeydown);
+    });
 
   setCursorVisible(false);
 }

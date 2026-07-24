@@ -25,8 +25,14 @@ function detectPlatform() {
 }
 
 function updateAddressChip(server) {
-  const link = document.getElementById('join-server');
-  if (link) link.dataset.address = server.address;
+  const copyTargets = [
+    document.getElementById('join-server'),
+    document.getElementById('copy-address'),
+  ];
+
+  copyTargets.forEach((element) => {
+    if (element) element.dataset.address = server.address;
+  });
 }
 
 let modsInitialized = false;
