@@ -61,6 +61,10 @@ html, body {
   min-height: 100vh;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   display: flex;
   flex-direction: column;
@@ -984,6 +988,7 @@ button:focus-visible {
   margin: 56px auto 0;
   max-width: 720px;
   text-align: left;
+  scroll-margin-top: 24px;
 }
 
 .releases .section-title {
