@@ -19,7 +19,7 @@ pack-and-release:
         curl --fail --request PUT --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --header "Content-Type: application/json" --data "$RELEASE_DATA" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/releases/${CI_COMMIT_TAG}"
       fi
 
-      echo "Enviando notificación a los jugadores en Discord..."
+            echo "Enviando notificación a los jugadores en Discord..."
       curl -X POST -H "Content-Type: application/json" -d '{
         "content": "🚀 **¡Nueva actualización del servidor disponible!**",
         "embeds": [{
@@ -34,7 +34,7 @@ pack-and-release:
             },
             {
               "name": "🌐 Página Web",
-              "value": "[Ver estado y novedades]('"${CI_PROJECT_URL}"')",
+              "value": "[Ver estado y novedades](https://dgk.he4d.net)",
               "inline": false
             }
           ],
