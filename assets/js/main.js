@@ -17,10 +17,62 @@ import { initThemeToggle } from './theme.js';
 import { initTypingTagline, updateTypingTaglines } from './typing.js';
 import { initModpackIntro } from './intro.js';
 
+const CURSEFORGE_LINKS = {
+  windows: {
+    label: 'CurseForge para Windows',
+    href: 'https://download.overwolf.com/install/Download?ExtensionId=cfiahnpaolfnlgaihhmobmnjdafknjnjdpdabpcm&utm_term=eyJkb21haW4iOiJjZi13ZWIifQ%3D%3D',
+  },
+  mac: {
+    label: 'CurseForge para Mac',
+    href: 'https://curseforge.overwolf.com/downloads/curseforge-latest.dmg',
+  },
+  linux: {
+    label: 'CurseForge para Linux',
+    href: 'https://curseforge.overwolf.com/downloads/curseforge-latest-linux.AppImage',
+    extra: 'En Linux también puedes elegir <a href="https://curseforge.overwolf.com/downloads/curseforge-latest-linux.AppImage" target="_blank" rel="noopener noreferrer">.AppImage</a> o <a href="https://curseforge.overwolf.com/downloads/curseforge-latest-linux.deb" target="_blank" rel="noopener noreferrer">.deb</a>.',
+  },
+};
+
 function detectPlatform() {
   const ua = navigator.userAgent || '';
   if (/android|iphone|ipad|ipod|windows phone|mobile/i.test(ua)) {
     document.body.classList.add('platform-no-java');
+    return null;
+  }
+
+  const platformHint = String(navigator.userAgentData?.platform || navigator.platform || ua).toLowerCase();
+  let platform = 'windows';
+
+  if (platformHint.includes('mac') || platformHint.includes('darwin')) {
+    platform = 'mac';
+  } else if (platformHint.includes('linux') || platformHint.includes('x11') || platformHint.includes('cros')) {
+    platform = 'linux';
+  } else if (platformHint.includes('win')) {
+    platform = 'windows';
+  }
+
+  document.body.classList.add(`platform-${platform}`);
+  document.body.dataset.platform = platform;
+  return platform;
+}
+
+function updateCurseForgeDownload(platform) {
+  const downloadLink = document.getElementById('curseforge-download');
+  const extra = document.getElementById('curseforge-download-extra');
+
+  if (!downloadLink || !extra) return;
+
+  const config = CURSEFORGE_LINKS[platform] || CURSEFORGE_LINKS.windows;
+
+  downloadLink.textContent = config.label;
+  downloadLink.href = config.href;
+
+  if (config.extra) {
+    extra.innerHTML = ` ${config.extra}`;
+    extra.hidden = false;
+  } else {
+    extra.textContent = '';
+    extra.hidden = true;
   }
 }
 
@@ -65,7 +117,7 @@ function applyServerConfig(server) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  detectPlatform();
+  const platform = detectPlatform();
 
   const server = getSelectedServer();
 
@@ -77,5 +129,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Apply initial server config and start polling
   applyServerConfig(server);
+  updateCurseForgeDownload(platform || 'windows');
 
 });
