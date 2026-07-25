@@ -1,274 +1,190 @@
-# D & GK Survival — Landing Page
+# DGK Minecraft — landing estática
 
-Static landing page for a small Minecraft survival server at
-**https://dgk.he4d.net/**. No build step, no framework, no backend —
-just a handful of HTML/CSS/JS files served by Cloudflare Pages.
+Sitio estático para el servidor de Minecraft DGK Survival: [https://dgk.he4d.net/](https://dgk.he4d.net/).
+No usa framework ni backend propio. El proyecto está hecho con HTML, CSS y JavaScript modular, y el contenido visible se alimenta desde APIs públicas y ficheros del propio repositorio.
 
-Brutalist monochrome design. Self-hosted fonts (Anton + Akzidenz Grotesk BE).
-Dark/light theme toggle with localStorage persistence.
+La interfaz está en español, usa un tema claro/oscuro con persistencia en `localStorage`, fuentes autoalojadas y un estilo brutalista monocromo.
 
-## Table of Contents
+## Qué hay aquí
 
-- [Architecture](#architecture)
-- [Project structure](#project-structure)
-- [Design](#design)
-- [Data sources](#data-sources)
-- [Deployment](#deployment)
-- [Day-to-day operations](#day-to-day-operations)
-- [Local dev](#local-dev)
-- [Cloudflare Workers Enhancements](#cloudflare-workers-enhancements-optional)
-- [Files you might edit](#files-you-might-edit)
-- [Files you should NOT need to touch](#files-you-should-not-need-to-touch)
+La página principal reúne estas piezas:
 
-## Architecture
+- Cabecera con estado del servidor, IP copiable y acceso a Discord.
+- Presentación breve del modpack y enlace a la sección de releases.
+- Novedades cargadas desde `news/index.json` y ficheros Markdown del repo.
+- Releases del modpack obtenidas desde GitLab Releases.
+- Guía de instalación para CurseForge y acceso al servidor.
+- Normas y FAQ del servidor.
+- Botón de tema, favicon adaptativo y metadatos OG/Twitter para compartir.
 
-| Layer         | Source                                                  |
-| ------------- | ------------------------------------------------------- |
-| Hosting       | Cloudflare Pages (custom domain `dgk.he4d.net`)         |
-| Server status | [mcsrvstat.us](https://mcsrvstat.us) (client-side)     |
-| Releases      | GitLab Releases API v4 (client-side, no auth)           |
-| Mod list      | GitLab repository tree API (client-side, no auth)       |
-| News          | GitLab repo `/news/` folder + marked.js for rendering   |
-| CI/CD         | GitLab CI — auto-zips mods on tag push                  |
-| DNS / TLS     | Cloudflare                                              |
+## Stack y datos
 
-The GitLab repo (`he4d_crew/dgk_minecraft`) is **public** — this is
-required for the client-side API calls to work without authentication.
+| Área | Fuente / implementación |
+| --- | --- |
+| Hosting | Cloudflare Workers Assets mediante `wrangler.jsonc` |
+| Sitio | HTML estático con módulos ES en `assets/js/` |
+| Estado del servidor | API de [mcsrvstat.us](https://mcsrvstat.us) |
+| Releases | GitLab Releases API |
+| Novedades | `news/index.json` + Markdown renderizado con `marked.js` |
+| Tema | `localStorage` + atributo `data-theme` |
+| Modpack | CI de GitLab que comprime `mods/` y publica un release |
 
-## Project structure
+El repositorio GitLab debe permanecer público para que el frontend pueda leer releases y noticias sin autenticación.
 
-```
+## Estructura del proyecto
+
+```text
 .
-├── index.html            # structure only — no inline styles or scripts
-├── _headers              # Cloudflare Pages: CSP + asset caching
-├── wrangler.jsonc        # Cloudflare deploy config (excludes mods from deploy)
-├── .gitlab-ci.yml        # CI pipeline: zip mods + create release on tag push
+├── index.html
+├── about.html
+├── 404.html
+├── _headers
+├── wrangler.jsonc
 ├── README.md
-├── mods/                 # .jar files — tracked in repo, excluded from deploy
-├── news/                 # news/info markdown files (consumed by news.js)
-│   ├── index.json        # manifest of news entries
-│   └── *.md              # one markdown file per news item
-├── scripts/
-│   ├── generate-og.js    # builds og-image.png (Node, no deps)
-│   └── verify.js         # project health check
-└── assets/
-    ├── css/styles.css    # single stylesheet, brutalist monochrome
-    ├── fonts/            # self-hosted TTF fonts
-    │   ├── Anton-Regular.ttf
-    │   └── Berthold-Akzidenz-Grotesk-BE-Regular.ttf
-    ├── js/
-    │   ├── main.js       # entry point
-    │   ├── status.js     # mcsrvstat.us widget
-    │   ├── address.js    # server address chip + copy-to-clipboard
-    │   ├── mods.js       # GitLab repo /mods/ folder listing
-    │   ├── releases.js   # GitLab Releases API listing
-    │   ├── news.js       # news manifest + markdown renderer
-    │   ├── servers.js    # server address list (config-driven)
-    │   ├── theme.js      # dark/light theme toggle + favicon swap
-    │   └── typing.js     # typing tagline animation
-    └── img/
-        ├── favicon.ico       # light theme favicon
-        ├── favicon_dark.ico  # dark theme favicon
-        └── og-image.png      # 1200×630 social preview
+├── mods/
+├── news/
+│   ├── index.json
+│   └── *.md
+├── assets/
+│   ├── css/styles.css
+│   ├── fonts/
+│   ├── img/
+│   └── js/
+│       ├── main.js
+│       ├── intro.js
+│       ├── news.js
+│       ├── releases.js
+│       ├── status.js
+│       ├── address.js
+│       ├── servers.js
+│       ├── theme.js
+│       └── typing.js
+└── scripts/
+    ├── generate-og.js
+    └── verify.js
 ```
 
-## Design
+## Cómo funciona
 
-Brutalist monochrome — no accent colors, no rounded corners, no gradients,
-no shadows. Black, white, and grey only.
+- [index.html](index.html) define la estructura principal y los metadatos.
+- [assets/js/main.js](assets/js/main.js) orquesta el arranque y activa cada módulo cuando el DOM está listo.
+- [assets/js/status.js](assets/js/status.js) consulta el estado del servidor y refresca cada 60 segundos.
+- [assets/js/address.js](assets/js/address.js) copia la IP del servidor y anima el botón de unión.
+- [assets/js/news.js](assets/js/news.js) lee el manifiesto de noticias y renderiza Markdown con `marked.js`.
+- [assets/js/releases.js](assets/js/releases.js) consume GitLab Releases y muestra los archivos descargables.
+- [assets/js/servers.js](assets/js/servers.js) contiene la configuración activa del servidor.
+- [assets/js/theme.js](assets/js/theme.js) gestiona el cambio de tema y el favicon.
+- [assets/js/typing.js](assets/js/typing.js) anima el texto de la cabecera.
 
-**Fonts** (self-hosted TTF in `assets/fonts/`):
-- Display: Anton (headings, section titles, buttons)
-- Body: Akzidenz Grotesk BE (paragraphs, labels, UI)
-- Monospace: system stack (addresses, code, tags)
+## Despliegue
 
-**Theme toggle**: top-right corner. Clicks flip `data-theme` on `<html>`
-between `dark` (default) and `light`. Persisted via `localStorage`.
-The favicon swaps between `favicon.ico` and `favicon_dark.ico` to match.
+### Cloudflare
 
-## Data sources
+El despliegue principal se define en [wrangler.jsonc](wrangler.jsonc). El comando de build crea `dist/` y copia solo los archivos públicos necesarios:
 
-1. **Server status** — `https://api.mcsrvstat.us/2/132.145.58.0`
-   Returns a JSON object with `online`, `players.online`, `players.max`.
-   Polled every 60 seconds; each request has a 5-second client timeout.
+- `index.html`
+- `404.html`
+- `robots.txt`
+- `_headers`
+- `assets/`
 
-2. **Releases** — `https://gitlab.com/api/v4/projects/{PROJECT}/releases?per_page=5`
-   Returns the latest 5 releases. Each has `tag_name`, `name`,
-   `description`, `released_at`, and `assets.links[]` with download URLs.
+El directorio `mods/` no se publica en el sitio. Se mantiene en el repositorio porque la CI de GitLab lo usa para generar el ZIP del modpack.
 
-3. **Mods** — `https://gitlab.com/api/v4/projects/{PROJECT}/repository/tree?path=mods&per_page=100&recursive=true`
-   Lists files in the repo's `/mods/` folder. Each file links to its
-   raw download URL with `?inline=false` to force download instead of
-   inline rendering.
+### GitLab CI
 
-4. **News** — `https://gitlab.com/{owner}/{repo}/-/raw/main/news/index.json`
-   followed by `https://gitlab.com/{owner}/{repo}/-/raw/main/news/<file>`
-   for each entry. Markdown is rendered client-side with marked.js.
+El archivo [\.gitlab-ci.yml](.gitlab-ci.yml) tiene dos responsabilidades:
 
-## Deployment
+1. En `main`, purga la caché de Cloudflare.
+2. En tags, comprime `mods/`, publica el ZIP como artefacto/release y envía la notificación correspondiente.
 
-### Cloudflare Pages
+No hace falta configurar un token personal para la parte de releases: el flujo usa `CI_JOB_TOKEN`.
 
-Push to `main` on the Git remote that Cloudflare Pages is watching.
-Cloudflare builds and deploys automatically within ~30 seconds.
+## Operación diaria
 
-The `wrangler.jsonc` config uses a build step that copies only deployable
-files (`index.html`, `_headers`, `assets/`) into a `dist/` folder. The
-`mods/` directory is large (hundreds of MB) and is excluded from the
-deploy — it only exists in the Git repo for CI to zip up for releases.
-
-### GitLab CI releases
-
-The `.gitlab-ci.yml` handles release packaging automatically.
-When you push a version tag, CI:
-
-1. Zips the `mods/` folder
-2. Stores the ZIP as a CI artifact
-3. Creates a GitLab Release with the ZIP as a download link
-
-This uses GitLab's built-in `CI_JOB_TOKEN` — no Personal Access Token
-or CI variables to configure. It works out of the box.
-
-> **Note**: The CI runner needs to be enabled for your project. For
-> GitLab.com repos it's enabled by default. For self-hosted instances,
-> go to Settings → CI/CD → Runners and ensure a runner is available.
-
-## Day-to-day operations
-
-### Updating the mod list
+### Añadir o actualizar un mod
 
 ```bash
-cp /path/to/new-mod-1.2.3.jar mods/
-git add mods/new-mod-1.2.3.jar
-git commit -m "Add new-mod 1.2.3"
+cp /ruta/al/mod-nuevo.jar mods/
+git add mods/mod-nuevo.jar
+git commit -m "Añade mod nuevo"
 git push
 ```
 
-The page picks up the new file on next load — no rebuild, no code change.
+El sitio no necesita rebuild para mostrar el cambio en la lista de mods, pero sí necesita que el repositorio esté actualizado para que el ZIP del release incluya el archivo nuevo.
 
-### Publishing a new release
-
-Push a version tag — CI handles the rest:
+### Publicar una release del modpack
 
 ```bash
-git tag v1.3
+git tag v1.3.0
 git push --tags
 ```
 
-CI will zip `mods/` and create a GitLab Release with the ZIP attached.
-The release shows up in the page's Releases section on next refresh.
+La pipeline genera el ZIP de `mods/`, lo publica y deja la release lista para que [assets/js/releases.js](assets/js/releases.js) la muestre en la web.
 
-### Posting a news entry
+### Publicar una noticia
 
-1. Create a markdown file in `news/`, e.g. `2026-07-12-event.md`:
-   ```markdown
-   # Build Competition This Saturday
+1. Añade un archivo Markdown en `news/`, por ejemplo `2026-07-25-parche.md`.
+2. Registra el archivo en [news/index.json](news/index.json).
+3. Haz commit y push.
 
-   First-place prize: 10 diamonds per build, voted by the community.
-   ```
-2. Add an entry to `news/index.json`:
-   ```json
-   [
-     {
-       "id": "build-comp-2026-07",
-       "title": "Build Competition",
-       "date": "2026-07-12",
-       "file": "2026-07-12-event.md"
-     }
-   ]
-   ```
-3. Commit + push. The page picks it up on next refresh.
+### Cambiar el servidor activo
 
-### Adding a new server mode
+Edita [assets/js/servers.js](assets/js/servers.js). Ahí se define el servidor activo, su dirección y si la web debe mostrar las secciones de modpack y releases.
 
-1. Create the SRV record on Cloudflare DNS:
-   ```
-   _minecraft._tcp.hardcore.dgk.he4d.net  SRV  0 5 25565 dgk.he4d.net
-   ```
-2. Edit `assets/js/servers.js` and uncomment/add the entry:
-   ```js
-   { name: 'Hardcore', address: 'hardcore.dgk.he4d.net', mode: 'live' },
-   ```
-3. Push. The Connect section updates automatically.
+Si cambia la dirección real del servidor, revisa también [assets/js/status.js](assets/js/status.js) y [assets/js/main.js](assets/js/main.js).
 
-### Swapping the server address
-
-If the SRV record on Cloudflare is set up and resolving, the chip
-displays `survival.dgk.he4d.net`. If SRV isn't ready yet, edit `index.html`
-and change the text inside `<code id="address-value">` to the bare IP
-(`132.145.58.0` or whatever the new IP is). The clipboard copy uses
-the same text. Port is shown in the hint paragraph below the chip.
-
-If the underlying IP/port actually changes, also update the
-`const address = '...'` constant in `assets/js/main.js` (for the Join
-button URI) and the `SERVER_IP` constant in `assets/js/status.js` (for
-the status widget endpoint).
-
-## Local dev
-
-There's no build step, so any static server works:
-
-```bash
-npx serve .
-# or
-python -m http.server 8080
-```
-
-Then open http://localhost:8080/. The page tries to reach GitLab for
-mods/releases/news — keep in mind the browser will block mixed content
-if you're on `http://` (it'll still work for HTTPS-served tests).
-
-### Regenerating the og-image
-
-The `og-image.png` is static, but if you change the title or address,
-regenerate it with the build helper:
+### Regenerar la imagen OG
 
 ```bash
 node scripts/generate-og.js
 ```
 
-Uses only Node's built-in modules — no `npm install`. The script lives
-outside `assets/` so it doesn't get deployed with the site.
+El script usa solo módulos nativos de Node y vuelve a generar [assets/img/og-image.png](assets/img/og-image.png).
 
-### Health check
-
-Run the verification script to check the project is in good shape:
+### Verificar el proyecto
 
 ```bash
 node scripts/verify.js
 ```
 
-Checks HTML structure, CSS rules, JS imports, file existence, and more.
+Este chequeo valida estructura HTML, enlaces, módulos JS y recursos estáticos esperados.
 
-## Cloudflare Workers Enhancements (Optional)
+## Desarrollo local
 
-The landing page works without Workers, but these enhancements can improve
-performance and reliability. See the [GitLab project](https://gitlab.com/he4d_crew/dgk_minecraft)
-for future work on a `_worker.js` API proxy.
+No hay build frontend ni instalación de dependencias. Puedes abrirlo con cualquier servidor estático:
 
-## Files you might edit
+```bash
+npx serve .
+# o
+python -m http.server 8080
+```
 
-- `index.html` — copy, the IP chip value, the rules list, the meta
-  description, the og-image, the GitLab project meta tag, the notice content,
-  the hero subtitle.
-- `assets/css/styles.css` — design tokens in `:root` (lines 30–47) cover
-  most visual tweaks. Section comments group the rest by feature.
-- `assets/js/main.js` — server name + address used to build the
-  `minecraft://` URI for the Join button.
-- `assets/js/status.js` — `SERVER_IP` for the mcsrvstat.us endpoint.
-- `assets/js/servers.js` — server modes list. Add new game modes here.
-- `assets/js/typing.js` — `TAGLINES` array for the cycling address text.
+Después abre `http://localhost:8080/`.
 
-## Files you should NOT need to touch
+Ten en cuenta que el sitio consulta APIs externas de GitLab y mcsrvstat.us, así que para pruebas reales conviene usar HTTPS o un entorno que no bloquee contenido mixto.
 
-- `assets/js/address.js`, `assets/js/mods.js`, `assets/js/releases.js`,
-  `assets/js/news.js`, `assets/js/theme.js` —
-  self-contained, all read config from meta tags or DOM.
-- `_headers` — CSP is intentionally strict; loosen only if you add a
-  new external resource.
-- `assets/fonts/` — drop new TTF files here if changing fonts, but
-  update `@font-face` in styles.css to reference them.
-- `wrangler.jsonc` — Cloudflare deploy config. Only change if you add
-  new files that need deploying.
-- `.gitlab-ci.yml` — CI pipeline. Only change if you modify the release
-  workflow.
+## Archivos que probablemente editarás
+
+- [index.html](index.html) para el copy principal, metadatos y estructura de secciones.
+- [assets/css/styles.css](assets/css/styles.css) para el diseño visual.
+- [assets/js/main.js](assets/js/main.js) para el arranque y la coordinación de módulos.
+- [assets/js/status.js](assets/js/status.js) para el endpoint y refresco del estado.
+- [assets/js/address.js](assets/js/address.js) para la lógica de copia de IP.
+- [assets/js/news.js](assets/js/news.js) para el comportamiento de novedades.
+- [assets/js/releases.js](assets/js/releases.js) para la lista de releases.
+- [assets/js/servers.js](assets/js/servers.js) para la configuración del servidor activo.
+- [news/index.json](news/index.json) y los Markdown de `news/` para publicar noticias.
+- [scripts/generate-og.js](scripts/generate-og.js) si cambias el título o la dirección visible en la imagen OG.
+
+## Archivos que no deberías tocar normalmente
+
+- [wrangler.jsonc](wrangler.jsonc) salvo que cambie el flujo de despliegue.
+- [_headers](_headers) salvo que cambie la política de cabeceras o caché.
+- [scripts/verify.js](scripts/verify.js) salvo que cambie la estructura que valida.
+- [404.html](404.html) salvo que quieras cambiar la página de error.
+
+## Notas
+
+- El sitio no usa backend propio.
+- `mods/` forma parte del repositorio aunque no se publique en la web.
+- Si cambias el nombre visible del servidor o su IP, revisa el HTML y los módulos de arranque para mantener coherencia.
