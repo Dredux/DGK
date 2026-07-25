@@ -27,10 +27,10 @@ const CURSEFORGE_LINKS = {
     href: 'https://curseforge.overwolf.com/downloads/curseforge-latest.dmg',
   },
   linux: {
-    label: 'CurseForge para Linux',
+    label: 'CurseForge con AppImage',
     href: 'https://curseforge.overwolf.com/downloads/curseforge-latest-linux.AppImage',
-    extra: 'En Linux también puedes elegir <a href="https://curseforge.overwolf.com/downloads/curseforge-latest-linux.AppImage" target="_blank" rel="noopener noreferrer">.AppImage</a> o <a href="https://curseforge.overwolf.com/downloads/curseforge-latest-linux.deb" target="_blank" rel="noopener noreferrer">.deb</a>.',
-  },
+    extra: 'o el paquete<a href="https://curseforge.overwolf.com/downloads/curseforge-latest-linux.deb" target="_blank" rel="noopener noreferrer"> deb de CurseForge</a>',
+  }
 };
 
 function detectPlatform() {
