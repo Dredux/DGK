@@ -29,7 +29,7 @@ const CURSEFORGE_LINKS = {
   linux: {
     label: 'CurseForge con AppImage',
     href: 'https://curseforge.overwolf.com/downloads/curseforge-latest-linux.AppImage',
-    extra: 'Alternativamente tambien puedes descargar aqui el paquete deb de CurseForge.',
+    extra: 'o el paquete<a href="https://curseforge.overwolf.com/downloads/curseforge-latest-linux.deb" target="_blank" rel="noopener noreferrer"> deb de CurseForge</a>.',
   }
 };
 
