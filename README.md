@@ -119,7 +119,7 @@ git tag v1.3.0
 git push --tags
 ```
 
-La pipeline genera el ZIP de `mods/`, lo publica y deja la release lista para que [assets/js/releases.js](assets/js/releases.js) la muestre en la web.
+La pipeline genera el ZIP de `mods/`, lo publica y deja la release lista para que [assets/js/releases.js](assets/js/releases.js) la muestre en la web. El enlace canónico de descarga que comparte la CI con Discord sale de esa misma release y no debe dejarse como placeholder ni depender de un ID de job fijo.
 
 ### Publicar una noticia
 
