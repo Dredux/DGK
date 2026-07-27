@@ -67,9 +67,7 @@ pack-and-release:
         '    },' \
         '    "timestamp": "'"$(date -u +%Y-%m-%dT%H:%M:%SZ)"'"' \
         '  }]' \
-        '}'
-      )
-
+        '}')
       curl -X POST -H "Content-Type: application/json" -d "$DISCORD_PAYLOAD" "$DISCORD_WEBHOOK_URL"
   artifacts:
     paths:
@@ -83,7 +81,7 @@ notify-discord-news:
     - main
   before_script:
     - apk add --no-cache git
+  variables:
+    SITE_URL: "https://dgk.he4d.net"   # Puedes cambiarlo si la URL cambia
   script:
-    - node --version
-    - npm --version || true
     - node scripts/notify-news-discord.js

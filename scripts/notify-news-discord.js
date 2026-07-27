@@ -6,7 +6,6 @@ const BEFORE = process.env.CI_COMMIT_BEFORE_SHA;
 const AFTER = process.env.CI_COMMIT_SHA;
 const WEBHOOK = process.env.DISCORD_WEBHOOK_URL;
 const SITE_URL = process.env.SITE_URL || 'https://dgk.he4d.net';
-const PROJECT_URL = process.env.CI_PROJECT_URL || null;
 
 if (!WEBHOOK) {
   console.log('DISCORD_WEBHOOK_URL not set — skipping notification.');
@@ -60,7 +59,6 @@ function extractFirstParagraph(md) {
     let newFiles = new Set(addedMd);
 
     if (indexChanged) {
-      // Try to get old and new index.json via git
       const oldIndexRaw = run(`git show ${BEFORE}:news/index.json`);
       const newIndexRaw = run(`git show ${AFTER}:news/index.json`);
       const oldIndex = safeJSON(oldIndexRaw) || [];
@@ -92,16 +90,16 @@ function extractFirstParagraph(md) {
       const meta = indexMap.get(fname) || {};
       const title = meta.title || fname;
       const date = meta.date || null;
-      let url = SITE_URL;
-      if (PROJECT_URL && AFTER) {
-        url = `${PROJECT_URL}/-/raw/${AFTER}/news/${fname}`;
-      }
+      // Enlace a la sección de novedades de la web
+      const url = `${SITE_URL}/#news`;
       const embed = {
         title,
-        description: excerpt || 'Ver noticia completa en el repositorio.',
+        description: excerpt || 'Ver noticia completa en la web.',
         url,
         timestamp: date ? new Date(date).toISOString() : undefined
       };
+      // Eliminamos campos undefined
+      if (!embed.timestamp) delete embed.timestamp;
       embeds.push(embed);
     }
 
