@@ -1,5 +1,6 @@
 stages:
   - clean-cache
+  - notify
   - release
 
 purge-cloudflare-pages-cache:
@@ -74,3 +75,15 @@ pack-and-release:
     paths:
       - "*.zip"
     expire_in: never
+
+notify-discord-news:
+  stage: notify
+  image: node:18-alpine
+  only:
+    - main
+  before_script:
+    - apk add --no-cache git
+  script:
+    - node --version
+    - npm --version || true
+    - node scripts/notify-news-discord.js

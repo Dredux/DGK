@@ -127,6 +127,28 @@ La pipeline genera el ZIP de `mods/`, lo publica y deja la release lista para qu
 2. Registra el archivo en [news/index.json](news/index.json).
 3. Haz commit y push.
 
+#### Notificaciones a Discord
+
+Se ha añadido una job en la CI que envía una notificación a Discord cuando se detecta una nueva noticia en `news/`.
+
+- **Variable requerida:** añade `DISCORD_WEBHOOK_URL` en Settings → CI/CD → Variables (protegida).  
+- **Opcional:** `SITE_URL` para que el enlace apunte al sitio público (por defecto `https://dgk.he4d.net`).  
+- **Qué detecta:** archivos nuevos `news/*.md` añadidos al commit y nuevas entradas registradas en `news/index.json`.
+- **Formato:** la job envía un embed por cada noticia (máx. 10 embeds por mensaje); incluye título, fecha (si existe), extracto (primer párrafo) y enlace al archivo raw del commit en GitLab o al `SITE_URL` si está configurado.
+
+Prueba rápida:
+
+1. Crea `news/2026-07-XX-test.md` con contenido de prueba.
+2. Añade la entrada correspondiente en `news/index.json`.
+3. `git add news/2026-07-XX-test.md news/index.json && git commit -m "Prueba: notificación Discord" && git push origin main`
+4. En GitLab, revisa la pipeline y el job `notify-discord-news`. Si la variable `DISCORD_WEBHOOK_URL` está configurada, deberías ver el mensaje en el canal de Discord.
+
+Notas operativas:
+
+- La notificación se envía desde la CI (sin servidor adicional).  
+- Si no quieres notificaciones automáticas, elimina o desactiva `DISCORD_WEBHOOK_URL` en las variables de CI.  
+- Si prefieres notificar también ediciones, puedo ajustar el script para detectar modificaciones además de adiciones.
+
 ### Cambiar el servidor activo
 
 Edita [assets/js/servers.js](assets/js/servers.js). Ahí se define el servidor activo, su dirección y si la web debe mostrar las secciones de modpack y releases.
