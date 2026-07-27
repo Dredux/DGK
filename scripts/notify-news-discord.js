@@ -93,9 +93,9 @@ function extractFirstParagraph(md) {
       // Enlace a la sección de novedades de la web
       const url = `${SITE_URL}/#news`;
       const embed = {
-        title,
-        description: excerpt || 'Ver noticia completa en la web.',
-        url,
+        title: title,
+        description: `📢 Nueva noticia: ${title}. Consulta los detalles en la web.`,
+        url: url,
         timestamp: date ? new Date(date).toISOString() : undefined
       };
       // Eliminamos campos undefined
