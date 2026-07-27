@@ -57,7 +57,7 @@ pack-and-release:
         '      },' \
         '      {' \
         '        "name": "🌐 Página Web",' \
-        '        "value": "[Ver estado y novedades](https://he4d.net)",' \
+        '        "value": "[Ver estado y novedades](https://dgk.he4d.net)",' \
         '        "inline": false' \
         '      }' \
         '    ],' \
