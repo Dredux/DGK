@@ -97,10 +97,10 @@ El directorio `mods/` no se publica en el sitio. Se mantiene en el repositorio p
 El archivo `.gitlab-ci.yml` tiene dos stages:
 
 - **`notify`**: en `main`, ejecuta `scripts/notify-news-discord.js` para enviar a Discord un aviso de las nuevas noticias añadidas.
-- **`release`**: cuando se crea un tag, comprime `mods/`, publica el ZIP como release y envía la notificación correspondiente (también por Discord).
+- **`release`**: cuando se crea un tag, comprime `mods/`, publica el ZIP como release y envía la notificación a Discord y, si está configurado, un email a través de Make.
 
 No hace falta configurar un token personal para la parte de releases: el flujo usa `CI_JOB_TOKEN`.  
-Para las notificaciones, es necesario definir la variable `DISCORD_WEBHOOK_URL` en la configuración del proyecto (Settings → CI/CD → Variables).
+Para las notificaciones, es necesario definir la variable `DISCORD_WEBHOOK_URL` en la configuración del proyecto (Settings → CI/CD → Variables). Si también quieres enviar correos desde Make, añade `MAKE_WEBHOOK_URL` y haz que tu escenario reciba el payload JSON para transformarlo en email.
 
 ## Operación diaria
 
@@ -194,3 +194,4 @@ Ten en cuenta que el sitio consulta APIs externas de GitLab y mcsrvstat.us, así
 - `mods/` forma parte del repositorio aunque no se publique en la web.
 - Si cambias el nombre visible del servidor o su IP, revisa el HTML y los módulos de arranque para mantener coherencia.
 - La variable `DISCORD_WEBHOOK_URL` debe estar configurada en GitLab para que los envíos funcionen.
+- Si quieres correos automáticos vía Make, define también `MAKE_WEBHOOK_URL`.
