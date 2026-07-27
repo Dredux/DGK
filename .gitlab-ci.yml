@@ -1,3 +1,7 @@
+stages:
+  - notify
+  - release
+
 pack-and-release:
   stage: release
   image: alpine:latest
@@ -84,3 +88,15 @@ pack-and-release:
     paths:
       - "*.zip"
     expire_in: never
+
+notify-discord-news:
+  stage: notify
+  image: node:18-alpine
+  only:
+    - main
+  before_script:
+    - apk add --no-cache git
+  variables:
+    SITE_URL: "https://dgk.he4d.net"
+  script:
+    - node scripts/notify-news-discord.js
