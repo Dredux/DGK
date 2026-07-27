@@ -94,15 +94,13 @@ El directorio `mods/` no se publica en el sitio. Se mantiene en el repositorio p
 
 ### GitLab CI
 
-El archivo `.gitlab-ci.yml` tiene tres stages:
+El archivo `.gitlab-ci.yml` tiene dos stages:
 
-- **`clean-cache`**: en la rama `main`, purga la caché de Cloudflare.
 - **`notify`**: en `main`, ejecuta `scripts/notify-news-discord.js` para enviar a Discord un aviso de las nuevas noticias añadidas.
 - **`release`**: cuando se crea un tag, comprime `mods/`, publica el ZIP como release y envía la notificación correspondiente (también por Discord).
 
 No hace falta configurar un token personal para la parte de releases: el flujo usa `CI_JOB_TOKEN`.  
 Para las notificaciones, es necesario definir la variable `DISCORD_WEBHOOK_URL` en la configuración del proyecto (Settings → CI/CD → Variables).
-Para la purga de Cloudflare, también deben existir `CF_ZONE_ID` y `CF_API_TOKEN`; si falta cualquiera de las dos, el job falla antes de intentar la request.
 
 ## Operación diaria
 
