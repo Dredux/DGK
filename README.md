@@ -102,6 +102,7 @@ El archivo `.gitlab-ci.yml` tiene tres stages:
 
 No hace falta configurar un token personal para la parte de releases: el flujo usa `CI_JOB_TOKEN`.  
 Para las notificaciones, es necesario definir la variable `DISCORD_WEBHOOK_URL` en la configuración del proyecto (Settings → CI/CD → Variables).
+Para la purga de Cloudflare, también deben existir `CF_ZONE_ID` y `CF_API_TOKEN`; si falta cualquiera de las dos, el job falla antes de intentar la request.
 
 ## Operación diaria
 
