@@ -1,5 +1,12 @@
 [
   {
+    "id": "news",
+    "title": "Aviso de mantenimiento",
+    "date": "2026-07-27",
+    "file": "2026-07-27-news.md"
+  }
+
+  ,{
     "id": "patchNotes",
     "title": "Notas del parche",
     "date": "2026-07-26",
