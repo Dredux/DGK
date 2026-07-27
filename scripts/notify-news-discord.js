@@ -34,22 +34,6 @@ function getChangedFiles(before, after) {
   });
 }
 
-function extractFirstParagraph(md) {
-  if (!md) return '';
-  // Remove frontmatter
-  md = md.replace(/^---[\s\S]*?---\n/, '');
-  // Remove code blocks
-  md = md.replace(/```[\s\S]*?```/g, '');
-  // Remove headings
-  md = md.replace(/^#+\s*/gm, '');
-  // Split into paragraphs
-  const parts = md.split(/\n{2,}/).map(p => p.replace(/\n/g, ' ').trim()).filter(Boolean);
-  if (parts.length === 0) return '';
-  let p = parts[0];
-  if (p.length > 250) p = p.slice(0, 247) + '...';
-  return p;
-}
-
 (async () => {
   try {
     const changed = getChangedFiles(BEFORE, AFTER);
@@ -83,23 +67,14 @@ function extractFirstParagraph(md) {
 
     const embeds = [];
     for (const fname of files) {
-      const path = `news/${fname}`;
-      let md = '';
-      try { md = fs.readFileSync(path, 'utf8'); } catch (e) { md = ''; }
-      const excerpt = extractFirstParagraph(md) || '';
       const meta = indexMap.get(fname) || {};
       const title = meta.title || fname;
-      const date = meta.date || null;
-      // Enlace a la sección de novedades de la web
       const url = `${SITE_URL}/#news`;
       const embed = {
         title: title,
-        description: `📢 Consulta los detalles en la web.`,
-        url: url,
-        timestamp: date ? new Date(date).toISOString() : undefined
+        description: '📢 Consulta los detalles en la web.',
+        url: url
       };
-      // Eliminamos campos undefined
-      if (!embed.timestamp) delete embed.timestamp;
       embeds.push(embed);
     }
 
