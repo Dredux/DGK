@@ -1,22 +1,15 @@
 [
   {
-    "id": "maintenance",
-    "title": "Servidor Abierto - 28 de julio",
-    "date": "2026-07-28",
-    "file": "2026-07-28-maintenance.md"
-  }
-
-  ,{
-    "id": "maintenance",
-    "title": "Mantenimiento - 28 de julio",
-    "date": "2026-07-27",
-    "file": "2026-07-27-maintenance.md"
-  }
-
-  ,{
     "id": "patchNotes",
-    "title": "Notas del parche",
-    "date": "2026-07-26",
-    "file": "2026-07-26-patchNotes.md"
+    "title": "Notas del parche - 29 de julio",
+    "date": "2026-07-29",
+    "file": "2026-07-29-patchNotes.md"
+  }
+
+  ,{
+    "id": "maintenance",
+    "title": "Mantenimiento - 29 de julio",
+    "date": "2026-07-29",
+    "file": "2026-07-29-maintenance.md"
   }
 ]
