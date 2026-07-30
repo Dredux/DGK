@@ -587,6 +587,10 @@ button:focus-visible {
   .modpack-card {
     padding: 14px;
   }
+  /* Oculta la pista de dirección en pantallas móviles */
+  .address-hint {
+    display: none;
+  }
 }
 
 .card {
