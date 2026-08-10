@@ -1,6 +1,12 @@
 [
   {
     "id": "patchNotes",
+    "title": "Notas del parche - 10 de agosto",
+    "date": "2026-08-10",
+    "file": "2026-08-10-patchNotes.md"
+  },
+  {
+    "id": "patchNotes",
     "title": "Notas del parche - 4 de agosto",
     "date": "2026-08-04",
     "file": "2026-08-04-patchNotes.md"
