@@ -1,0 +1,74 @@
+const TYPE_SPEED_MS = 75;
+const ERASE_SPEED_MS = 38;
+const PAUSE_MS = 2800;
+
+let activeTimer: number | null = null;
+
+const TAGLINES = [
+  'NETHERITE EDITION · NEOFORGE 1.21.1',
+  'CURATED BY DREDUX & GHOSTKAGE',
+  'POWERED BY HE4D GAMING',
+  'CREATE ECOSYSTEM · ALEXs COLLECTION · STELLARITY',
+  'YUNGs COLLECTION · CATACLYSM · MCA REBORN',
+  'MOWZIEs MOBS · DEEPER AND DARKER · TENSURA SERIES',
+  'SOPHISTICATED BACKPACKS · DISTANT HORIZONS · INCENDIUM',
+  'MINECRAFT MODERNO Y AMPLIADO',
+];
+
+function shuffle(arr: string[]): string[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+export function initTypingTagline() {
+  const el = document.getElementById('typing-text');
+  if (!el) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = TAGLINES[0];
+    return;
+  }
+
+  let taglines = [TAGLINES[0], ...shuffle(TAGLINES.slice(1))];
+  let lineIdx = 0;
+  let charIdx = 0;
+  let erasing = false;
+
+  if (activeTimer) clearTimeout(activeTimer);
+
+  function tick() {
+    const line = taglines[lineIdx];
+
+    if (!erasing) {
+      charIdx++;
+      el!.textContent = line.slice(0, charIdx);
+
+      if (charIdx === line.length) {
+        erasing = true;
+        activeTimer = window.setTimeout(tick, PAUSE_MS);
+        return;
+      }
+      activeTimer = window.setTimeout(tick, TYPE_SPEED_MS);
+    } else {
+      charIdx--;
+      el!.textContent = line.slice(0, charIdx);
+
+      if (charIdx === 0) {
+        erasing = false;
+        lineIdx = (lineIdx + 1) % taglines.length;
+        if (lineIdx === 0) {
+          taglines = shuffle(TAGLINES);
+        }
+        activeTimer = window.setTimeout(tick, TYPE_SPEED_MS);
+        return;
+      }
+      activeTimer = window.setTimeout(tick, ERASE_SPEED_MS);
+    }
+  }
+
+  tick();
+}

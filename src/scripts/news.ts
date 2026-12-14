@@ -1,29 +1,26 @@
-// news.js — News/Info section, fed from /news/index.json + .md files in GitLab.
-//
-// Manifest format (news/index.json in repo):
-//   [
-//     {
-//       "id": "v1.2-launch",
-//       "title": "Server Launch Update",
-//       "date": "2026-07-07",
-//       "file": "2026-07-07-v1.2-launch.md"
-//     }
-//   ]
-//
-// Each .md file is rendered with marked.js (loaded via CDN in index.html).
-// - Only the first NEWS_LIMIT articles are visible; a "Ver todo" button reveals the rest.
-// - Inside each article, body text is clamped to MAX_BODY_HEIGHT px with its own "ver más".
+import { marked } from 'marked';
 
-const NEWS_LIMIT = 2;          // artículos visibles al inicio
-const MAX_BODY_HEIGHT = 120;   // altura máxima antes del truncado individual
+const NEWS_LIMIT = 2;
+const MAX_BODY_HEIGHT = 140;
 
-function getProject() {
+interface NewsManifestEntry {
+  id?: string;
+  title?: string;
+  date?: string;
+  file: string;
+}
+
+interface NewsItem extends NewsManifestEntry {
+  markdown: string;
+}
+
+function getProject(): string | null {
   const meta = document.querySelector('meta[name="gitlab-project"]');
   if (!meta) return null;
   return (meta.getAttribute('content') || '').trim() || null;
 }
 
-function formatDate(iso) {
+function formatDate(iso?: string): string {
   if (!iso) return '';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '';
@@ -34,19 +31,11 @@ function formatDate(iso) {
   });
 }
 
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-  }[c]));
-}
-
-function clearNode(node) {
+function clearNode(node: HTMLElement) {
   while (node.firstChild) node.removeChild(node.firstChild);
 }
 
-// ---- Render states ----
-
-function renderLoading(container) {
+function renderLoading(container: HTMLElement) {
   clearNode(container);
   container.setAttribute('aria-busy', 'true');
   for (let i = 0; i < 2; i++) {
@@ -56,7 +45,7 @@ function renderLoading(container) {
   }
 }
 
-function renderEmpty(container) {
+function renderEmpty(container: HTMLElement) {
   clearNode(container);
   container.setAttribute('aria-busy', 'false');
   const p = document.createElement('p');
@@ -65,17 +54,17 @@ function renderEmpty(container) {
   container.appendChild(p);
 }
 
-function renderError(container, retry) {
+function renderError(container: HTMLElement, retry: () => void) {
   clearNode(container);
   container.setAttribute('aria-busy', 'false');
   const wrap = document.createElement('div');
   wrap.style.display = 'grid';
-  wrap.style.gap = '8px';
+  wrap.style.gap = '10px';
   wrap.style.justifyItems = 'start';
 
   const msg = document.createElement('p');
   msg.className = 'news-error';
-  msg.textContent = 'No se pudieron cargar las noticias — reintentar';
+  msg.textContent = 'No se pudieron cargar las noticias.';
 
   const btn = document.createElement('button');
   btn.type = 'button';
@@ -91,9 +80,7 @@ function renderError(container, retry) {
   container.appendChild(wrap);
 }
 
-// ---- Construcción de una tarjeta (con truncado individual) ----
-
-function renderItem(item) {
+function renderItem(item: NewsItem): HTMLElement {
   const article = document.createElement('article');
   article.className = 'news-card';
 
@@ -117,20 +104,15 @@ function renderItem(item) {
 
   const body = document.createElement('div');
   body.className = 'news-card__body';
-  if (typeof marked !== 'undefined') {
-    body.innerHTML = marked.parse(item.html || '');
-  } else {
-    body.innerHTML = `<pre>${escapeHtml(item.html || '')}</pre>`;
-  }
+  body.innerHTML = marked.parse(item.markdown || '', { async: false }) as string;
   article.appendChild(body);
 
-  // Botón individual "ver más" (se mostrará solo si el contenido lo necesita)
   const expandBtn = document.createElement('button');
   expandBtn.type = 'button';
   expandBtn.className = 'news__expand';
   expandBtn.textContent = 'Ver más';
   expandBtn.setAttribute('aria-label', 'Ampliar contenido de la noticia');
-  expandBtn.style.display = 'none'; // se decidirá al aplicar el clamp
+  expandBtn.style.display = 'none';
   article.appendChild(expandBtn);
 
   let expanded = false;
@@ -148,30 +130,24 @@ function renderItem(item) {
   return article;
 }
 
-// ---- Aplica el truncado a los artículos actualmente visibles ----
-
-function applyClampToVisibleCards(container) {
+function applyClampToVisibleCards(container: HTMLElement) {
   const cards = container.querySelectorAll('.news-card:not(.news-card--hidden)');
-  cards.forEach(card => {
-    const body = card.querySelector('.news-card__body');
-    const btn = card.querySelector('.news__expand');
+  cards.forEach((card) => {
+    const body = card.querySelector('.news-card__body') as HTMLElement | null;
+    const btn = card.querySelector('.news__expand') as HTMLElement | null;
     if (!body || !btn) return;
 
-    // Resetea el estado: sin clamp y botón oculto
     body.classList.remove('news-card__body--clamped');
     btn.style.display = 'none';
 
-    // Comprueba si necesita clamp (scrollHeight > MAX_BODY_HEIGHT)
     if (body.scrollHeight > MAX_BODY_HEIGHT) {
       body.classList.add('news-card__body--clamped');
-      btn.style.display = '';   // muestra el botón
+      btn.style.display = '';
     }
   });
 }
 
-// ---- Renderiza la lista completa ----
-
-function renderList(container, items) {
+function renderList(container: HTMLElement, items: NewsItem[]) {
   clearNode(container);
   container.setAttribute('aria-busy', 'false');
 
@@ -180,12 +156,10 @@ function renderList(container, items) {
     return;
   }
 
-  // 1. Crear todas las tarjetas
-  items.forEach(item => container.appendChild(renderItem(item)));
+  items.forEach((item) => container.appendChild(renderItem(item)));
 
-  // 2. Ocultar las que exceden NEWS_LIMIT
   const cards = container.querySelectorAll('.news-card');
-  const hiddenCards = [];
+  const hiddenCards: Element[] = [];
   cards.forEach((card, i) => {
     if (i >= NEWS_LIMIT) {
       card.classList.add('news-card--hidden');
@@ -193,7 +167,6 @@ function renderList(container, items) {
     }
   });
 
-  // 3. Botón global "Ver todo" si hay artículos ocultos
   if (hiddenCards.length > 0) {
     const globalBtn = document.createElement('button');
     globalBtn.type = 'button';
@@ -201,14 +174,8 @@ function renderList(container, items) {
     let expanded = false;
 
     const updateGlobal = () => {
-      hiddenCards.forEach(card =>
-        card.classList.toggle('news-card--hidden', !expanded)
-      );
-      globalBtn.textContent = expanded
-        ? 'Ver menos'
-        : `Ver todo (${hiddenCards.length} más)`;
-
-      // Reaplica el clamp a los artículos que acaban de mostrarse/ocultarse
+      hiddenCards.forEach((card) => card.classList.toggle('news-card--hidden', !expanded));
+      globalBtn.textContent = expanded ? 'Ver menos' : `Ver todo (${hiddenCards.length} más)`;
       applyClampToVisibleCards(container);
     };
 
@@ -217,15 +184,12 @@ function renderList(container, items) {
       updateGlobal();
     });
 
-    updateGlobal(); // establece el texto inicial y aplica el clamp a los visibles
+    updateGlobal();
     container.appendChild(globalBtn);
   } else {
-    // Si no hay ocultos, solo aplica el clamp a los primeros (todos)
     applyClampToVisibleCards(container);
   }
 }
-
-// ---- Fetch principal ----
 
 async function fetchNews() {
   const container = document.getElementById('news-list');
@@ -249,25 +213,27 @@ async function fetchNews() {
       }
       throw new Error(`manifest: ${manifestRes.status}`);
     }
-    const manifest = await manifestRes.json();
+    const manifest: NewsManifestEntry[] = await manifestRes.json();
 
     if (!Array.isArray(manifest) || manifest.length === 0) {
       renderEmpty(container);
       return;
     }
 
-    const items = await Promise.all(manifest.map(async entry => {
-      try {
-        const mdRes = await fetch(`${apiBase}/${encodeURIComponent('news/' + entry.file)}/raw?ref=main`);
-        if (!mdRes.ok) {
-          return { ...entry, html: '<p><em>(contenido no disponible)</em></p>' };
+    const items: NewsItem[] = await Promise.all(
+      manifest.map(async (entry) => {
+        try {
+          const mdRes = await fetch(`${apiBase}/${encodeURIComponent('news/' + entry.file)}/raw?ref=main`);
+          if (!mdRes.ok) {
+            return { ...entry, markdown: '*(contenido no disponible)*' };
+          }
+          const md = await mdRes.text();
+          return { ...entry, markdown: md };
+        } catch {
+          return { ...entry, markdown: '*(contenido no disponible)*' };
         }
-        const md = await mdRes.text();
-        return { ...entry, html: md };
-      } catch {
-        return { ...entry, html: '<p><em>(contenido no disponible)</em></p>' };
-      }
-    }));
+      })
+    );
 
     renderList(container, items);
   } catch (err) {

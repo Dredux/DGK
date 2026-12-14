@@ -1,26 +1,15 @@
-// address.js — join button copy-to-clipboard behavior.
-//
-// Clicking the CTA copies the server address to the clipboard and
-// temporarily swaps the label to confirm the action.
-//
-// Accessibility:
-//   - The CTA remains a standard focusable control, so keyboard behavior
-//     stays native.
-
 const CONFIRMATION_DURATION_MS = 2200;
 const DEFAULT_LABEL = 'Copiar IP';
 const COPIED_LABEL = 'IP Copiada';
-const TYPE_SPEED_MS = 65;
-const ERASE_SPEED_MS = 35;
-const TRANSITION_PAUSE_MS = 80;
-const TOAST_DURATION_MS = 2000;
+const TYPE_SPEED_MS = 60;
+const ERASE_SPEED_MS = 32;
+const TRANSITION_PAUSE_MS = 75;
+const TOAST_DURATION_MS = 2200;
 
-// Toast element cache
-let toastElement = null;
-let toastTimeout = null;
+let toastElement: HTMLDivElement | null = null;
+let toastTimeout: number | null = null;
 
-function createToast(message) {
-  // Remove any existing toast
+function createToast(message: string) {
   if (toastElement) {
     toastElement.remove();
     toastElement = null;
@@ -38,24 +27,15 @@ function createToast(message) {
   document.body.appendChild(el);
   toastElement = el;
 
-  // Force reflow to trigger transition
   void el.offsetWidth;
   el.classList.add('toast--visible');
 
-  // Auto-hide after TOAST_DURATION_MS
-  toastTimeout = setTimeout(() => {
-    if (el) {
-      el.classList.remove('toast--visible');
-      // Remove from DOM after transition
-      setTimeout(() => {
-        if (el.parentNode) {
-          el.remove();
-        }
-        if (toastElement === el) {
-          toastElement = null;
-        }
-      }, 400);
-    }
+  toastTimeout = window.setTimeout(() => {
+    el.classList.remove('toast--visible');
+    window.setTimeout(() => {
+      if (el.parentNode) el.remove();
+      if (toastElement === el) toastElement = null;
+    }, 350);
     toastTimeout = null;
   }, TOAST_DURATION_MS);
 }
@@ -64,20 +44,21 @@ export function initAddressChip() {
   const copyButtons = [
     document.getElementById('join-server'),
     document.getElementById('copy-address'),
-  ].filter(Boolean);
+  ].filter((el): el is HTMLElement => Boolean(el));
 
   if (!copyButtons.length) return;
 
   const primaryButton = document.getElementById('join-server');
-  const primaryLabelEl = primaryButton?.querySelector('.join-button-label') || primaryButton;
-  const primaryCursorEl = primaryButton?.querySelector('.join-button-cursor');
+  const primaryLabelEl =
+    (primaryButton?.querySelector('.join-button-label') as HTMLElement | null) || primaryButton;
+  const primaryCursorEl = primaryButton?.querySelector('.join-button-cursor') as HTMLElement | null;
 
-  let resetTimer = null;
+  let resetTimer: number | null = null;
   let animationToken = 0;
 
-  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-  const setCursorVisible = (visible) => {
+  const setCursorVisible = (visible: boolean) => {
     if (!primaryCursorEl) return;
     primaryCursorEl.hidden = !visible;
   };
@@ -90,7 +71,7 @@ export function initAddressChip() {
     }
   };
 
-  const animateLabelChange = async (labelEl, targetText, token) => {
+  const animateLabelChange = async (labelEl: HTMLElement | null, targetText: string, token: number) => {
     const startText = labelEl?.textContent || '';
 
     for (let index = startText.length; index >= 0; index--) {
@@ -118,10 +99,9 @@ export function initAddressChip() {
       console.error('Could not animate copied label.', err);
     });
 
-    // Show toast notification
     createToast('IP copiada al portapapeles');
 
-    resetTimer = setTimeout(() => {
+    resetTimer = window.setTimeout(() => {
       cancelPendingAnimation();
       const resetToken = animationToken;
       primaryButton?.classList.remove('is-copied');
@@ -138,7 +118,7 @@ export function initAddressChip() {
     }, CONFIRMATION_DURATION_MS);
   };
 
-  const fallbackCopy = (text) => {
+  const fallbackCopy = (text: string) => {
     const ta = document.createElement('textarea');
     ta.value = text;
     ta.setAttribute('readonly', '');
@@ -150,17 +130,16 @@ export function initAddressChip() {
     let ok = false;
     try {
       ok = document.execCommand('copy');
-    } catch (_) {
+    } catch {
       ok = false;
     }
     document.body.removeChild(ta);
     return ok;
   };
 
-  const handleCopyClick = async (event) => {
+  const handleCopyClick = async (event: Event) => {
     event.preventDefault();
-
-    const target = event.currentTarget;
+    const target = event.currentTarget as HTMLElement | null;
     const text = (target?.dataset.address || '').trim();
     if (!text) return;
 
@@ -170,7 +149,7 @@ export function initAddressChip() {
         await navigator.clipboard.writeText(text);
         copied = true;
       } catch (err) {
-        console.warn('navigator.clipboard.writeText failed, trying execCommand fallback:', err);
+        console.warn('navigator.clipboard.writeText failed, trying fallback:', err);
       }
     }
     if (!copied) {
@@ -183,16 +162,16 @@ export function initAddressChip() {
     }
   };
 
-    const handleCopyKeydown = (event) => {
+  const handleCopyKeydown = (event: KeyboardEvent) => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
     event.preventDefault();
-      event.currentTarget.click();
-    };
+    (event.currentTarget as HTMLElement | null)?.click();
+  };
 
-    copyButtons.forEach((button) => {
-      button.addEventListener('click', handleCopyClick);
-      button.addEventListener('keydown', handleCopyKeydown);
-    });
+  copyButtons.forEach((button) => {
+    button.addEventListener('click', handleCopyClick);
+    button.addEventListener('keydown', handleCopyKeydown);
+  });
 
   setCursorVisible(false);
 }

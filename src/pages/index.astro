@@ -1,0 +1,306 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSelectedServer } from '../scripts/servers';
+
+const server = getSelectedServer();
+---
+
+<BaseLayout
+  title="DGK — Netherite Edition | Minecraft Server"
+  description="DGK Netherite Edition — Servidor de Minecraft 1.21.1 NeoForge con modpack personalizado por Dredux & GhostKage. En colaboración con HE4D Team."
+  canonicalPath="/"
+  currentPage="home"
+>
+  <!-- ============================================================
+       HERO — Atmospheric Netherite backdrop, status widget, CTAs.
+       ============================================================ -->
+  <header class="hero">
+    <div class="hero__backdrop" aria-hidden="true">
+      <img
+        class="hero__bg-img"
+        src="/assets/img/paisajes/Captura de inicio.png"
+        alt=""
+        loading="eager"
+        decoding="async"
+      />
+      <div class="hero__overlay"></div>
+      <div class="hero__glow"></div>
+    </div>
+
+    <div class="hero__content">
+      <span class="hero__eyebrow">
+        <span class="hero__eyebrow-dot" aria-hidden="true"></span>
+        Netherite Edition · NeoForge 1.21.1
+      </span>
+
+      <h1 class="hero__title">DGK</h1>
+      <p class="hero__subtitle">Minecraft Moderno &amp; Ampliado</p>
+      <div class="hero__divider" aria-hidden="true"></div>
+
+      <div
+        class="status-container"
+        id="status-container"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <div id="status-dot" class="status-dot loading"></div>
+        <span id="status-text">Comprobando servidor...</span>
+      </div>
+
+      <div class="typing-tagline" aria-label="Características del servidor">
+        <span id="typing-text">NETHERITE EDITION · NEOFORGE 1.21.1</span>
+        <span class="typing-cursor" aria-hidden="true">|</span>
+      </div>
+
+      <aside class="notice" aria-label="Aviso importante"></aside>
+
+      <div class="hero-actions">
+        <div class="hero-actions__row">
+          <button
+            class="join-button"
+            id="join-server"
+            type="button"
+            data-address={server.address}
+            aria-label="Copiar la IP del servidor al portapapeles"
+          >
+            <span class="join-button-label">Copiar IP</span>
+            <span class="join-button-cursor typing-cursor" aria-hidden="true" hidden>|</span>
+          </button>
+
+          <a
+            class="button secondary discord-button"
+            href="https://discord.gg/nRZtSsFfb"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Abrir el Discord del servidor en una nueva pestaña"
+          >
+            <img
+              class="discord-button__icon"
+              src="/assets/img/discord-white-icon.webp"
+              alt=""
+              aria-hidden="true"
+            />
+            <span>Discord</span>
+          </a>
+        </div>
+
+        <p class="address-hint">
+          <code class="mono">{server.address}</code>
+          Puerto {server.port}
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <!-- ============================================================
+         MODPACK INTRO — Editorial split with real server screenshot.
+         ============================================================ -->
+    <section class="modpack-intro" aria-label="Presentación breve del modpack">
+      <div class="modpack-card">
+        <div class="modpack-body">
+          <span class="section-eyebrow">El proyecto</span>
+          <h2 class="section-title">Un mundo eterno</h2>
+          <p class="modpack-lead">
+            DGK — Netherite Edition construye un Minecraft moderno y ampliado en todos los sentidos,
+            donde la exploración, la supervivencia, la ingeniería y la colaboración encajan en una
+            experiencia profunda y viva.
+          </p>
+          <ul class="modpack-specs">
+            <li>NeoForge 1.21.1</li>
+            <li>185+ Mods curados</li>
+            <li>Backups automáticos</li>
+            <li>Parches los martes</li>
+          </ul>
+          <div class="modpack-actions">
+            <a class="button small" href="/about">Saber más</a>
+            <a class="button small secondary" href="#releases">Descargar modpack</a>
+          </div>
+        </div>
+
+        <figure class="modpack-media">
+          <img
+            src="/assets/img/estructuras/arbol_del_laberinto.jpg"
+            alt="Árbol del laberinto en el servidor DGK Netherite Edition"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="modpack-media__caption">
+            Árbol del Laberinto · Captura in-game
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         NEWS — Live from GitLab /news/ (Option A).
+         ============================================================ -->
+    <section class="news" id="news" aria-label="Novedades del servidor">
+      <div class="section-header">
+        <span class="section-eyebrow">Bitácora del servidor</span>
+        <h2 class="section-title">Novedades</h2>
+        <p class="section-desc">
+          Actualizaciones generales del servidor, notas de parche, eventos y anuncios.
+        </p>
+      </div>
+      <div
+        id="news-list"
+        class="news-list"
+        aria-live="polite"
+        aria-busy="true"
+      ></div>
+    </section>
+
+    <!-- ============================================================
+         RELEASES — Live from GitLab Releases API.
+         ============================================================ -->
+    <section class="releases" id="releases" aria-label="Releases del modpack">
+      <div class="section-header">
+        <span class="section-eyebrow">Última versión</span>
+        <h2 class="section-title">Releases</h2>
+        <p class="section-desc">
+          Cada release incluye el modpack completo. Descarga la versión más reciente e impórtala en
+          tu carpeta de mods en CurseForge.
+        </p>
+      </div>
+      <div
+        id="releases-list"
+        class="releases-list"
+        aria-live="polite"
+        aria-busy="true"
+      ></div>
+    </section>
+
+    <!-- ============================================================
+         INSTALL STEPS — CurseForge → Modpack ZIP → Join.
+         ============================================================ -->
+    <section class="install-steps" id="install-steps" aria-label="Cómo unirse al servidor">
+      <div class="section-header">
+        <span class="section-eyebrow">Guía rápida</span>
+        <h2 class="section-title">Cómo unirse</h2>
+        <p class="section-desc">
+          Prepara tu instancia en tres pasos y entra al servidor con el modpack actualizado.
+        </p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-number" aria-hidden="true">01</span>
+          <h3 class="step-title">Instala CurseForge</h3>
+          <p class="step-desc">
+            Descarga{' '}
+            <a
+              id="curseforge-download"
+              href="https://download.overwolf.com/install/Download?ExtensionId=cfiahnpaolfnlgaihhmobmnjdafknjnjdpdabpcm&utm_term=eyJkb21haW4iOiJjZi13ZWIifQ%3D%3D"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              CurseForge para Windows
+            </a>
+            <span id="curseforge-download-extra" hidden></span> e importa este{' '}
+            <a
+              href="https://drive.google.com/drive/folders/10N3n60OH0UkKjvVFfHw2dlVsJRma-HXG?usp=drive_link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              perfil
+            </a>{' '}
+            en la aplicación.
+          </p>
+        </li>
+
+        <li class="step">
+          <span class="step-number" aria-hidden="true">02</span>
+          <h3 class="step-title">Descarga el modpack</h3>
+          <p class="step-desc">
+            Descarga el ZIP de la release más reciente y carga la carpeta de mods en tu instancia de
+            CurseForge; la aplicación busca las actualizaciones automáticamente.
+          </p>
+        </li>
+
+        <li class="step">
+          <span class="step-number" aria-hidden="true">03</span>
+          <h3 class="step-title">Agrega el servidor</h3>
+          <p class="step-desc">
+            <span
+              id="copy-address"
+              class="copy-address-link"
+              role="button"
+              tabindex="0"
+              data-address={server.address}
+            >
+              Copia la IP
+            </span>{' '}
+            e insértala dentro de Minecraft en el menú de multijugador.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============================================================
+         RULES & FAQ — Two-column editorial panels.
+         ============================================================ -->
+    <div class="info-grid" id="rules">
+      <section class="info-panel" aria-label="Normas del servidor">
+        <div class="section-header">
+          <span class="section-eyebrow">Convivencia</span>
+          <h2 class="section-title">Normas</h2>
+        </div>
+        <ul class="rules-list">
+          <li>
+            <strong>No griefing, no raiding</strong> — no destruyas, modifiques ni robes en
+            construcciones ajenas.
+          </li>
+          <li>
+            <strong>Pregunta antes de terraformar</strong> — cerca de las construcciones de otros
+            jugadores.
+          </li>
+          <li>
+            <strong>Sin hacks ni cheats</strong> — baneo inmediato e irreversible.
+          </li>
+        </ul>
+      </section>
+
+      <section class="info-panel" id="faq" aria-label="Preguntas Frecuentes">
+        <div class="section-header">
+          <span class="section-eyebrow">Dudas habituales</span>
+          <h2 class="section-title">FAQ</h2>
+        </div>
+        <ul class="rules-list">
+          <li>
+            <strong>¿Está permitido el PVP?</strong> — Sí, siempre que ambos jugadores estén de
+            acuerdo.
+          </li>
+          <li>
+            <strong>Algún jugador ha destruido mis construcciones, ¿qué puedo hacer?</strong> — El
+            servidor realiza backups automáticos; ponte en contacto con el administrador a través de{' '}
+            <a href="https://discord.gg/nRZtSsFfb" target="_blank" rel="noopener noreferrer">
+              Discord
+            </a>
+            .
+          </li>
+          <li>
+            <strong>¿Puedo usar mods adicionales?</strong> — El servidor solo permite los mods
+            incluidos en el modpack; para cualquier sugerencia, contacta con el administrador a
+            través de{' '}
+            <a href="https://discord.gg/nRZtSsFfb" target="_blank" rel="noopener noreferrer">
+              Discord
+            </a>
+            .
+          </li>
+          <li>
+            <strong>¿Cuándo se actualizan los mods?</strong> — Los mods se actualizan los{' '}
+            <strong>martes</strong> siempre y cuando todos sean compatibles en sus últimas
+            versiones. Consulta el apartado de releases para obtener la versión más reciente.
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    import { initHome } from '../scripts/home';
+    initHome();
+  </script>
+</BaseLayout>

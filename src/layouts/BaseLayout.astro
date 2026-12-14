@@ -1,0 +1,119 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  currentPage?: 'home' | 'about' | '404';
+}
+
+const {
+  title,
+  description,
+  canonicalPath = '/',
+  currentPage = 'home',
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, 'https://dgk.he4d.net').toString();
+---
+
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#09080e" />
+
+    <!-- Open Graph / social preview -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://dgk.he4d.net/assets/img/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image:alt" content="DGK — Netherite Edition Minecraft Server" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:image" content="https://dgk.he4d.net/assets/img/og-image.png" />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Preconnect to live data sources -->
+    <link rel="preconnect" href="https://api.mcsrvstat.us" />
+    <link rel="preconnect" href="https://gitlab.com" />
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/x-icon" href="/assets/img/favicon_dark.ico" id="favicon" />
+    <meta name="gitlab-project" content="he4d_crew%2Fdgk_minecraft" />
+
+    <script is:inline>
+      (function () {
+        var stored = localStorage.getItem('dgk-theme');
+        var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+
+    <title>{title}</title>
+  </head>
+  <body>
+    <noscript>
+      <p class="noscript-msg">Habilita JavaScript para ver el estado del servidor, las novedades y las releases.</p>
+    </noscript>
+
+    <nav class="site-nav" aria-label="Navegación principal">
+      <div class="site-nav__inner">
+        <a class="site-nav__brand" href="/">
+          <span class="site-nav__logo">DGK</span>
+          <span class="site-nav__edition">Netherite Edition</span>
+        </a>
+
+        <div class="site-nav__links">
+          <a class="site-nav__link" href="/#news">Novedades</a>
+          <a class="site-nav__link" href="/#releases">Releases</a>
+          <a class="site-nav__link" href="/#install-steps">Cómo unirse</a>
+          <a class="site-nav__link" href="/#rules">Normas</a>
+          <a
+            class="site-nav__link"
+            href="/about"
+            aria-current={currentPage === 'about' ? 'page' : undefined}
+          >
+            Sobre DGK
+          </a>
+        </div>
+
+        <div class="site-nav__controls">
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Cambiar tema claro u oscuro"
+            title="Cambiar tema"
+          >
+            <span class="theme-toggle__icon" aria-hidden="true">&#9728;</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <slot />
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <span>DGK · Netherite Edition · NeoForge 1.21.1</span>
+        <a class="powered-by" href="https://he4d.net" target="_blank" rel="noopener noreferrer">
+          Powered by <span class="he4d-brand">HE4D GAMING</span>
+        </a>
+      </div>
+    </footer>
+
+    <script>
+      import { initThemeToggle } from '../scripts/theme';
+      initThemeToggle();
+    </script>
+  </body>
+</html>

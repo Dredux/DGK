@@ -1,21 +1,12 @@
-// theme.js — dark/light theme toggle with localStorage persistence.
-//
-// Reads initial theme from localStorage; falls back to
-// prefers-color-scheme media query. Toggling writes to localStorage,
-// flips data-theme on <html>, swaps the theme toggle icon, and
-// swaps the favicon between light/dark variants.
-
 const STORAGE_KEY = 'dgk-theme';
 
-function getPreferredTheme() {
+function getPreferredTheme(): 'dark' | 'light' {
   const stored = localStorage.getItem(STORAGE_KEY);
   if (stored === 'light' || stored === 'dark') return stored;
-  return window.matchMedia('(prefers-color-scheme: light)').matches
-    ? 'light'
-    : 'dark';
+  return 'dark';
 }
 
-function updateToggleIcon(theme) {
+function updateToggleIcon(theme: 'dark' | 'light') {
   const btn = document.getElementById('theme-toggle');
   if (!btn) return;
   const icon = btn.querySelector('.theme-toggle__icon');
@@ -24,10 +15,10 @@ function updateToggleIcon(theme) {
   }
 }
 
-function updateFavicon(theme) {
-  const link = document.getElementById('favicon');
+function updateFavicon(theme: 'dark' | 'light') {
+  const link = document.getElementById('favicon') as HTMLLinkElement | null;
   if (!link) return;
-  link.href = theme === 'dark' ? 'assets/img/favicon_dark.ico' : 'assets/img/favicon.ico';
+  link.href = theme === 'dark' ? '/assets/img/favicon_dark.ico' : '/assets/img/favicon.ico';
 }
 
 export function initThemeToggle() {
@@ -41,7 +32,7 @@ export function initThemeToggle() {
 
   btn.addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme');
-    const next = current === 'dark' ? 'light' : 'dark';
+    const next: 'dark' | 'light' = current === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem(STORAGE_KEY, next);
     updateToggleIcon(next);
