@@ -7,10 +7,9 @@ Se incorpora un conjunto de addons dedicados a enriquecer la experiencia con dra
 - **Lore and Expeditions 1.0.4:** introduce expediciones con dragones y comportamientos ampliados para la fauna del mundo.
 - **DraggleTailUtils 2.4.1** *(con **Super Simple Racing Rings 1.4.1** y **Simple Structure Control 1.0**)*: añade utilidades, anillos para circuitos de carreras aéreas y mejoras en la generación de estructuras integradas con Book of Dragons y Farmer's Delight.
 
-## 🌾 Agricultura, cocina y aldeas con más vida
+## 🌾 Agricultura y cocina artesanal
 
 - **Farmer's Delight 1.3.4:** expansión de agricultura y cocina artesanal con nuevos cultivos, ollas, tablas de cortar, recetas y bloques acogedores para tu base.
-- **Heartstead 1.27.2:** addon para **MCA Reborn** que lleva las aldeas al siguiente nivel: aldeanos que trabajan, cocinan y luchan, vista aérea estilo *Sims*, mascotas animadas y un árbol de habilidades RPG para tus tropas.
 
 ## 🌐 Traducción automática en cliente
 
