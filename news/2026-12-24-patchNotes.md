@@ -1,3 +1,14 @@
+## 🏮 Decoración y utilidades Vanilla+: Supplementaries
+
+Se incorpora **Supplementaries 4.1.8** junto a su compatibilidad de animaciones en cliente (**EMF Compat Core 2.4.0** y **EMF Compat: Supplementaries 1.1.2**):
+
+- **Construcción e inmersión:** carteles de camino (*Sign Posts* compatibles con Waystones), pizarras, banderines, toldos, globos terráqueos, relojes de pared, candelabros, jarrones, cuerdas escalables, jaulas, cajas fuertes con llave, carcaj y bloques de redstone/utilidad integrados con Create y Farmer's Delight.
+- **Balanceo DGK:** se desactivan *Sacks* (redundantes con Sophisticated Backpacks), *Wrench* (redundante con la llave de Create), *Bombs* y *Cannonballs* para mantener el equilibrio survival y evitar griefing.
+
+## 🔦 Farol en el cinturón: Traveler's Lantern 0.4.34
+
+- **Iluminación manos libres:** permite colgar un farol en el cinturón (compatible con **Curios**, **Sodium** e **Iris**) con iluminación dinámica suave y física de balanceo visible para todos los jugadores del servidor.
+
 ## 🐉 Rescate aéreo con dragones: Dragon Lift
 
 Se incorpora un nuevo mod para complementar el vuelo y la exploración junto a tus dragones de **Book of Dragons**:
