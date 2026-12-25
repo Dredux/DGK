@@ -1,6 +1,12 @@
 [
   {
     "id": "patchNotes",
+    "title": "Notas del parche - 25 de diciembre",
+    "date": "2026-12-25",
+    "file": "2026-12-25-patchNotes.md"
+  },
+  {
+    "id": "patchNotes",
     "title": "Notas del parche - 24 de diciembre",
     "date": "2026-12-24",
     "file": "2026-12-24-patchNotes.md"
