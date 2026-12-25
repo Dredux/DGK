@@ -1,6 +1,12 @@
 [
   {
     "id": "patchNotes",
+    "title": "Notas del parche v26.5.1 - 25 de diciembre",
+    "date": "2026-12-25",
+    "file": "2026-12-25-v26.5.1-patchNotes.md"
+  },
+  {
+    "id": "patchNotes",
     "title": "Notas del parche - 25 de diciembre",
     "date": "2026-12-25",
     "file": "2026-12-25-patchNotes.md"
@@ -10,53 +16,5 @@
     "title": "Notas del parche - 24 de diciembre",
     "date": "2026-12-24",
     "file": "2026-12-24-patchNotes.md"
-  },
-  {
-    "id": "patchNotes",
-    "title": "Notas del parche - 21 de diciembre",
-    "date": "2026-12-21",
-    "file": "2026-12-21-patchNotes.md"
-  },
-  {
-    "id": "patchNotes",
-    "title": "Notas del parche - 20 de diciembre",
-    "date": "2026-12-20",
-    "file": "2026-12-20-patchNotes.md"
-  },
-  {
-    "id": "patchNotes",
-    "title": "Notas del parche - 15 de diciembre",
-    "date": "2026-12-15",
-    "file": "2026-12-15-patchNotes.md"
-  },
-  {
-    "id": "patchNotes",
-    "title": "Notas del parche - 14 de diciembre",
-    "date": "2026-12-14",
-    "file": "2026-12-14-patchNotes.md"
-  },
-  {
-    "id": "patchNotes",
-    "title": "Notas del parche - 11 de diciembre",
-    "date": "2026-12-11",
-    "file": "2026-12-11-patchNotes.md"
-  },
-  {
-    "id": "patchNotes",
-    "title": "Notas del parche - 1 de septiembre",
-    "date": "2026-09-01",
-    "file": "2026-09-01-patchNotes.md"
-  },
-  {
-    "id": "patchNotes",
-    "title": "Notas del parche - 18 de agosto",
-    "date": "2026-08-18",
-    "file": "2026-08-18-patchNotes.md"
-  },
-  {
-    "id": "patchNotes",
-    "title": "Notas del parche - 10 de agosto",
-    "date": "2026-08-10",
-    "file": "2026-08-10-patchNotes.md"
   }
 ]
