@@ -1,0 +1,415 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Pillar {
+  number: string;
+  title: string;
+  eyebrow: string;
+  summary: string;
+  impact: string;
+  mods: { name: string; role: string }[];
+  image?: { src: string; alt: string; caption: string };
+}
+
+const PILLARS: Pillar[] = [
+  {
+    number: '01',
+    eyebrow: 'Mundo & Exploración',
+    title: 'Continentes reales, estaciones y horizontes infinitos',
+    summary:
+      'La generación clásica deja paso a continentes separados por océanos navegables, biomas monumentales, cambio de estaciones y estructuras artesanales espaciadas con criterio.',
+    impact:
+      'Explorar vuelve a tener escala y recompensa: puedes ver cordilleras, islas flotantes y fortalezas a kilómetros de distancia antes de trazar tu ruta.',
+    mods: [
+      { name: 'Continents & Terralith', role: 'Biomas y continentes' },
+      { name: 'Distant Horizons', role: 'Horizonte lejano (LOD)' },
+      { name: 'Hollowmarch', role: 'Estructuras ligadas a Create' },
+      { name: 'Dungeons Arise & Seven Seas', role: 'Fortalezas y galeones' },
+      { name: "YUNG's Collection", role: 'Templos, minas y monumentos' },
+      { name: 'Tidal Towns & Overhauled Villages', role: 'Asentamientos vivos' },
+      { name: 'Serene Seasons', role: 'Ciclo de estaciones' },
+      { name: 'Better Archeology', role: 'Excavaciones y reliquias' },
+      { name: "Waystones & Xaero's Maps", role: 'Orientación y viaje' },
+    ],
+    image: {
+      src: '/assets/img/paisajes/isla-acantilado.webp',
+      alt: 'Acantilado costero reflejado en el océano con Distant Horizons',
+      caption: 'Continentes, Terralith y Distant Horizons · Captura in-game',
+    },
+  },
+  {
+    number: '02',
+    eyebrow: 'Ingeniería & Transporte',
+    title: 'Fábricas cinéticas, barcos, submarinos y aeronaves',
+    summary:
+      'Create 6 es la columna vertebral tecnológica del servidor, pero aquí no se limita a engranajes estáticos: tus creaciones pueden surcar el mar, sumergirse o despegar.',
+    impact:
+      'Resuelve la logística de un mundo enorme construyendo redes ferroviarias, tubos neumáticos, teletransportadores mecánicos y vehículos físicos reales.',
+    mods: [
+      { name: 'Create 6', role: 'Automatización cinética' },
+      { name: 'Create: Aeronautics', role: 'Aeronaves con físicas' },
+      { name: 'Create Submarine', role: 'Exploración submarina' },
+      { name: 'Create Hypertube', role: 'Transporte rápido' },
+      { name: 'Create Teleporters', role: 'Enlaces de larga distancia' },
+      { name: 'Create Aero Structures', role: 'Estructuras aéreas' },
+      { name: 'Create Stuff & Additions', role: 'Equipamiento mecánico' },
+      { name: 'Sable', role: 'Motor físico de vehículos' },
+    ],
+    image: {
+      src: '/assets/img/paisajes/acantilados-aeronaves.webp',
+      alt: 'Acantilados blancos con isla flotante y galeón en el horizonte',
+      caption: 'Horizonte marítimo y aéreo · Captura in-game',
+    },
+  },
+  {
+    number: '03',
+    eyebrow: 'Dragones & Fauna Viva',
+    title: 'Cielos dominados por dragones y ecosistemas con vida propia',
+    summary:
+      'Los cielos, bosques, cuevas y océanos rebosan de fauna con comportamiento propio, pesca profunda y dragones domesticables con vuelo y relaciones ecológicas calibradas a medida para DGK.',
+    impact:
+      'Cada bioma cuenta con su propia cadena trófica y amenazas naturales; domar y entrenar un dragón se siente como un hito real de progresión.',
+    mods: [
+      { name: 'Book of Dragons', role: 'Dragones y vuelo físico' },
+      { name: 'Berk Dragon Intelligence', role: 'IA avanzada de dragones' },
+      { name: 'More Albinos & DragonLift', role: 'Variantes y utilidad aérea' },
+      { name: "Alex's Mobs & Alex's Caves", role: 'Fauna y biomas subterráneos' },
+      { name: 'Naturalist & Critters', role: 'Vida silvestre inmersiva' },
+      { name: 'Tide 2', role: 'Pesca profunda y especies' },
+      { name: "Upgrade Aquatic & Ben's Sharks", role: 'Ecosistema oceánico' },
+    ],
+    image: {
+      src: '/assets/img/paisajes/hero-aurora-dragon.webp',
+      alt: 'Dragón volando bajo la aurora boreal sobre un galeón iluminado',
+      caption: 'Book of Dragons bajo la aurora boreal · Captura in-game',
+    },
+  },
+  {
+    number: '04',
+    eyebrow: 'Combate & Progresión RPG',
+    title: 'Clases, hechizos, esquivas y árboles de habilidades',
+    summary:
+      'El combate clic-a-clic de vanilla evoluciona hacia enfrentamientos tácticos con animaciones, combos, rodadas de esquiva, golpes críticos, magia rúnica y builds especializadas.',
+    impact:
+      'Puedes definir tu propio rol dentro del grupo —paladín, arquero, pícaro, mago o samurái— y mejorar tu personaje a medida que superas retos.',
+    mods: [
+      { name: 'Better Combat & Combat Roll', role: 'Combos y esquivas' },
+      { name: 'Critical Strike', role: 'Sistema de críticos' },
+      { name: 'Spell Engine & Runes', role: 'Magia y habilidades activas' },
+      { name: 'Skill Tree & Pufferfish Skills', role: 'Árboles de talento' },
+      { name: 'RPG Series (Archers, Paladins, Rogues, Wizards)', role: 'Clases y equipo' },
+      { name: 'Samurai RPG', role: 'Estilo de combate oriental' },
+      { name: 'Jewelry, Relics & Armory', role: 'Accesorios y progresión' },
+    ],
+  },
+  {
+    number: '05',
+    eyebrow: 'Jefes & Mazmorras',
+    title: 'Encuentros memorables diseñados para ponerte a prueba',
+    summary:
+      'El progreso de equipo y habilidades tiene un destino claro: fortalezas colosales, jefes multifase con mecánicas propias y enemigos comunes más inteligentes y peligrosos.',
+    impact:
+      'Incluso en endgame el mundo conserva tensión y objetivos ambiciosos que invitan a preparar expediciones en equipo.',
+    mods: [
+      { name: "L_Ender's Cataclysm", role: 'Jefes colosales y mazmorras' },
+      { name: "Mowzie's Mobs", role: 'Criaturas y minijefes únicos' },
+      { name: "Block Factory's Bosses & FDBosses", role: 'Encuentros de alto nivel' },
+      { name: 'Cult of Azazel', role: 'Amenazas ocultas' },
+      { name: 'Better Mob Combat & Mob Classes', role: 'IA y variedad enemiga' },
+      { name: 'Dragon Fight', role: 'Combate del End renovado' },
+    ],
+    image: {
+      src: '/assets/img/paisajes/pagoda-pantano.webp',
+      alt: 'Fortaleza pagoda emergiendo entre la niebla verde del pantano',
+      caption: 'Fortaleza entre la niebla · Captura in-game',
+    },
+  },
+  {
+    number: '06',
+    eyebrow: 'Comunidad & Inmersión',
+    title: 'Hogar, aldeas vivas, cocina y atmósfera envolvente',
+    summary:
+      'Entre expedición y expedición, el servidor cuida la vida cotidiana: aldeanos con personalidad e interacción real, cocina variada, decoración cálida, almacenaje moderno y audio realista.',
+    impact:
+      'Construir una base o un pueblo compartido se siente vivo, cómodo y acogedor, sin la fricción tediosa del inventario vanilla.',
+    mods: [
+      { name: 'MCA Reborn', role: 'Aldeanos y relaciones' },
+      { name: "Farmer's Delight", role: 'Cocina y agricultura' },
+      { name: 'Cozy Home & Supplementaries', role: 'Decoración y detalle' },
+      { name: 'Sophisticated Backpacks & Storage', role: 'Mochilas y almacenaje' },
+      { name: 'Corpse & Inventory Totem', role: 'Calidad de vida' },
+      { name: 'Sound Physics & AmbientSounds', role: 'Acústica e inmersión' },
+      { name: 'Presence Footsteps', role: 'Sonido ambiental al caminar' },
+    ],
+  },
+];
+
+const GALLERY = [
+  {
+    src: '/assets/img/paisajes/fiordo-nevado.webp',
+    alt: 'Fiordo nevado con bosques de abetos bajo el sol de invierno',
+    caption: 'Fiordo boreal en invierno · Terralith & Serene Seasons',
+  },
+  {
+    src: '/assets/img/paisajes/crater-esmeralda.webp',
+    alt: 'Lago cristalino en el fondo de un cráter de paredes blancas',
+    caption: 'Lago de cráter en calcita · Terralith',
+  },
+  {
+    src: '/assets/img/paisajes/arco-marino.webp',
+    alt: 'Arco natural gigante tallado en acantilados blancos sobre el mar',
+    caption: 'Arco natural costero · Continents & Distant Horizons',
+  },
+  {
+    src: '/assets/img/paisajes/atardecer-termal.webp',
+    alt: 'Atardecer rosado reflejado en aguas termales volcánicas',
+    caption: 'Costas geotermales al atardecer · Terralith',
+  },
+  {
+    src: '/assets/img/paisajes/isla-flotante-barco.webp',
+    alt: 'Galeón navegando bajo una inmensa isla flotante en alta mar',
+    caption: 'Navegación bajo islas flotantes · Dungeons Arise Seven Seas',
+  },
+  {
+    src: '/assets/img/paisajes/sendero-bosque.webp',
+    alt: 'Rayos de sol atravesando un sendero arbolado al atardecer',
+    caption: 'Sendero entre bosques · Shaders e iluminación in-game',
+  },
+];
+---
+
+<BaseLayout
+  title="La Experiencia — DGK Netherite Edition"
+  description="Descubre la filosofía de DGK Netherite Edition, los 6 pilares que transforman Minecraft 1.21.1, sus mods principales y en qué se diferencia de DGK Emerald y DGK Iron."
+  canonicalPath="/experiencia"
+  currentPage="experiencia"
+>
+  <header class="about-hero">
+    <div class="about-hero__inner">
+      <a class="about-back" href="/">← Volver al inicio</a>
+      <span class="section-eyebrow">La Experiencia · DGK Netherite Edition</span>
+      <h1>Un Minecraft ampliado con sentido, escala y propósito</h1>
+      <p class="about-intro">
+        <strong>DGK — Netherite Edition</strong> no es un modpack caótico de cientos de mecánicas
+        sueltas: es una propuesta curada por <strong>Dredux y GhostKage</strong> sobre Minecraft
+        1.21.1 (NeoForge) donde exploración, ingeniería, dragones, combate RPG y comunidad se
+        refuerzan entre sí sin perder la esencia survival.
+      </p>
+
+      <nav class="exp-toc" aria-label="Secciones de esta página">
+        <a class="exp-toc__link" href="#filosofia">Filosofía</a>
+        <a class="exp-toc__link" href="#pilares">Los 6 pilares y mods</a>
+        <a class="exp-toc__link" href="#ediciones">Netherite vs Emerald e Iron</a>
+        <a class="exp-toc__link" href="#galeria">Galería in-game</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <!-- ============================================================
+         1. FILOSOFÍA — Por qué existe Netherite.
+         ============================================================ -->
+    <section class="about-grid" id="filosofia" aria-label="Filosofía del modpack">
+      <figure class="about-card about-card--image">
+        <img
+          src="/assets/img/paisajes/sendero-bosque.webp"
+          alt="Rayos de sol atravesando un sendero entre árboles en DGK Netherite"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption class="modpack-media__caption">
+          Atmósfera y detalle in-game · DGK Netherite Edition
+        </figcaption>
+      </figure>
+
+      <article class="about-card">
+        <span class="section-eyebrow">Filosofía de diseño</span>
+        <h2>Por qué existe este servidor</h2>
+        <p>
+          Netherite nace con una idea clara: ofrecer un <strong>mundo survival eterno</strong> donde
+          siempre exista un horizonte nuevo sin romper el ritmo natural de Minecraft ni convertir la
+          partida en una lista de tareas mecánicas.
+        </p>
+        <ul class="about-list">
+          <li>
+            <strong>Cohesión antes que volumen:</strong> cada uno de los ~190 mods cumple una
+            función concreta; lo redundante o lo que rompe el balance se ajusta o se retira.
+          </li>
+          <li>
+            <strong>Ajuste artesanal en el servidor:</strong> datapacks propios calibran la
+            convivencia de dragones, fauna cross-mod, densidad de estructuras y rendimiento.
+          </li>
+          <li>
+            <strong>Libertad total de camino:</strong> puedes centrarte en ingeniería aérea,
+            expediciones contra jefes, domar dragones, progresión RPG o construir un pueblo vivo.
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         2. LOS 6 PILARES — Qué apartados amplía y con qué mods.
+         ============================================================ -->
+    <section class="pillars-section" id="pilares" aria-label="Los 6 pilares del modpack">
+      <div class="section-header">
+        <span class="section-eyebrow">Anatomía del modpack</span>
+        <h2 class="section-title">Los 6 pilares de Netherite</h2>
+        <p class="section-desc">
+          Así es como el modpack expande cada capa de Minecraft y cuáles son los mods protagonistas
+          de cada apartado.
+        </p>
+      </div>
+
+      <div class="pillars-list">
+        {PILLARS.map((pillar) => (
+          <article class={`pillar-card ${pillar.image ? 'pillar-card--with-media' : ''}`}>
+            <div class="pillar-card__body">
+              <div class="pillar-card__head">
+                <span class="pillar-card__num" aria-hidden="true">{pillar.number}</span>
+                <div>
+                  <span class="section-eyebrow">{pillar.eyebrow}</span>
+                  <h3 class="pillar-card__title">{pillar.title}</h3>
+                </div>
+              </div>
+
+              <p class="pillar-card__summary">{pillar.summary}</p>
+              <p class="pillar-card__impact">{pillar.impact}</p>
+
+              <ul class="mod-chips" aria-label={`Mods principales de ${pillar.eyebrow}`}>
+                {pillar.mods.map((mod) => (
+                  <li class="mod-chip">
+                    <span class="mod-chip__name">{mod.name}</span>
+                    <span class="mod-chip__role">{mod.role}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {pillar.image && (
+              <figure class="pillar-card__media">
+                <img
+                  src={pillar.image.src}
+                  alt={pillar.image.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="modpack-media__caption">{pillar.image.caption}</figcaption>
+              </figure>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. COMPARATIVA DE EDICIONES — Netherite vs Emerald vs Iron.
+         ============================================================ -->
+    <section class="editions-section" id="ediciones" aria-label="Comparativa de ediciones DGK">
+      <div class="section-header">
+        <span class="section-eyebrow">Ecosistema DGK · HE4D GAMING</span>
+        <h2 class="section-title">Netherite frente a Emerald e Iron</h2>
+        <p class="section-desc">
+          DGK se divide en tres servidores pensados para distintos momentos y formas de jugar. Así
+          encaja Netherite dentro del proyecto:
+        </p>
+      </div>
+
+      <div class="editions-grid">
+        <article class="edition-card edition-card--current">
+          <div class="edition-card__top">
+            <span class="edition-badge edition-badge--netherite">Estás aquí · Principal</span>
+            <span class="edition-meta">MC 1.21.1 · NeoForge · ~190 mods</span>
+          </div>
+          <h3 class="edition-card__title">DGK — Netherite</h3>
+          <p class="edition-card__tagline">Aventura modded expansiva y mundo eterno</p>
+          <p class="edition-card__desc">
+            La experiencia insignia de DGK. Combina exploración monumental, ingeniería avanzada con
+            vehículos físicos, dragones, clases RPG, jefes y vida en comunidad a largo plazo.
+          </p>
+          <ul class="edition-card__points">
+            <li>Dificultad equilibrada orientada a progresión larga</li>
+            <li>Libertad creativa, técnica y de exploración</li>
+            <li>Ideal si buscas un Minecraft moderno, profundo y sin límites</li>
+          </ul>
+        </article>
+
+        <article class="edition-card">
+          <div class="edition-card__top">
+            <span class="edition-badge edition-badge--iron">Hardcore · Apocalipsis</span>
+            <span class="edition-meta">MC 1.21.1 · NeoForge · ~130 mods</span>
+          </div>
+          <h3 class="edition-card__title">DGK — Iron</h3>
+          <p class="edition-card__tagline">Supervivencia zombi realista y vidas compartidas</p>
+          <p class="edition-card__desc">
+            Un mundo post-apocalíptico de ciudades en ruinas sin Nether, sin End y sin magia. Hordas
+            zombi, armas tácticas, sed, temperatura, extremidades y un contador comunitario de
+            vidas.
+          </p>
+          <ul class="edition-card__points">
+            <li>Modo Hardcore con vidas compartidas de temporada</li>
+            <li>Sin encantamientos ni fantasía: ingeniería y táctica</li>
+            <li>Ideal si buscas tensión constante y cooperación al límite</li>
+          </ul>
+        </article>
+
+        <article class="edition-card">
+          <div class="edition-card__top">
+            <span class="edition-badge edition-badge--emerald">Clásico · Vanilla+</span>
+            <span class="edition-meta">MC 1.7.10 · Forge · ~10 mods</span>
+          </div>
+          <h3 class="edition-card__title">DGK — Emerald</h3>
+          <p class="edition-card__tagline">Esencia nostálgica clásica, ligera y pura</p>
+          <p class="edition-card__desc">
+            Un regreso cuidado a la era clásica de Minecraft 1.7.10, optimizado con parches modernos
+            y enriquecido solo con bloques de construcción y utilidad ligera sin tocar el combate ni
+            la progresión original.
+          </p>
+          <ul class="edition-card__points">
+            <li>Muy ligero y accesible para cualquier equipo</li>
+            <li>Construcción Vanilla+ (Chisel, BiblioCraft, Et Futurum)</li>
+            <li>Ideal si buscas desconectar con el Minecraft de siempre</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. GALERÍA IN-GAME — Capturas reales del servidor.
+         ============================================================ -->
+    <section class="gallery-section" id="galeria" aria-label="Galería de capturas in-game">
+      <div class="section-header">
+        <span class="section-eyebrow">Capturas reales</span>
+        <h2 class="section-title">Un vistazo al mundo</h2>
+        <p class="section-desc">
+          Todas las imágenes están tomadas directamente dentro del servidor DGK — Netherite Edition.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        {GALLERY.map((item) => (
+          <figure class="gallery-card">
+            <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
+            <figcaption class="modpack-media__caption">{item.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. CIERRE / CTA
+         ============================================================ -->
+    <section class="about-card" aria-label="Empezar a jugar">
+      <span class="section-eyebrow">¿Listo para entrar?</span>
+      <h2>Tu aventura en Netherite empieza aquí</h2>
+      <p>
+        Descarga el modpack oficial desde la sección de releases, sigue los tres pasos de
+        instalación en CurseForge y únete a la comunidad en Discord.
+      </p>
+      <div class="about-cta-wrap">
+        <a class="button" href="/#releases">Descargar modpack</a>
+        <a class="button secondary" href="/#install-steps">Cómo unirse</a>
+        <a class="button secondary" href="/">Volver al inicio</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

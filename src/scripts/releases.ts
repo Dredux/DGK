@@ -1,31 +1,30 @@
-// releases.js — GitLab Releases API + render.
-//
-// Endpoint:
-//   GET https://gitlab.com/api/v4/projects/{PROJECT}/releases?per_page=5
-//
-// Each release has:
-//   - tag_name, name, description
-//   - released_at, author { name }
-//   - assets.links[] with name, url, link_type
-//
-// Project is set via <meta name="gitlab-project"> in index.html.
-//
-// Rendering contract (elements must exist in index.html):
-//   - <div id="releases-list"> — receives skeleton / list / error UI
-//
-// The container has aria-live="polite" + aria-busy toggling in index.html,
-// so screen readers get the loading → loaded transition.
-
 const PLACEHOLDER_PROJECT = 'OWNER%2FREPO';
 
-function getProject() {
+interface GitLabReleaseLink {
+  name?: string;
+  url?: string;
+  direct_asset_url?: string;
+  link_type?: string;
+}
+
+interface GitLabRelease {
+  tag_name: string;
+  name?: string;
+  description?: string;
+  released_at?: string;
+  assets?: {
+    links?: GitLabReleaseLink[];
+  };
+}
+
+function getProject(): string | null {
   const meta = document.querySelector('meta[name="gitlab-project"]');
   if (!meta) return null;
   const value = (meta.getAttribute('content') || '').trim();
   return value || null;
 }
 
-function formatDate(iso) {
+function formatDate(iso?: string): string {
   if (!iso) return '—';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '—';
@@ -36,21 +35,19 @@ function formatDate(iso) {
   });
 }
 
-function clearNode(node) {
+function clearNode(node: HTMLElement) {
   while (node.firstChild) node.removeChild(node.firstChild);
 }
 
-function renderLoading(container) {
+function renderLoading(container: HTMLElement) {
   clearNode(container);
   container.setAttribute('aria-busy', 'true');
-  for (let i = 0; i < 2; i++) {
-    const skel = document.createElement('div');
-    skel.className = 'release-skeleton';
-    container.appendChild(skel);
-  }
+  const skel = document.createElement('div');
+  skel.className = 'release-skeleton';
+  container.appendChild(skel);
 }
 
-function renderEmpty(container) {
+function renderEmpty(container: HTMLElement) {
   clearNode(container);
   container.setAttribute('aria-busy', 'false');
   const p = document.createElement('p');
@@ -59,7 +56,7 @@ function renderEmpty(container) {
   container.appendChild(p);
 }
 
-function renderList(container, releases) {
+function renderList(container: HTMLElement, releases: GitLabRelease[]) {
   clearNode(container);
   container.setAttribute('aria-busy', 'false');
 
@@ -112,8 +109,8 @@ function renderList(container, releases) {
         const a = document.createElement('a');
         a.href = link.url || link.direct_asset_url || '#';
         a.target = '_blank';
-        a.rel = 'noopener';
-        a.textContent = link.name || 'download';
+        a.rel = 'noopener noreferrer';
+        a.textContent = link.name || 'Descargar modpack';
 
         const type = document.createElement('span');
         type.className = 'asset__type';
@@ -131,18 +128,18 @@ function renderList(container, releases) {
   }
 }
 
-function renderError(container, retry) {
+function renderError(container: HTMLElement, retry: () => void) {
   clearNode(container);
   container.setAttribute('aria-busy', 'false');
 
   const wrap = document.createElement('div');
   wrap.style.display = 'grid';
-  wrap.style.gap = '8px';
+  wrap.style.gap = '10px';
   wrap.style.justifyItems = 'start';
 
   const msg = document.createElement('p');
   msg.className = 'releases-error';
-  msg.textContent = 'No se pudieron cargar las releases — reintentar';
+  msg.textContent = 'No se pudieron cargar las releases.';
 
   const btn = document.createElement('button');
   btn.type = 'button';
@@ -164,9 +161,6 @@ async function fetchReleases() {
 
   const project = getProject();
   if (!project || project === PLACEHOLDER_PROJECT) {
-    console.warn(
-      'GitLab project not configured. Set <meta name="gitlab-project" content="owner%2Frepo"> in index.html — see the comment block above the meta tag for setup steps.'
-    );
     renderError(container, fetchReleases);
     return;
   }
@@ -178,7 +172,7 @@ async function fetchReleases() {
   try {
     const res = await fetch(url);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const releases = await res.json();
+    const releases: GitLabRelease[] = await res.json();
     if (!Array.isArray(releases) || releases.length === 0) {
       renderEmpty(container);
     } else {
@@ -190,8 +184,8 @@ async function fetchReleases() {
   }
 }
 
-export function setReleasesVisible(visible) {
-  const section = document.querySelector('.releases');
+export function setReleasesVisible(visible: boolean) {
+  const section = document.querySelector('.releases') as HTMLElement | null;
   if (section) {
     section.style.display = visible ? '' : 'none';
   }

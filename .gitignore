@@ -1,6 +1,12 @@
 # MiMoCode internal
 .mimocode/
 
+# Dependencies
+node_modules/
+
+# Astro
+.astro/
+
 # OS files
 .DS_Store
 Thumbs.db
