@@ -96,7 +96,7 @@ export function initHome() {
   const platform = detectPlatform();
   const server = getSelectedServer();
 
-  initTypingTagline();
+  initTypingTagline(server.taglines);
   initAddressChip();
   initNews();
   applyServerConfig(server);

@@ -1,3 +1,5 @@
+import { getSelectedServer } from './servers';
+
 const PLACEHOLDER_PROJECT = 'OWNER%2FREPO';
 
 interface GitLabReleaseLink {
@@ -24,6 +26,11 @@ function getProject(): string | null {
   return value || null;
 }
 
+function matchesEditionTag(tagName: string, prefixes: string[]): boolean {
+  const lower = tagName.trim().toLowerCase();
+  return prefixes.some((prefix) => lower.startsWith(prefix.toLowerCase()));
+}
+
 function formatDate(iso?: string): string {
   if (!iso) return '—';
   const d = new Date(iso);
@@ -47,12 +54,12 @@ function renderLoading(container: HTMLElement) {
   container.appendChild(skel);
 }
 
-function renderEmpty(container: HTMLElement) {
+function renderEmpty(container: HTMLElement, editionName: string) {
   clearNode(container);
   container.setAttribute('aria-busy', 'false');
   const p = document.createElement('p');
   p.className = 'releases-empty';
-  p.textContent = 'Aún no hay releases.';
+  p.textContent = `Aún no hay releases publicadas para ${editionName}.`;
   container.appendChild(p);
 }
 
@@ -165,18 +172,23 @@ async function fetchReleases() {
     return;
   }
 
+  const server = getSelectedServer();
   renderLoading(container);
 
-  const url = `https://gitlab.com/api/v4/projects/${project}/releases?per_page=1`;
+  const url = `https://gitlab.com/api/v4/projects/${project}/releases?per_page=30`;
 
   try {
     const res = await fetch(url);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const releases: GitLabRelease[] = await res.json();
-    if (!Array.isArray(releases) || releases.length === 0) {
-      renderEmpty(container);
+    const filtered = Array.isArray(releases)
+      ? releases.filter((rel) => matchesEditionTag(rel.tag_name || '', server.releasePrefixes))
+      : [];
+
+    if (filtered.length === 0) {
+      renderEmpty(container, `DGK — ${server.edition}`);
     } else {
-      renderList(container, releases);
+      renderList(container, filtered.slice(0, 1));
     }
   } catch (err) {
     console.error('GitLab Releases API fetch failed:', err);

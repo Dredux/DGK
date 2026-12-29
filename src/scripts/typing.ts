@@ -24,16 +24,18 @@ function shuffle(arr: string[]): string[] {
   return a;
 }
 
-export function initTypingTagline() {
+export function initTypingTagline(customTaglines?: string[]) {
   const el = document.getElementById('typing-text');
   if (!el) return;
 
+  const source = customTaglines && customTaglines.length > 0 ? customTaglines : TAGLINES;
+
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    el.textContent = TAGLINES[0];
+    el.textContent = source[0];
     return;
   }
 
-  let taglines = [TAGLINES[0], ...shuffle(TAGLINES.slice(1))];
+  let taglines = [source[0], ...shuffle(source.slice(1))];
   let lineIdx = 0;
   let charIdx = 0;
   let erasing = false;
@@ -61,7 +63,7 @@ export function initTypingTagline() {
         erasing = false;
         lineIdx = (lineIdx + 1) % taglines.length;
         if (lineIdx === 0) {
-          taglines = shuffle(TAGLINES);
+          taglines = shuffle(source);
         }
         activeTimer = window.setTimeout(tick, TYPE_SPEED_MS);
         return;

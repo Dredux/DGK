@@ -1,4 +1,5 @@
 import { marked } from 'marked';
+import { getEditionFromDocument } from './servers';
 
 const NEWS_LIMIT = 2;
 const MAX_BODY_HEIGHT = 140;
@@ -7,6 +8,7 @@ interface NewsManifestEntry {
   id?: string;
   title?: string;
   date?: string;
+  edition?: string;
   file: string;
 }
 
@@ -214,14 +216,21 @@ async function fetchNews() {
       throw new Error(`manifest: ${manifestRes.status}`);
     }
     const manifest: NewsManifestEntry[] = await manifestRes.json();
+    const currentEdition = getEditionFromDocument();
+    const filteredManifest = Array.isArray(manifest)
+      ? manifest.filter((entry) => {
+          const entryEdition = (entry.edition || 'netherite').toLowerCase();
+          return entryEdition === currentEdition || entryEdition === 'all';
+        })
+      : [];
 
-    if (!Array.isArray(manifest) || manifest.length === 0) {
+    if (filteredManifest.length === 0) {
       renderEmpty(container);
       return;
     }
 
     const items: NewsItem[] = await Promise.all(
-      manifest.map(async (entry) => {
+      filteredManifest.map(async (entry) => {
         try {
           const mdRes = await fetch(`${apiBase}/${encodeURIComponent('news/' + entry.file)}/raw?ref=main`);
           if (!mdRes.ok) {

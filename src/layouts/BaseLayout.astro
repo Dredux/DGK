@@ -1,11 +1,13 @@
 ---
 import '../styles/global.css';
+import { getServerByEdition, type EditionId } from '../scripts/servers';
 
 interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
-  currentPage?: 'home' | 'experiencia' | '404';
+  currentPage?: 'home' | 'experiencia' | 'iron' | 'emerald' | '404';
+  edition?: EditionId;
 }
 
 const {
@@ -13,18 +15,35 @@ const {
   description,
   canonicalPath = '/',
   currentPage = 'home',
+  edition = 'netherite',
 } = Astro.props;
 
+const server = getServerByEdition(edition);
 const canonicalUrl = new URL(canonicalPath, 'https://dgk-mc.pages.dev').toString();
+
+const THEME_COLORS: Record<EditionId, string> = {
+  netherite: '#09080e',
+  iron: '#0a0b0e',
+  emerald: '#070d0a',
+};
+
+const EDITION_BASE_PATH: Record<EditionId, string> = {
+  netherite: '/',
+  iron: '/iron',
+  emerald: '/emerald',
+};
+
+const basePath = EDITION_BASE_PATH[edition];
+const anchorPrefix = basePath === '/' ? '/#' : `${basePath}#`;
 ---
 
 <!doctype html>
-<html lang="es" data-theme="dark">
+<html lang="es" data-theme="dark" data-edition={edition}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#09080e" />
+    <meta name="theme-color" content={THEME_COLORS[edition]} />
 
     <!-- Open Graph / social preview -->
     <meta property="og:title" content={title} />
@@ -34,7 +53,7 @@ const canonicalUrl = new URL(canonicalPath, 'https://dgk-mc.pages.dev').toString
     <meta property="og:image:height" content="630" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image:alt" content="DGK — Netherite Edition Minecraft Server" />
+    <meta property="og:image:alt" content={`DGK — ${server.edition} Minecraft Server`} />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -50,14 +69,6 @@ const canonicalUrl = new URL(canonicalPath, 'https://dgk-mc.pages.dev').toString
     <link rel="icon" type="image/x-icon" href="/assets/img/favicon_dark.ico" id="favicon" />
     <meta name="gitlab-project" content="he4d_crew%2Fdgk_minecraft" />
 
-    <script is:inline>
-      (function () {
-        var stored = localStorage.getItem('dgk-theme');
-        var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
-        document.documentElement.setAttribute('data-theme', theme);
-      })();
-    </script>
-
     <title>{title}</title>
   </head>
   <body>
@@ -67,35 +78,51 @@ const canonicalUrl = new URL(canonicalPath, 'https://dgk-mc.pages.dev').toString
 
     <nav class="site-nav" aria-label="Navegación principal">
       <div class="site-nav__inner">
-        <a class="site-nav__brand" href="/">
+        <a class="site-nav__brand" href={basePath}>
           <span class="site-nav__logo">DGK</span>
-          <span class="site-nav__edition">Netherite Edition</span>
+          <span class="site-nav__edition">{server.edition}</span>
         </a>
 
         <div class="site-nav__links">
-          <a class="site-nav__link" href="/#news">Novedades</a>
-          <a class="site-nav__link" href="/#releases">Releases</a>
-          <a class="site-nav__link" href="/#install-steps">Cómo unirse</a>
-          <a class="site-nav__link" href="/#rules">Normas</a>
-          <a
-            class="site-nav__link"
-            href="/experiencia"
-            aria-current={currentPage === 'experiencia' ? 'page' : undefined}
-          >
-            La Experiencia
-          </a>
+          <a class="site-nav__link" href={`${anchorPrefix}news`}>Novedades</a>
+          <a class="site-nav__link" href={`${anchorPrefix}releases`}>Releases</a>
+          <a class="site-nav__link" href={`${anchorPrefix}install-steps`}>Cómo unirse</a>
+          <a class="site-nav__link" href={`${anchorPrefix}rules`}>Normas</a>
+          {edition === 'netherite' && (
+            <a
+              class="site-nav__link"
+              href="/experiencia"
+              aria-current={currentPage === 'experiencia' ? 'page' : undefined}
+            >
+              La Experiencia
+            </a>
+          )}
         </div>
 
-        <div class="site-nav__controls">
-          <button
-            class="theme-toggle"
-            id="theme-toggle"
-            type="button"
-            aria-label="Cambiar tema claro u oscuro"
-            title="Cambiar tema"
-          >
-            <span class="theme-toggle__icon" aria-hidden="true">&#9728;</span>
-          </button>
+        <div class="site-nav__controls" role="navigation" aria-label="Ediciones de DGK">
+          <div class="edition-switcher">
+            <a
+              class="edition-switcher__link edition-switcher__link--netherite"
+              href="/"
+              aria-current={edition === 'netherite' ? 'page' : undefined}
+            >
+              Netherite
+            </a>
+            <a
+              class="edition-switcher__link edition-switcher__link--iron"
+              href="/iron"
+              aria-current={edition === 'iron' ? 'page' : undefined}
+            >
+              Iron
+            </a>
+            <a
+              class="edition-switcher__link edition-switcher__link--emerald"
+              href="/emerald"
+              aria-current={edition === 'emerald' ? 'page' : undefined}
+            >
+              Emerald
+            </a>
+          </div>
         </div>
       </div>
     </nav>
@@ -104,16 +131,11 @@ const canonicalUrl = new URL(canonicalPath, 'https://dgk-mc.pages.dev').toString
 
     <footer class="site-footer">
       <div class="site-footer__inner">
-        <span>DGK · Netherite Edition · NeoForge 1.21.1</span>
+        <span>DGK · {server.edition} · {server.loader}</span>
         <a class="powered-by" href="https://he4d.net" target="_blank" rel="noopener noreferrer">
           Powered by <span class="he4d-brand">HE4D GAMING</span>
         </a>
       </div>
     </footer>
-
-    <script>
-      import { initThemeToggle } from '../scripts/theme';
-      initThemeToggle();
-    </script>
   </body>
 </html>

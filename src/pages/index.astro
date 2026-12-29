@@ -1,15 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getSelectedServer } from '../scripts/servers';
+import { getServerByEdition } from '../scripts/servers';
 
-const server = getSelectedServer();
+const server = getServerByEdition('netherite');
 ---
 
 <BaseLayout
-  title="DGK — Netherite Edition | Minecraft Server"
-  description="DGK Netherite Edition — Servidor de Minecraft 1.21.1 NeoForge con modpack personalizado por Dredux & GhostKage. En colaboración con HE4D Team."
+  title="DGK — Netherite Edition | Forja tu Leyenda"
+  description="DGK Netherite Edition — Forja tu Leyenda. Servidor de Minecraft 1.21.1 NeoForge con modpack personalizado por Dredux & GhostKage. En colaboración con HE4D Team."
   canonicalPath="/"
   currentPage="home"
+  edition="netherite"
 >
   <!-- ============================================================
        HERO — Atmospheric Netherite backdrop, status widget, CTAs.
@@ -34,7 +35,7 @@ const server = getSelectedServer();
       </span>
 
       <h1 class="hero__title">DGK</h1>
-      <p class="hero__subtitle">Minecraft Moderno &amp; Ampliado</p>
+      <p class="hero__subtitle">Forja tu Leyenda</p>
       <div class="hero__divider" aria-hidden="true"></div>
 
       <div
