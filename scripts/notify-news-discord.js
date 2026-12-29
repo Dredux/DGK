@@ -7,7 +7,7 @@ const BEFORE = process.env.CI_COMMIT_BEFORE_SHA;
 const AFTER = process.env.CI_COMMIT_SHA;
 const WEBHOOK = process.env.DISCORD_WEBHOOK_URL;
 const MAKE_WEBHOOK = process.env.MAKE_WEBHOOK_URL;
-const SITE_URL = process.env.SITE_URL || 'https://dgk.he4d.net';
+const SITE_URL = process.env.SITE_URL || 'https://dgk-mc.pages.dev';
 
 if (!WEBHOOK) {
   console.log('DISCORD_WEBHOOK_URL not set — skipping notification.');

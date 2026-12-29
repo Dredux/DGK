@@ -15,7 +15,7 @@ const {
   currentPage = 'home',
 } = Astro.props;
 
-const canonicalUrl = new URL(canonicalPath, 'https://dgk.he4d.net').toString();
+const canonicalUrl = new URL(canonicalPath, 'https://dgk-mc.pages.dev').toString();
 ---
 
 <!doctype html>
@@ -29,7 +29,7 @@ const canonicalUrl = new URL(canonicalPath, 'https://dgk.he4d.net').toString();
     <!-- Open Graph / social preview -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="https://dgk.he4d.net/assets/img/og-image.png" />
+    <meta property="og:image" content="https://dgk-mc.pages.dev/assets/img/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:type" content="website" />
@@ -39,7 +39,7 @@ const canonicalUrl = new URL(canonicalPath, 'https://dgk.he4d.net').toString();
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
-    <meta name="twitter:image" content="https://dgk.he4d.net/assets/img/og-image.png" />
+    <meta name="twitter:image" content="https://dgk-mc.pages.dev/assets/img/og-image.png" />
     <meta name="twitter:description" content={description} />
 
     <!-- Preconnect to live data sources -->

@@ -1,6 +1,6 @@
 # DGK Minecraft — landing estática
 
-Sitio estático para el servidor de Minecraft DGK Survival: https://dgk.he4d.net/.
+Sitio estático para el servidor de Minecraft DGK Survival: https://dgk-mc.pages.dev/.
 
 No usa framework ni backend propio. El proyecto está hecho con HTML, CSS y JavaScript modular, y el contenido visible se alimenta desde APIs públicas y ficheros del propio repositorio.
 
@@ -22,7 +22,7 @@ La página principal reúne estas piezas:
 
 | Área | Fuente / implementación |
 |------|--------------------------|
-| Hosting | Cloudflare Workers Assets mediante `wrangler.jsonc` |
+| Hosting | Cloudflare Pages (`dgk-mc.pages.dev`, build `npm ci && npm run build` → `dist/`) |
 | Sitio | HTML estático con módulos ES en `assets/js/` |
 | Estado del servidor | API de mcsrvstat.us |
 | Releases | GitLab Releases API |
@@ -40,7 +40,6 @@ El repositorio GitLab debe permanecer público para que el frontend pueda leer r
 ├── about.html
 ├── 404.html
 ├── _headers
-├── wrangler.jsonc
 ├── README.md
 ├── mods/
 ├── news/
@@ -82,7 +81,7 @@ El repositorio GitLab debe permanecer público para que el frontend pueda leer r
 
 ### Cloudflare
 
-El despliegue principal se define en `wrangler.jsonc`. El comando de build crea `dist/` y copia solo los archivos públicos necesarios:
+El despliegue principal se gestiona en **Cloudflare Pages** (`dgk-mc.pages.dev`) conectado al repositorio. El comando de build (`npm ci && npm run build`) genera `dist/` solo con los archivos públicos necesarios:
 
 - `index.html`
 - `404.html`
@@ -183,8 +182,7 @@ Ten en cuenta que el sitio consulta APIs externas de GitLab y mcsrvstat.us, así
 
 ## Archivos que no deberías tocar normalmente
 
-- `wrangler.jsonc` salvo que cambie el flujo de despliegue.
-- `_headers` salvo que cambie la política de cabeceras o caché.
+- `public/_headers` salvo que cambie la política de cabeceras o caché.
 - `scripts/verify.js` salvo que cambie la estructura que valida.
 - `404.html` salvo que quieras cambiar la página de error.
 

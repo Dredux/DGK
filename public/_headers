@@ -1,5 +1,5 @@
-# Cloudflare Workers Assets headers.
-# Reference: https://developers.cloudflare.com/workers/static-assets/headers/
+# Cloudflare Pages headers.
+# Reference: https://developers.cloudflare.com/pages/configuration/headers/
 
 /*
   # Content Security Policy — strict, allowlist-based.
