@@ -14,12 +14,65 @@ interface Pillar {
 const PILLARS: Pillar[] = [
   {
     number: '01',
-    eyebrow: 'Mundo & Exploración',
-    title: 'Continentes reales, estaciones y horizontes infinitos',
+    eyebrow: 'Dragones & Criaturas Fantásticas',
+    title: 'Los cielos y las fronteras pertenecen a las bestias',
     summary:
-      'La generación clásica deja paso a continentes separados por océanos navegables, biomas monumentales, cambio de estaciones y estructuras artesanales espaciadas con criterio.',
+      'El corazón fantástico de Netherite late en su fauna mítica: dragones salvajes y domesticables con vuelo físico, cadenas tróficas ajustadas a medida mediante datapacks propios (dgk_bod_perf y dgk_bod_compat), cuevas bioluminiscentes y océanos plagados de vida.',
     impact:
-      'Explorar vuelve a tener escala y recompensa: puedes ver cordilleras, islas flotantes y fortalezas a kilómetros de distancia antes de trazar tu ruta.',
+      'Cada región guarda su propio ecosistema y leyendas; domar tu primer dragón y alzar el vuelo sobre el continente se convierte en un hito inolvidable sin poner en riesgo las aldeas.',
+    mods: [
+      { name: 'Book of Dragons', role: 'Dragones y vuelo físico' },
+      { name: 'Berk Dragon Intelligence', role: 'IA avanzada de dragones' },
+      { name: 'More Albinos & DragonLift', role: 'Variantes y utilidad aérea' },
+      { name: "Alex's Mobs & Alex's Caves", role: 'Fauna y biomas subterráneos' },
+      { name: 'Naturalist & Critters', role: 'Vida silvestre inmersiva' },
+      { name: 'Tide 2', role: 'Pesca profunda y especies' },
+      { name: "Upgrade Aquatic & Ben's Sharks", role: 'Ecosistema oceánico' },
+    ],
+  },
+  {
+    number: '02',
+    eyebrow: 'Combate & Progresión RPG',
+    title: 'Forja tu clase, domina runas y define tu leyenda',
+    summary:
+      'El combate clásico deja paso a enfrentamientos tácticos con combos, rodadas de esquiva, golpes críticos, hechizos rúnicos y árboles de talento que permiten construir una identidad propia.',
+    impact:
+      'Paladín, arquero, pícaro, mago o samurái: cada aventurero aporta un papel distinto al grupo y siente una evolución tangible a medida que supera desafíos más duros.',
+    mods: [
+      { name: 'Better Combat & Combat Roll', role: 'Combos y esquivas' },
+      { name: 'Critical Strike', role: 'Sistema de críticos' },
+      { name: 'Spell Engine & Runes', role: 'Magia y habilidades activas' },
+      { name: 'Skill Tree & Pufferfish Skills', role: 'Árboles de talento' },
+      { name: 'RPG Series (Archers, Paladins, Rogues, Wizards)', role: 'Clases y equipo' },
+      { name: 'Samurai RPG', role: 'Estilo de combate oriental' },
+      { name: 'Jewelry, Relics & Armory', role: 'Accesorios y progresión' },
+    ],
+  },
+  {
+    number: '03',
+    eyebrow: 'Jefes & Seres de Leyenda',
+    title: 'Expediciones contra titanes y fortalezas ancestrales',
+    summary:
+      'Toda tu progresión de equipo, magia y monturas culmina en encuentros memorables: fortalezas colosales, jefes multifase con mecánicas propias y amenazas antiguas repartidas por el mundo.',
+    impact:
+      'Incluso en endgame el mundo conserva misterio y peligro real, invitando a reunir al grupo para conquistar templos, derrotar leyendas y escribir nuevas crónicas.',
+    mods: [
+      { name: "L_Ender's Cataclysm", role: 'Jefes colosales y mazmorras' },
+      { name: "Mowzie's Mobs", role: 'Criaturas y minijefes únicos' },
+      { name: "Block Factory's Bosses & FDBosses", role: 'Encuentros de alto nivel' },
+      { name: 'Cult of Azazel', role: 'Amenazas ocultas' },
+      { name: 'Better Mob Combat & Mob Classes', role: 'IA y variedad enemiga' },
+      { name: 'Dragon Fight', role: 'Combate del End renovado' },
+    ],
+  },
+  {
+    number: '04',
+    eyebrow: 'Mundo, Ruinas & Lore',
+    title: 'Continentes antiguos, estaciones y horizontes sin fin',
+    summary:
+      'La geografía se transforma en continentes separados por océanos navegables, biomas monumentales, ciclos de estaciones, excavaciones arqueológicas y fortalezas espaciadas con criterio.',
+    impact:
+      'Explorar vuelve a sentirse épico: divisar una cordillera, una isla flotante o una torre en la niebla a kilómetros de distancia despierta la historia viva de cada expedición.',
     mods: [
       { name: 'Continents & Terralith', role: 'Biomas y continentes' },
       { name: 'Distant Horizons', role: 'Horizonte lejano (LOD)' },
@@ -33,13 +86,13 @@ const PILLARS: Pillar[] = [
     ],
   },
   {
-    number: '02',
+    number: '05',
     eyebrow: 'Ingeniería & Transporte',
     title: 'Fábricas cinéticas, barcos, submarinos y aeronaves',
     summary:
-      'Create 6 es la columna vertebral tecnológica del servidor, pero aquí no se limita a engranajes estáticos: tus creaciones pueden surcar el mar, sumergirse o despegar.',
+      'Create 6 aporta el ingenio mecánico que sostiene un mundo tan vasto: desde talleres y trenes hasta submarinos y aeronaves con físicas reales capaces de cruzar océanos enteros.',
     impact:
-      'Resuelve la logística de un mundo enorme construyendo redes ferroviarias, tubos neumáticos, teletransportadores mecánicos y vehículos físicos reales.',
+      'Conectar fortalezas, puertos y ciudades mediante redes cinéticas y vehículos propios multiplica las posibilidades creativas sin desplazar el protagonismo de la aventura.',
     mods: [
       { name: 'Create 6', role: 'Automatización cinética' },
       { name: 'Create: Aeronautics', role: 'Aeronaves con físicas' },
@@ -52,66 +105,13 @@ const PILLARS: Pillar[] = [
     ],
   },
   {
-    number: '03',
-    eyebrow: 'Dragones & Fauna Viva',
-    title: 'Cielos dominados por dragones y ecosistemas con vida propia',
-    summary:
-      'Los cielos, bosques, cuevas y océanos rebosan de fauna con comportamiento propio, pesca profunda y dragones domesticables con vuelo y relaciones ecológicas calibradas a medida para DGK mediante datapacks propios (dgk_bod_perf y dgk_bod_compat).',
-    impact:
-      'Cada bioma cuenta con su propia cadena trófica y amenazas naturales; domar y entrenar un dragón se siente como un hito real de progresión sin poner en peligro las aldeas.',
-    mods: [
-      { name: 'Book of Dragons', role: 'Dragones y vuelo físico' },
-      { name: 'Berk Dragon Intelligence', role: 'IA avanzada de dragones' },
-      { name: 'More Albinos & DragonLift', role: 'Variantes y utilidad aérea' },
-      { name: "Alex's Mobs & Alex's Caves", role: 'Fauna y biomas subterráneos' },
-      { name: 'Naturalist & Critters', role: 'Vida silvestre inmersiva' },
-      { name: 'Tide 2', role: 'Pesca profunda y especies' },
-      { name: "Upgrade Aquatic & Ben's Sharks", role: 'Ecosistema oceánico' },
-    ],
-  },
-  {
-    number: '04',
-    eyebrow: 'Combate & Progresión RPG',
-    title: 'Clases, hechizos, esquivas y árboles de habilidades',
-    summary:
-      'El combate clic-a-clic de vanilla evoluciona hacia enfrentamientos tácticos con animaciones, combos, rodadas de esquiva, golpes críticos, magia rúnica y builds especializadas.',
-    impact:
-      'Puedes definir tu propio rol dentro del grupo —paladín, arquero, pícaro, mago o samurái— y mejorar tu personaje a medida que superas retos.',
-    mods: [
-      { name: 'Better Combat & Combat Roll', role: 'Combos y esquivas' },
-      { name: 'Critical Strike', role: 'Sistema de críticos' },
-      { name: 'Spell Engine & Runes', role: 'Magia y habilidades activas' },
-      { name: 'Skill Tree & Pufferfish Skills', role: 'Árboles de talento' },
-      { name: 'RPG Series (Archers, Paladins, Rogues, Wizards)', role: 'Clases y equipo' },
-      { name: 'Samurai RPG', role: 'Estilo de combate oriental' },
-      { name: 'Jewelry, Relics & Armory', role: 'Accesorios y progresión' },
-    ],
-  },
-  {
-    number: '05',
-    eyebrow: 'Jefes & Mazmorras',
-    title: 'Encuentros memorables diseñados para ponerte a prueba',
-    summary:
-      'El progreso de equipo y habilidades tiene un destino claro: fortalezas colosales, jefes multifase con mecánicas propias y enemigos comunes más inteligentes y peligrosos.',
-    impact:
-      'Incluso en endgame el mundo conserva tensión y objetivos ambiciosos que invitan a preparar expediciones en equipo.',
-    mods: [
-      { name: "L_Ender's Cataclysm", role: 'Jefes colosales y mazmorras' },
-      { name: "Mowzie's Mobs", role: 'Criaturas y minijefes únicos' },
-      { name: "Block Factory's Bosses & FDBosses", role: 'Encuentros de alto nivel' },
-      { name: 'Cult of Azazel', role: 'Amenazas ocultas' },
-      { name: 'Better Mob Combat & Mob Classes', role: 'IA y variedad enemiga' },
-      { name: 'Dragon Fight', role: 'Combate del End renovado' },
-    ],
-  },
-  {
     number: '06',
     eyebrow: 'Comunidad & Inmersión',
-    title: 'Hogar, aldeas vivas, cocina y atmósfera envolvente',
+    title: 'Reinos vivos, hogar acogedor y atmósfera envolvente',
     summary:
-      'Entre expedición y expedición, el servidor cuida la vida cotidiana: aldeanos con personalidad e interacción real, cocina variada, decoración cálida, almacenaje moderno y audio realista.',
+      'Entre hazaña y hazaña, el servidor cuida la vida cotidiana: aldeanos con personalidad e historias propias, cocina variada, decoración detallada, almacenaje ágil y acústica inmersiva.',
     impact:
-      'Construir una base o un pueblo compartido se siente vivo, cómodo y acogedor, sin la fricción tediosa del inventario vanilla.',
+      'Tu base deja de ser un simple almacén para convertirse en un refugio vivo, rodeado de asentamientos con identidad y memoria compartida.',
     mods: [
       { name: 'MCA Reborn', role: 'Aldeanos y relaciones' },
       { name: "Farmer's Delight", role: 'Cocina y agricultura' },
@@ -127,7 +127,7 @@ const PILLARS: Pillar[] = [
 
 <BaseLayout
   title="La Experiencia — DGK Netherite Edition"
-  description="Descubre la filosofía de DGK Netherite Edition, los 6 pilares que transforman Minecraft 1.21.1, sus mods principales y en qué se diferencia de DGK Iron y DGK Emerald."
+  description="Descubre la fantasía de DGK Netherite Edition: dragones, progresión RPG, jefes de leyenda, lore vivo del mundo y los 6 pilares que dan forma a Minecraft 1.21.1."
   canonicalPath="/experiencia"
   currentPage="experiencia"
   edition="netherite"
@@ -136,16 +136,16 @@ const PILLARS: Pillar[] = [
     <div class="about-hero__inner">
       <a class="about-back" href="/">← Volver a Netherite</a>
       <span class="section-eyebrow">La Experiencia · DGK Netherite Edition</span>
-      <h1>Un Minecraft ampliado con sentido, escala y propósito</h1>
+      <h1>Fantasía, dragones y un mundo que forja su propia leyenda</h1>
       <p class="about-intro">
-        <strong>DGK — Netherite Edition</strong> no es un modpack caótico de cientos de mecánicas
-        sueltas: es una propuesta curada por <strong>Dredux y GhostKage</strong> sobre Minecraft
-        1.21.1 (NeoForge) donde exploración, ingeniería, dragones, combate RPG y comunidad se
-        refuerzan entre sí sin perder la esencia survival.
+        <strong>DGK — Netherite Edition</strong> es la edición de alta fantasía de DGK, curada por{' '}
+        <strong>Dredux y GhostKage</strong> sobre Minecraft 1.21.1 (NeoForge). Aquí los dragones,
+        las clases RPG, los seres de leyenda y el lore emergente del mundo marcan el pulso de cada
+        expedición.
       </p>
 
       <nav class="exp-toc" aria-label="Secciones de esta página">
-        <a class="exp-toc__link" href="#filosofia">Filosofía</a>
+        <a class="exp-toc__link" href="#filosofia">Filosofía y Lore</a>
         <a class="exp-toc__link" href="#pilares">Los 6 pilares y mods</a>
         <a class="exp-toc__link" href="#ediciones">Las 3 ediciones</a>
       </nav>
@@ -154,29 +154,30 @@ const PILLARS: Pillar[] = [
 
   <main class="page-main">
     <!-- ============================================================
-         1. FILOSOFÍA
+         1. FILOSOFÍA Y LORE
          ============================================================ -->
     <section id="filosofia" aria-label="Filosofía del modpack">
       <article class="about-card">
-        <span class="section-eyebrow">Filosofía de diseño</span>
-        <h2>Por qué existe Netherite</h2>
+        <span class="section-eyebrow">Identidad del mundo</span>
+        <h2>Una tierra donde cada expedición deja historia</h2>
         <p>
-          Netherite nace con una idea clara: ofrecer un <strong>mundo survival eterno</strong> donde
-          siempre exista un horizonte nuevo sin romper el ritmo natural de Minecraft ni convertir la
-          partida en una lista de tareas mecánicas.
+          Netherite está concebido como un <strong>reino survival de fantasía viva</strong>: un
+          espacio donde la magia, las criaturas míticas y los grandes enfrentamientos conviven con
+          la libertad de explorar, construir y crear leyendas en comunidad.
         </p>
         <ul class="about-list">
           <li>
-            <strong>Cohesión antes que volumen:</strong> cada uno de los ~190 mods cumple una
-            función concreta; lo redundante o lo que rompe el balance se ajusta o se retira.
+            <strong>La fantasía en el centro:</strong> dragones, magia rúnica, reliquias antiguas y
+            jefes colosales marcan el horizonte de progresión desde el primer día.
           </li>
           <li>
-            <strong>Ajuste artesanal en el servidor:</strong> datapacks propios calibran la
-            convivencia de dragones, fauna cross-mod, densidad de estructuras y rendimiento.
+            <strong>Lore emergente y mundo calibrado:</strong> datapacks propios ajustan el vuelo y
+            las relaciones de los dragones frente a la fauna de otros mods, protegiendo las aldeas y
+            reforzando la coherencia del mundo.
           </li>
           <li>
-            <strong>Libertad total de camino:</strong> puedes centrarte en ingeniería aérea,
-            expediciones contra jefes, domar dragones, progresión RPG o construir un pueblo vivo.
+            <strong>Evolución viva sin calendarios artificiales:</strong> el paquete crece cuando
+            surgen expansiones, mods o mejoras que realmente enriquecen la experiencia.
           </li>
         </ul>
       </article>
@@ -187,11 +188,11 @@ const PILLARS: Pillar[] = [
          ============================================================ -->
     <section class="pillars-section" id="pilares" aria-label="Los 6 pilares del modpack">
       <div class="section-header">
-        <span class="section-eyebrow">Anatomía del modpack</span>
+        <span class="section-eyebrow">Anatomía del mundo</span>
         <h2 class="section-title">Los 6 pilares de Netherite</h2>
         <p class="section-desc">
-          Así es como el modpack expande cada capa de Minecraft y cuáles son los mods protagonistas
-          de cada apartado.
+          Desde las bestias que surcan el cielo hasta las fortalezas de los titanes: así se
+          construye la experiencia completa de Netherite.
         </p>
       </div>
 
@@ -233,16 +234,16 @@ const PILLARS: Pillar[] = [
          4. CIERRE / CTA
          ============================================================ -->
     <section class="about-card" aria-label="Empezar a jugar">
-      <span class="section-eyebrow">¿Listo para entrar?</span>
-      <h2>Tu aventura en Netherite empieza aquí</h2>
+      <span class="section-eyebrow">El horizonte te espera</span>
+      <h2>Tu leyenda en Netherite empieza aquí</h2>
       <p>
-        Descarga el modpack oficial desde la sección de releases, sigue los tres pasos de
-        instalación en CurseForge y únete a la comunidad en Discord.
+        Descarga el modpack oficial desde la sección de releases, prepara tu instancia en
+        CurseForge y coordínate con la comunidad en Discord.
       </p>
       <div class="about-cta-wrap">
         <a class="button" href="/#releases">Descargar modpack</a>
         <a class="button secondary" href="/#install-steps">Cómo unirse</a>
-        <a class="button secondary" href="/">Volver al inicio</a>
+        <a class="button secondary" href="/">Volver a Netherite</a>
       </div>
     </section>
   </main>

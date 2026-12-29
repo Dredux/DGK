@@ -4,7 +4,7 @@ import { getServerByEdition } from '../scripts/servers';
 
 const server = getServerByEdition('emerald');
 
-interface Pillar {
+interface PillarSummary {
   number: string;
   eyebrow: string;
   title: string;
@@ -12,42 +12,41 @@ interface Pillar {
   mods: { name: string; role: string }[];
 }
 
-const EMERALD_PILLARS: Pillar[] = [
+const EMERALD_PILLARS: PillarSummary[] = [
   {
     number: '01',
-    eyebrow: 'Rendimiento Moderno',
-    title: 'La estabilidad de hoy en Minecraft 1.7.10',
+    eyebrow: 'Fluidez sin Complicaciones',
+    title: 'La nostalgia de 1.7.10 con la suavidad de hoy',
     summary:
-      'Sin FastCraft ni inestabilidades clásicas: el ecosistema moderno de GTNH corrige iluminación, chunks y bugs históricos en servidor, mientras el cliente suma renderizado multihilo y soporte de shaders.',
+      'Conservamos intacto el juego de 2014 pero lo pulimos por debajo: parches modernos de GTNH eliminan viejos fallos de chunks e iluminación, y Angelica añade fluidez moderna y soporte de shaders en tu PC.',
     mods: [
-      { name: 'ArchaicFix', role: 'Iluminación y chunks' },
-      { name: 'Hodgepodge (GTNH)', role: 'Correcciones y QoL' },
-      { name: 'BugTorch', role: 'Parches vanilla 1.7.10' },
-      { name: 'Angelica (Solo cliente)', role: 'Backport Sodium/Iris' },
+      { name: 'ArchaicFix & BugTorch', role: 'Iluminación y estabilidad' },
+      { name: 'Hodgepodge (GTNH)', role: 'Correcciones clásicas' },
+      { name: 'Angelica (Solo cliente)', role: 'Fluidez y shaders' },
+      { name: 'UniMixins & GTNHLib', role: 'Base técnica ligera' },
     ],
   },
   {
     number: '02',
-    eyebrow: 'Construcción Vanilla+',
-    title: 'Más bloques clásicos sin romper la era 1.7',
+    eyebrow: 'Construcción con Mimo',
+    title: 'Un toque extra de bloques sin perder la esencia',
     summary:
-      'Et Futurum Requiem está configurado con bisturí: añade andesita, diorita, granito, maderas clásicas, barriles, faroles, compostadores y ahumadores, pero mantiene desactivadas todas las mecánicas 1.9+, minerales y mobs modernos.',
+      'Et Futurum Requiem está configurado con cuidado para añadir solo bloques clásicos que encajan como un guante (faroles, barriles, maderas y piedras), junto a Chisel y BiblioCraft para dar calor a tus construcciones.',
     mods: [
       { name: 'Et Futurum Requiem', role: 'Bloques Vanilla+ selectos' },
-      { name: 'Chisel (GTNH)', role: 'Variantes arquitectónicas' },
+      { name: 'Chisel (GTNH)', role: 'Variantes decorativas' },
       { name: 'BiblioCraft', role: 'Estanterías y mobiliario' },
-      { name: 'UniMixins & GTNHLib', role: 'Base técnica compartida' },
     ],
   },
   {
     number: '03',
-    eyebrow: 'Comunidad & Atmósfera',
-    title: 'Noches cómodas y sonido ambiental inmersivo',
+    eyebrow: 'Calma & Compañía',
+    title: 'Un rincón tranquilo para desconectar a tu ritmo',
     summary:
-      'Pensado para desconectar y construir a tu ritmo en un entorno tranquilo, con sonidos naturales de viento, pájaros y eco en cuevas en el cliente y paso de noche ágil en el servidor.',
+      'Sonidos suaves de viento, pájaros y eco en las cuevas en tu cliente con Dynamic Surroundings, y noches cómodas gracias a Morpheus para pasar al amanecer cuando duerme la mitad del grupo.',
     mods: [
       { name: 'Morpheus (Solo servidor)', role: 'Salto de noche al 50%' },
-      { name: 'Dynamic Surroundings', role: 'Audio y partículas (cliente)' },
+      { name: 'Dynamic Surroundings', role: 'Ambiente natural (cliente)' },
     ],
   },
 ];
@@ -55,7 +54,7 @@ const EMERALD_PILLARS: Pillar[] = [
 
 <BaseLayout
   title="DGK — Emerald Edition | Vuelve a lo Esencial"
-  description="DGK Emerald Edition — Vuelve a lo Esencial. Servidor clásico Vanilla+ en Minecraft 1.7.10 Forge con optimización moderna, Chisel, BiblioCraft y Et Futurum Requiem."
+  description="DGK Emerald Edition — Vuelve a lo Esencial. Un refugio clásico y tranquilo en Minecraft 1.7.10 Vanilla+ para desconectar y disfrutar de un ritmo pausado."
   canonicalPath="/emerald"
   currentPage="emerald"
   edition="emerald"
@@ -72,7 +71,7 @@ const EMERALD_PILLARS: Pillar[] = [
     <div class="hero__content">
       <span class="hero__eyebrow">
         <span class="hero__eyebrow-dot" aria-hidden="true"></span>
-        Emerald Edition · Clásico Vanilla+ · Forge 1.7.10
+        Emerald Edition · Refugio Clásico 1.7.10 · Forge
       </span>
 
       <h1 class="hero__title">DGK</h1>
@@ -137,18 +136,18 @@ const EMERALD_PILLARS: Pillar[] = [
     <section class="modpack-intro" aria-label="Presentación de DGK Emerald Edition">
       <div class="modpack-card modpack-card--no-media">
         <div class="modpack-body">
-          <span class="section-eyebrow">Nostalgia Vanilla+</span>
-          <h2 class="section-title">El Minecraft de siempre, más fino que nunca</h2>
+          <span class="section-eyebrow">Refugio Clásico</span>
+          <h2 class="section-title">Un rincón tranquilo para desconectar</h2>
           <p class="modpack-lead">
-            DGK — Emerald Edition recupera la experiencia pura de la era 1.7.10 con parches
-            modernos de rendimiento y una selección quirúrgica de bloques decorativos y utilidad
-            ligera, sin tocar jamás el combate ni la progresión original.
+            DGK — Emerald Edition nace para esos días en los que solo apetece volver a la calma de
+            Minecraft 1.7.10: construir sin prisas, bajar a una cueva con una antorcha y disfrutar
+            de la nostalgia con un paquete ligero, cuidado y acogedor.
           </p>
           <ul class="modpack-specs">
             <li>Forge 1.7.10</li>
             <li>10 Mods en cliente</li>
-            <li>Combate clásico</li>
-            <li>Ultra ligero</li>
+            <li>Ritmo pausado</li>
+            <li>Edición estable</li>
           </ul>
           <div class="modpack-actions">
             <a class="button small" href="/emerald/experiencia">Explorar la experiencia</a>
@@ -164,46 +163,45 @@ const EMERALD_PILLARS: Pillar[] = [
     <section aria-label="Claves de Emerald Edition">
       <div class="edition-highlights">
         <article class="highlight-card">
-          <span class="highlight-card__label">Fidelidad Clásica</span>
-          <h3 class="highlight-card__title">100% Esencia 1.7.10</h3>
+          <span class="highlight-card__label">Nostalgia Fiel</span>
+          <h3 class="highlight-card__title">El Ritmo de Antes</h3>
           <p class="highlight-card__desc">
-            Sin cooldown de ataque, sin Netherite, sin Deepslate ni mecánicas 1.9+. La progresión,
-            las cuevas y el ritmo de juego conservan intacto el sabor original de Minecraft 1.7.10.
+            Sin prisas, sin mecánicas 1.9+ ni decenas de menús que aprender. Conserva intacto el
+            combate, la minería y la sensación cálida de la era 1.7.10.
           </p>
         </article>
 
         <article class="highlight-card">
-          <span class="highlight-card__label">Accesible para Todos</span>
-          <h3 class="highlight-card__title">Rendimiento Sobresaliente</h3>
+          <span class="highlight-card__label">Comodidad Moderna</span>
+          <h3 class="highlight-card__title">Ligero en Cualquier PC</h3>
           <p class="highlight-card__desc">
-            Con solo 10 mods en cliente y el motor moderno de <strong>Angelica</strong> (backport
-            de Sodium e Iris para 1.7.10), funciona fluido incluso en portátiles modestos y admite
-            shaders modernos.
+            Con solo 10 mods en cliente y el motor de <strong>Angelica</strong>, arranca en
+            segundos, va muy fluido en cualquier ordenador y te deja usar shaders si te apetece.
           </p>
         </article>
 
         <article class="highlight-card highlight-card--alert">
-          <span class="highlight-card__label">Requisito Importante</span>
+          <span class="highlight-card__label">Un Detalle Importante</span>
           <h3 class="highlight-card__title">Config de Et Futurum</h3>
           <p class="highlight-card__desc">
-            En Forge 1.7.10 cliente y servidor deben registrar exactamente los mismos bloques. Al
-            instalar el paquete, asegúrate de copiar también la carpeta{' '}
-            <code>config/etfuturum/</code> incluida en la release.
+            En Forge 1.7.10 cliente y servidor deben compartir la misma configuración de bloques.
+            Cuando la release incluya <code>config/etfuturum/</code>, cópiala junto a{' '}
+            <code>mods/</code> para entrar a la primera.
           </p>
         </article>
       </div>
     </section>
 
     <!-- ============================================================
-         PILARES DE EMERALD
+         PILARES FUNDAMENTALES
          ============================================================ -->
     <section id="pilares" aria-label="Pilares de DGK Emerald Edition">
       <div class="section-header">
-        <span class="section-eyebrow">Lista curada</span>
-        <h2 class="section-title">Pocos mods, elegidos con bisturí</h2>
+        <span class="section-eyebrow">Qué encontrarás aquí</span>
+        <h2 class="section-title">Pocos mods, elegidos con cariño</h2>
         <p class="section-desc">
-          Todo lo necesario para disfrutar de 1.7.10 con fluidez moderna y mejores opciones de
-          construcción, sin nada que sobre.
+          Solo lo justo para que 1.7.10 se sienta cómodo, bonito y estable sin perder un ápice de su
+          encanto original.
         </p>
       </div>
 
@@ -231,6 +229,7 @@ const EMERALD_PILLARS: Pillar[] = [
           </article>
         ))}
       </div>
+
       <div class="pillars-cta">
         <a class="button small secondary" href="/emerald/experiencia">
           Ver desglose completo en La Experiencia →
@@ -243,10 +242,10 @@ const EMERALD_PILLARS: Pillar[] = [
          ============================================================ -->
     <section class="news" id="news" aria-label="Novedades de Emerald Edition">
       <div class="section-header">
-        <span class="section-eyebrow">Bitácora clásica</span>
+        <span class="section-eyebrow">Diario clásico</span>
         <h2 class="section-title">Novedades</h2>
         <p class="section-desc">
-          Anuncios, ajustes de configuración y novedades de DGK — Emerald Edition.
+          Avisos puntuales, pequeños ajustes y noticias de DGK — Emerald Edition.
         </p>
       </div>
       <div id="news-list" class="news-list" aria-live="polite" aria-busy="true"></div>
@@ -260,8 +259,9 @@ const EMERALD_PILLARS: Pillar[] = [
         <span class="section-eyebrow">Última versión · Prefijo emerald-</span>
         <h2 class="section-title">Releases</h2>
         <p class="section-desc">
-          Descarga la release más reciente de Emerald (formato <code>emerald-26.X.Y</code>) con los
-          10 mods de cliente y la carpeta <code>config/etfuturum/</code> lista para usar.
+          Cada release incluye un único ZIP (formato <code>emerald-26.X.Y</code>) con la carpeta{' '}
+          <code>mods/</code> —y <code>config/etfuturum/</code> cuando haya ajustes— listo para
+          soltar en tu instancia.
         </p>
       </div>
       <div id="releases-list" class="releases-list" aria-live="polite" aria-busy="true"></div>
@@ -275,7 +275,7 @@ const EMERALD_PILLARS: Pillar[] = [
         <span class="section-eyebrow">Guía rápida</span>
         <h2 class="section-title">Cómo unirse</h2>
         <p class="section-desc">
-          Prepara tu instancia de Forge 1.7.10 en tres pasos y entra a jugar al instante.
+          Prepara tu instancia de Forge 1.7.10 en un par de minutos y entra a jugar sin prisas.
         </p>
       </div>
 
@@ -300,11 +300,11 @@ const EMERALD_PILLARS: Pillar[] = [
 
         <li class="step">
           <span class="step-number" aria-hidden="true">02</span>
-          <h3 class="step-title">Copia mods y config/etfuturum</h3>
+          <h3 class="step-title">Instala la última release</h3>
           <p class="step-desc">
-            Descarga la última release <code>emerald-26.X.Y</code> y coloca en tu instancia tanto
-            <code>mods/</code> como <code>config/etfuturum/</code> para evitar incompatibilidades de
-            bloques con el servidor.
+            Descarga el ZIP <code>emerald-26.X.Y</code> y coloca en tu instancia su carpeta{' '}
+            <code>mods/</code> (y <code>config/etfuturum/</code> si viene incluida) para que todo
+            coincida con el servidor.
           </p>
         </li>
 
@@ -319,7 +319,7 @@ const EMERALD_PILLARS: Pillar[] = [
               tabindex="0"
               data-address={server.address}
             >
-              Copia la IP ({server.address})
+              Copia la IP
             </span>{' '}
             e insértala dentro de Minecraft 1.7.10 en el menú de multijugador.
           </p>
@@ -333,17 +333,17 @@ const EMERALD_PILLARS: Pillar[] = [
     <div class="info-grid" id="rules">
       <section class="info-panel" aria-label="Normas de Emerald Edition">
         <div class="section-header">
-          <span class="section-eyebrow">Convivencia</span>
+          <span class="section-eyebrow">Buen ambiente</span>
           <h2 class="section-title">Normas</h2>
         </div>
         <ul class="rules-list">
           <li>
-            <strong>No griefing, no raiding</strong> — respeta las construcciones y cofres de otros
-            jugadores.
+            <strong>No griefing, no raiding</strong> — respeta las casas, granjas y cofres de los
+            demás.
           </li>
           <li>
-            <strong>Pregunta antes de terraformar</strong> — cerca de bases o aldeas construidas
-            por la comunidad.
+            <strong>Pregunta antes de terraformar</strong> — cerca de construcciones o pueblos
+            ajenos.
           </li>
           <li>
             <strong>Sin hacks ni cheats</strong> — baneo inmediato e irreversible.
@@ -358,16 +358,27 @@ const EMERALD_PILLARS: Pillar[] = [
         </div>
         <ul class="rules-list">
           <li>
-            <strong>¿Puedo usar shaders en 1.7.10?</strong> — Sí, el paquete incluye{' '}
-            <em>Angelica</em>, que añade soporte moderno de shaders y rendimiento multihilo.
+            <strong>¿Cómo puedo acceder al servidor?</strong> — DGK es un proyecto cerrado para
+            amigos y conocidos con <strong>whitelist activa</strong>. Si te apetece entrar, escríbele
+            al administrador por{' '}
+            <a href="https://discord.gg/nRZtSsFfb" target="_blank" rel="noopener noreferrer">
+              Discord
+            </a>
+            .
           </li>
           <li>
-            <strong>¿Necesitamos dormir todos para pasar la noche?</strong> — No, el servidor usa{' '}
-            <em>Morpheus</em> configurado al <strong>50%</strong> de jugadores conectados.
+            <strong>¿Con qué frecuencia cambia Emerald?</strong> — Es una edición estable y
+            atemporal: apenas recibe cambios salvo mantenimiento puntual, para que puedas volver
+            cuando quieras y encontrar tu mundo tal y como lo dejaste.
           </li>
           <li>
-            <strong>¿Cuánta RAM necesito asignar?</strong> — Es un paquete muy ligero: con{' '}
-            <strong>2–3 GB de RAM</strong> en Java 8 va sobrado.
+            <strong>¿Puedo usar shaders en 1.7.10?</strong> — Sí, incluye <em>Angelica</em>, así
+            que puedes activar shaders modernos y disfrutar de un rendimiento muy fluido con solo{' '}
+            <strong>2–3 GB de RAM</strong>.
+          </li>
+          <li>
+            <strong>¿Hace falta dormir todos para pasar la noche?</strong> — No, <em>Morpheus</em>{' '}
+            pasa la noche cuando duerme el <strong>50%</strong> de quienes estén conectados.
           </li>
         </ul>
       </section>

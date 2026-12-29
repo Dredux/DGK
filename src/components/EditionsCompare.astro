@@ -11,10 +11,11 @@ const { current } = Astro.props;
 <section class="editions-section" id="ediciones" aria-label="Comparativa de ediciones DGK">
   <div class="section-header">
     <span class="section-eyebrow">El ecosistema DGK</span>
-    <h2 class="section-title">Netherite, Iron y Emerald</h2>
+    <h2 class="section-title">Tres mundos, tres formas de jugar</h2>
     <p class="section-desc">
-      DGK se divide en tres servidores pensados para distintos momentos y formas de jugar. Puedes
-      cambiar entre ediciones en cualquier momento desde la barra superior.
+      DGK reúne tres ediciones independientes con personalidad propia. Ninguna sustituye a las
+      demás: elige en cada momento si buscas fantasía épica, supervivencia al límite o un refugio
+      clásico para desconectar.
     </p>
   </div>
 
@@ -22,20 +23,20 @@ const { current } = Astro.props;
     <article class:list={['edition-card', current === 'netherite' && 'edition-card--current']}>
       <div class="edition-card__top">
         <span class="edition-badge edition-badge--netherite">
-          {current === 'netherite' ? 'Estás aquí · Principal' : 'Principal · Modded'}
+          {current === 'netherite' ? 'Estás aquí · Fantasía' : 'Fantasía · RPG'}
         </span>
         <span class="edition-meta">MC 1.21.1 · NeoForge · ~190 mods</span>
       </div>
       <h3 class="edition-card__title">DGK — Netherite</h3>
       <p class="edition-card__tagline">Forja tu Leyenda</p>
       <p class="edition-card__desc">
-        La experiencia insignia de DGK. Combina exploración monumental, ingeniería avanzada con
-        vehículos físicos, dragones, clases RPG, jefes y vida en comunidad a largo plazo.
+        Un reino de alta fantasía donde los dragones dominan los cielos, las clases RPG moldean tu
+        destino y los jefes de leyenda escriben la historia viva del mundo.
       </p>
       <ul class="edition-card__points">
-        <li>Dificultad equilibrada orientada a progresión larga</li>
-        <li>Libertad creativa, técnica y de exploración</li>
-        <li>Ideal si buscas un Minecraft moderno, profundo y sin límites</li>
+        <li>Dragones, criaturas fantásticas y lore emergente</li>
+        <li>Progresión RPG, magia rúnica y jefes colosales</li>
+        <li>Mundo en evolución con ingeniería y exploración monumental</li>
       </ul>
       {current !== 'netherite' && (
         <a class="edition-card__cta" href="/">Ir a DGK — Netherite →</a>
@@ -52,13 +53,13 @@ const { current } = Astro.props;
       <h3 class="edition-card__title">DGK — Iron</h3>
       <p class="edition-card__tagline">No más Magia</p>
       <p class="edition-card__desc">
-        Un mundo post-apocalíptico de ciudades en ruinas sin Nether, sin End y sin magia. Hordas
-        zombi, armas tácticas, sed, temperatura, extremidades y un contador comunitario de vidas.
+        Crónica de un mundo caído sin magia ni dimensiones fantásticas. Ciudades en ruinas, hordas
+        zombi, armamento táctico y cooperación absoluta bajo un contador compartido de vidas.
       </p>
       <ul class="edition-card__points">
-        <li>Modo Hardcore con vidas compartidas de temporada (8/8)</li>
-        <li>Sin encantamientos ni fantasía: ingeniería y táctica</li>
-        <li>Ideal si buscas tensión constante y cooperación al límite</li>
+        <li>Fuerte identidad narrativa post-apocalíptica sin magia</li>
+        <li>Armamento táctico y supervivencia cruda en modo Hardcore</li>
+        <li>100% cooperativo con vidas comunitarias (8/8)</li>
       </ul>
       {current !== 'iron' && (
         <a class="edition-card__cta" href="/iron">Ir a DGK — Iron →</a>
@@ -75,14 +76,13 @@ const { current } = Astro.props;
       <h3 class="edition-card__title">DGK — Emerald</h3>
       <p class="edition-card__tagline">Vuelve a lo Esencial</p>
       <p class="edition-card__desc">
-        Un regreso cuidado a la era clásica de Minecraft 1.7.10, optimizado con parches modernos y
-        enriquecido solo con bloques de construcción y utilidad ligera sin tocar el combate ni la
-        progresión original.
+        Nuestro refugio tranquilo en Minecraft 1.7.10 para desconectar y recuperar un ritmo pausado,
+        con rendimiento moderno y solo los bloques justos para disfrutar construyendo.
       </p>
       <ul class="edition-card__points">
-        <li>Muy ligero y accesible para cualquier equipo</li>
-        <li>Construcción Vanilla+ (Chisel, BiblioCraft, Et Futurum)</li>
-        <li>Ideal si buscas desconectar con el Minecraft de siempre</li>
+        <li>Nostalgia fiel de 1.7.10 sin prisas ni sistemas pesados</li>
+        <li>Muy ligero, estable y acogedor para cualquier equipo</li>
+        <li>Ideal para descansar y construir a tu propio ritmo</li>
       </ul>
       {current !== 'emerald' && (
         <a class="edition-card__cta" href="/emerald">Ir a DGK — Emerald →</a>

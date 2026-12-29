@@ -4,7 +4,7 @@ import { getServerByEdition } from '../scripts/servers';
 
 const server = getServerByEdition('iron');
 
-interface Pillar {
+interface PillarSummary {
   number: string;
   eyebrow: string;
   title: string;
@@ -12,57 +12,57 @@ interface Pillar {
   mods: { name: string; role: string }[];
 }
 
-const IRON_PILLARS: Pillar[] = [
+const IRON_PILLARS: PillarSummary[] = [
   {
     number: '01',
-    eyebrow: 'Mundo & Ruinas',
-    title: 'Ciudades abandonadas sobre continentes hostiles',
+    eyebrow: 'Lore & Mundo Caído',
+    title: 'Ciudades silenciosas en un mundo que perdió la magia',
     summary:
-      'Perfil custom dgk_iron de The Lost Cities sobre Continents y Terralith: rascacielos de hasta 11 pisos tomados por la vegetación, autopistas y puentes transitables, sin electricidad y con estructuras espaciadas con criterio.',
+      'Metrópolis de hasta 11 plantas devoradas por la vegetación, autopistas rotas sin electricidad y profundidades tomadas por el micelio. Ni el Nether ni el End responden ya: solo queda el Overworld y sus ruinas.',
     mods: [
-      { name: 'The Lost Cities (dgk_iron)', role: 'Ciudades en ruinas' },
-      { name: 'Continents & Terralith', role: 'Terreno y biomas' },
-      { name: 'Sparse Structures', role: 'Exploración equilibrada' },
-      { name: 'Ancient Cities (sin Warden)', role: 'Ruinas subterráneas' },
+      { name: 'The Lost Cities (dgk_iron)', role: 'Ciudades abandonadas' },
+      { name: 'Continents & Terralith', role: 'Territorio hostil' },
+      { name: 'Ancient Cities (sin Warden)', role: 'Silencio fúngico' },
+      { name: 'Serene Seasons', role: 'Inviernos y clima extremo' },
     ],
   },
   {
     number: '02',
-    eyebrow: 'Apocalipsis & Supervivencia',
-    title: 'Hordas implacables, infección, sed y temperatura',
+    eyebrow: 'Armamento Táctico',
+    title: 'Acero, pólvora y combate urbano sin encantamientos',
     summary:
-      'Los zombis no arden al sol, te rastrean por el sonido y llegan en hordas periódicas. Gestiona tu hidratación, temperatura estacional y extremidades; si caes infectado, tu propio cadáver zombificado conservará tu inventario.',
+      'Cuando la magia desaparece, solo cuenta lo que puedes cargar y disparar. Armas de fuego realistas, equipo militar, parkour entre azoteas y combate cuerpo a cuerpo deciden quién vuelve al refugio.',
     mods: [
-      { name: 'The Hordes & Zombie Awareness', role: 'Hordas e IA agresiva' },
-      { name: 'Enhanced AI', role: 'Enemigos más inteligentes' },
-      { name: 'Legendary Survival Overhaul', role: 'Sed, clima y extremidades' },
-      { name: 'Hardcore Revival & Corpse', role: 'Rescate y cuerpos' },
+      { name: 'TaCZ (Timeless & Classics Zero)', role: 'Armas de fuego tácticas' },
+      { name: 'LesRaisins Tactical Equipements', role: 'Equipo militar' },
+      { name: 'ParCool!', role: 'Escalada y parkour' },
+      { name: 'Better Combat', role: 'Cuerpo a cuerpo preciso' },
     ],
   },
   {
     number: '03',
-    eyebrow: 'Combate & Movilidad',
-    title: 'Armamento táctico, parkour y combate cuerpo a cuerpo',
+    eyebrow: 'La Infección & Hordas',
+    title: 'Hordas implacables, sed, frío y supervivencia cruda',
     summary:
-      'Sin espadas encantadas ni magia: sobrevive con armamento de fuego realista, equipamiento táctico, desplazamientos ágiles entre azoteas y combate cuerpo a cuerpo preciso.',
+      'Los infectados no arden bajo el sol, siguen el ruido de los disparos y atacan en oleadas. Cada incursión exige vigilar hidratación, temperatura corporal y heridas antes de que caiga la noche.',
     mods: [
-      { name: 'TaCZ (Timeless & Classics Zero)', role: 'Armas de fuego tácticas' },
-      { name: 'LesRaisins Tactical Equipements', role: 'Equipo militar' },
-      { name: 'ParCool!', role: 'Parkour y escalada' },
-      { name: 'Better Combat', role: 'Cuerpo a cuerpo fluido' },
+      { name: 'The Hordes & Zombie Awareness', role: 'Hordas e infección' },
+      { name: 'Enhanced AI', role: 'Asedio y táctica enemiga' },
+      { name: 'Legendary Survival Overhaul', role: 'Sed, clima y extremidades' },
+      { name: 'Hardcore Revival & Corpse', role: 'Rescate y recuperación' },
     ],
   },
   {
     number: '04',
-    eyebrow: 'Ingeniería & Alquimia',
-    title: 'Create 6 y supervivencia sin Nether ni End',
+    eyebrow: 'Ingeniería & Supervivencia',
+    title: 'Create 6 adaptado y cooperación sin facciones',
     summary:
-      'Toda la progresión se resuelve en el Overworld mediante recetas a medida con KubeJS: Magma Block sustituye al Blaze Burner, el cuarzo se mina bajo tierra y la alquimia se limita a utilidades físicas (curación, rapidez, visión nocturna, apnea, salto y debilidad).',
+      'Toda la industria se sostiene sin pisar el Nether mediante recetas propias en KubeJS: Magma Block sustituye al Blaze Burner, el cuarzo brota bajo tierra y la alquimia se limita a remedios físicos.',
     mods: [
       { name: 'Create 6 & Aeronautics', role: 'Ingeniería y aeronaves' },
       { name: 'Create Submarine', role: 'Exploración submarina' },
-      { name: 'KubeJS + In Control!', role: 'Progresión sin Nether' },
-      { name: 'MCA Reborn & Tide 2', role: 'Supervivientes y pesca' },
+      { name: 'KubeJS + In Control!', role: 'Reglas del apocalipsis' },
+      { name: 'MCA Reborn & Tide 2', role: 'Supervivientes y sustento' },
     ],
   },
 ];
@@ -70,7 +70,7 @@ const IRON_PILLARS: Pillar[] = [
 
 <BaseLayout
   title="DGK — Iron Edition | No más Magia"
-  description="DGK Iron Edition — No más Magia. Supervivencia hardcore post-apocalíptica en Minecraft 1.21.1 NeoForge con hordas zombi, armas tácticas y vidas de comunidad."
+  description="DGK Iron Edition — No más Magia. Crónica hardcore post-apocalíptica en Minecraft 1.21.1 NeoForge: sin magia, armamento táctico, hordas zombi y cooperación total con vidas compartidas."
   canonicalPath="/iron"
   currentPage="iron"
   edition="iron"
@@ -87,7 +87,7 @@ const IRON_PILLARS: Pillar[] = [
     <div class="hero__content">
       <span class="hero__eyebrow">
         <span class="hero__eyebrow-dot" aria-hidden="true"></span>
-        Iron Edition · Hardcore Apocalipsis · NeoForge 1.21.1
+        Iron Edition · Hardcore Post-Apocalipsis · NeoForge 1.21.1
       </span>
 
       <h1 class="hero__title">DGK</h1>
@@ -147,23 +147,24 @@ const IRON_PILLARS: Pillar[] = [
 
   <main class="page-main">
     <!-- ============================================================
-         INTRO & KEY MECHANICS
+         INTRO
          ============================================================ -->
     <section class="modpack-intro" aria-label="Presentación de DGK Iron Edition">
       <div class="modpack-card modpack-card--no-media">
         <div class="modpack-body">
-          <span class="section-eyebrow">Supervivencia Hardcore</span>
-          <h2 class="section-title">Sobrevive sin red de seguridad</h2>
+          <span class="section-eyebrow">Crónica del Colapso</span>
+          <h2 class="section-title">El día en que el mundo se quedó sin magia</h2>
           <p class="modpack-lead">
-            DGK — Iron Edition elimina por completo la fantasía: sin Nether, sin End, sin dragones,
-            sin magia ni encantamientos. Solo ciudades modernas en ruinas, hordas zombi, armamento
-            táctico, ingeniería pesada y cooperación real bajo un contador de vidas compartido.
+            En DGK — Iron Edition los portales callaron, los encantamientos se apagaron y las
+            ciudades cayeron ante la infección. Sin Nether, sin End y sin fantasía, la única
+            frontera entre la extinción y otro amanecer son el armamento táctico, el ingenio y la
+            supervivencia cooperativa.
           </p>
           <ul class="modpack-specs">
             <li>NeoForge 1.21.1</li>
             <li>129 Mods curados</li>
             <li>Hardcore · 8/8 Vidas</li>
-            <li>Sin Magia ni Dimensiones</li>
+            <li>100% Cooperativo</li>
           </ul>
           <div class="modpack-actions">
             <a class="button small" href="/iron/experiencia">Explorar la experiencia</a>
@@ -174,52 +175,51 @@ const IRON_PILLARS: Pillar[] = [
     </section>
 
     <!-- ============================================================
-         HIGHLIGHTS — Vidas de comunidad, Cero magia, Inmunidad MCA.
+         HIGHLIGHTS
          ============================================================ -->
     <section aria-label="Reglas clave de temporada">
       <div class="edition-highlights">
         <article class="highlight-card highlight-card--alert">
-          <span class="highlight-card__label">Sistema de Temporada</span>
+          <span class="highlight-card__label">Pacto Cooperativo</span>
           <h3 class="highlight-card__title">Vidas de Comunidad (8/8)</h3>
           <p class="highlight-card__desc">
-            Todo el servidor comparte un contador de <strong>8 vidas</strong> al estilo Project
-            Zomboid. Cada 20 días sobrevividos recuperáis +1 vida (hasta 8). Si el contador llega a
-            0, la temporada termina y el mundo se reinicia. Consulta el estado con <code>/vidas</code>.
+            No hay facciones enfrentadas: todo el servidor comparte un único contador de{' '}
+            <strong>8 vidas</strong>. Cada 20 días sobrevividos recuperáis +1 vida (hasta 8); si
+            llega a 0, la temporada cae con vosotros. Consulta el estado con <code>/vidas</code>.
           </p>
         </article>
 
         <article class="highlight-card">
           <span class="highlight-card__label">Regla de Hierro</span>
-          <h3 class="highlight-card__title">Cero Encantamientos</h3>
+          <h3 class="highlight-card__title">Sin Magia, Solo Acero</h3>
           <p class="highlight-card__desc">
-            Las mesas de encantamientos y portales están bloqueados, y los libros encantados se han
-            eliminado de cofres, pesca y aldeanos. El yunque se mantiene solo para reparar y
-            renombrar tu equipo.
+            Mesas de encantamientos, libros mágicos y portales están sellados. El yunque sirve solo
+            para reparar y renombrar; tu supervivencia depende de tu arma, tu munición y tu equipo.
           </p>
         </article>
 
         <article class="highlight-card">
-          <span class="highlight-card__label">Entrada Segura</span>
+          <span class="highlight-card__label">Llegada al Refugio</span>
           <h3 class="highlight-card__title">Protección Inicial MCA</h3>
           <p class="highlight-card__desc">
-            Al entrar por primera vez cuentas con inmunidad automática mientras configuras tu
-            personaje y destino en MCA Reborn, más <strong>10 segundos de cortesía</strong> al
-            terminar para orientarte sin morir al instante.
+            Al llegar por primera vez cuentas con inmunidad automática mientras configuras tu
+            superviviente en MCA Reborn, más <strong>10 segundos de cortesía</strong> al terminar
+            para orientarte en el terreno.
           </p>
         </article>
       </div>
     </section>
 
     <!-- ============================================================
-         PILARES DE IRON
+         PILARES FUNDAMENTALES
          ============================================================ -->
     <section id="pilares" aria-label="Pilares de DGK Iron Edition">
       <div class="section-header">
-        <span class="section-eyebrow">Mecánicas del servidor</span>
-        <h2 class="section-title">Cuatro pilares del apocalipsis</h2>
+        <span class="section-eyebrow">Las leyes del apocalipsis</span>
+        <h2 class="section-title">Pilares fundamentales</h2>
         <p class="section-desc">
-          Cada mod y receta ha sido ajustado para mantener la tensión, el realismo táctico y la
-          progresión sin fantasía.
+          Un mundo narrativo y crudo donde cada sistema refuerza la tensión y la cooperación.
+          Descubre el lore completo y todos los mods en La Experiencia.
         </p>
       </div>
 
@@ -247,6 +247,7 @@ const IRON_PILLARS: Pillar[] = [
           </article>
         ))}
       </div>
+
       <div class="pillars-cta">
         <a class="button small secondary" href="/iron/experiencia">
           Ver desglose completo en La Experiencia →
@@ -262,7 +263,7 @@ const IRON_PILLARS: Pillar[] = [
         <span class="section-eyebrow">Bitácora de temporada</span>
         <h2 class="section-title">Novedades</h2>
         <p class="section-desc">
-          Cambios de balance, notas de parche y avisos de temporada de DGK — Iron Edition.
+          Partes de temporada, ajustes de balance y anuncios de DGK — Iron Edition.
         </p>
       </div>
       <div id="news-list" class="news-list" aria-live="polite" aria-busy="true"></div>
@@ -276,8 +277,9 @@ const IRON_PILLARS: Pillar[] = [
         <span class="section-eyebrow">Última versión · Prefijo iron-</span>
         <h2 class="section-title">Releases</h2>
         <p class="section-desc">
-          Descarga la release más reciente de Iron (formato <code>iron-26.X.Y</code>) con sus
-          carpetas <code>mods/</code>, <code>config/</code> y <code>kubejs/</code> sincronizadas.
+          Cada release entrega un único ZIP (formato <code>iron-26.X.Y</code>) con la carpeta{' '}
+          <code>mods/</code> actualizada —e incluyendo archivos esenciales de <code>config/</code> o{' '}
+          <code>kubejs/</code> cuando el parche introduce cambios necesarios para el cliente.
         </p>
       </div>
       <div id="releases-list" class="releases-list" aria-live="polite" aria-busy="true"></div>
@@ -291,7 +293,7 @@ const IRON_PILLARS: Pillar[] = [
         <span class="section-eyebrow">Guía rápida</span>
         <h2 class="section-title">Cómo unirse</h2>
         <p class="section-desc">
-          Prepara tu instancia de NeoForge 1.21.1 con los archivos de Iron Edition en tres pasos.
+          Prepara tu instancia de NeoForge 1.21.1 con el paquete de Iron en tres pasos.
         </p>
       </div>
 
@@ -316,11 +318,10 @@ const IRON_PILLARS: Pillar[] = [
 
         <li class="step">
           <span class="step-number" aria-hidden="true">02</span>
-          <h3 class="step-title">Instala mods, config y kubejs</h3>
+          <h3 class="step-title">Instala la última release</h3>
           <p class="step-desc">
-            Descarga el paquete de la última release <code>iron-26.X.Y</code> y copia en tu
-            instancia las carpetas <code>mods/</code>, <code>config/</code> y <code>kubejs/</code>{' '}
-            para mantener las recetas y reglas sincronizadas.
+            Descarga el ZIP <code>iron-26.X.Y</code> más reciente y copia su contenido (<code>mods/</code>{' '}
+            y los archivos de configuración si ese parche los incluye) dentro de tu instancia.
           </p>
         </li>
 
@@ -335,9 +336,10 @@ const IRON_PILLARS: Pillar[] = [
               tabindex="0"
               data-address={server.address}
             >
-              Copia la IP ({server.address})
+              Copia la IP
             </span>{' '}
-            y agrégala en Multijugador. Recuerda comprobar <code>/vidas</code> al entrar.
+            y agrégala en Multijugador. Al entrar, comprueba el estado de la temporada con{' '}
+            <code>/vidas</code>.
           </p>
         </li>
       </ol>
@@ -349,20 +351,20 @@ const IRON_PILLARS: Pillar[] = [
     <div class="info-grid" id="rules">
       <section class="info-panel" aria-label="Normas de Iron Edition">
         <div class="section-header">
-          <span class="section-eyebrow">Supervivencia en equipo</span>
+          <span class="section-eyebrow">100% Cooperativo</span>
           <h2 class="section-title">Normas</h2>
         </div>
         <ul class="rules-list">
           <li>
-            <strong>Cooperación obligatoria</strong> — las vidas son compartidas; el sabotage o
-            griefing pone en riesgo toda la temporada.
+            <strong>Cooperación absoluta, sin facciones</strong> — las vidas pertenecen a toda la
+            comunidad; el PvP hostil, el robo o el sabotaje condenan la temporada entera.
+          </li>
+          <li>
+            <strong>Respeta refugios y reservas</strong> — coordina munición, botiquines y
+            suministros con el resto de supervivientes.
           </li>
           <li>
             <strong>Sin hacks ni exploits</strong> — baneo inmediato e irreversible.
-          </li>
-          <li>
-            <strong>Respeta los refugios comunes</strong> — coordina recursos, munición y medicinas
-            con el grupo.
           </li>
         </ul>
       </section>
@@ -374,18 +376,27 @@ const IRON_PILLARS: Pillar[] = [
         </div>
         <ul class="rules-list">
           <li>
-            <strong>¿Qué pasa si muero infectado?</strong> — Tu cuerpo se levanta como{' '}
-            <em>Zombie Player</em> con tu inventario completo. Si mueres sin infección,{' '}
-            <em>Corpse</em> guarda tus objetos.
+            <strong>¿Cómo puedo acceder al servidor?</strong> — DGK es un proyecto cerrado para
+            amigos y conocidos con <strong>whitelist activa</strong>. Si quieres unirte a la
+            temporada, consulta con el administrador en{' '}
+            <a href="https://discord.gg/nRZtSsFfb" target="_blank" rel="noopener noreferrer">
+              Discord
+            </a>
+            .
           </li>
           <li>
-            <strong>¿Se puede revivir a un compañero caído?</strong> — Sí, gracias a{' '}
-            <em>Hardcore Revival</em> dispones de una ventana crítica para reanimarlo antes de que
-            se pierda una vida comunitaria.
+            <strong>¿Qué pasa si muero infectado?</strong> — Tu cuerpo se levanta como{' '}
+            <em>Zombie Player</em> con todo tu inventario. Si caes sin infección, <em>Corpse</em>{' '}
+            resguarda tus pertenencias para intentar recuperarlas.
+          </li>
+          <li>
+            <strong>¿Cuándo se actualiza Iron?</strong> — Durante una temporada activa priorizamos
+            la estabilidad y los parches de corrección; las incorporaciones grandes se reservan
+            para momentos que no rompan el equilibrio o para el arranque de nueva temporada.
           </li>
           <li>
             <strong>¿Cómo progreso en Create sin Nether?</strong> — Usa <em>Magma Block</em> como
-            fuente de calor y mina cuarzo en el Overworld (entre <code>Y -32</code> y{' '}
+            fuente de calor y mina cuarzo directamente en el Overworld (entre <code>Y -32</code> y{' '}
             <code>Y 48</code>).
           </li>
         </ul>

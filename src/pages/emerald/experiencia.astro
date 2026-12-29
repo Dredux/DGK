@@ -14,28 +14,28 @@ interface Pillar {
 const EMERALD_PILLARS: Pillar[] = [
   {
     number: '01',
-    eyebrow: 'Rendimiento & Estabilidad',
-    title: 'Parches modernos de GTNH para un 1.7.10 impecable',
+    eyebrow: 'Estabilidad Moderna',
+    title: 'La calma de 1.7.10 sin sus viejos fallos',
     summary:
-      'En lugar de depender de soluciones obsoletas como FastCraft, Emerald adopta el ecosistema moderno mantenido por la comunidad GTNH sobre UniMixins y GTNHLib: ArchaicFix optimiza iluminación y chunks, mientras Hodgepodge y BugTorch corrigen bugs históricos de la versión 1.7.10.',
+      'En lugar de parches antiguos como FastCraft, Emerald se apoya en el ecosistema moderno mantenido por la comunidad GTNH sobre UniMixins y GTNHLib: ArchaicFix suaviza iluminación y chunks, mientras Hodgepodge y BugTorch corrigen pequeños bugs históricos de 1.7.10.',
     impact:
-      'El resultado es un servidor estable, ligero (2–3 GB de RAM en Java 8) y sin los fallos clásicos de iluminación o pérdida de rendimiento de 2014.',
+      'Un servidor tranquilo, fiable y muy ligero (2–3 GB de RAM en Java 8) en el que todo responde con suavidad desde el primer minuto.',
     mods: [
       { name: 'UniMixins', role: 'Cargador Mixin unificado' },
       { name: 'GTNHLib', role: 'Librería base moderna' },
-      { name: 'ArchaicFix', role: 'Motor de luz y chunks' },
+      { name: 'ArchaicFix', role: 'Luz y chunks fluidos' },
       { name: 'Hodgepodge (GTNH)', role: 'Correcciones y QoL' },
       { name: 'BugTorch', role: 'Parches vanilla 1.7.10' },
     ],
   },
   {
     number: '02',
-    eyebrow: 'Gráficos Modernos',
-    title: 'Renderizado multihilo y shaders con Angelica',
+    eyebrow: 'Gráficos y Fluidez',
+    title: 'Renderizado moderno y shaders con Angelica',
     summary:
-      'En el lado del cliente, Emerald incluye Angelica: un backport moderno de Sodium e Iris para Minecraft 1.7.10 que reemplaza el viejo renderizador de OpenGL por una tubería multihilo muchísimo más fluida.',
+      'En el cliente, Angelica trae a Minecraft 1.7.10 la experiencia de Sodium e Iris con renderizado multihilo, eliminando tirones clásicos y abriendo la puerta a paquetes de shaders actuales.',
     impact:
-      'Permite jugar con tasas de FPS altísimas incluso en portátiles modestos y activar paquetes de shaders modernos manteniendo intacta la estética clásica.',
+      'Tanto si juegas en un portátil modesto como si quieres pasear por un bosque clásico con shaders cálidos al atardecer, Emerald va como la seda.',
     mods: [
       { name: 'Angelica (Solo cliente)', role: 'Backport Sodium / Iris' },
     ],
@@ -43,11 +43,11 @@ const EMERALD_PILLARS: Pillar[] = [
   {
     number: '03',
     eyebrow: 'Construcción Vanilla+',
-    title: 'Más paleta arquitectónica sin alterar el juego base',
+    title: 'Detalles clásicos elegidos con cariño',
     summary:
-      'Et Futurum Requiem está configurado con precisión quirúrgica: habilita únicamente andesita, diorita, granito, puertas, escotillas y vallas de maderas 1.7, barriles, faroles con cadenas, compostadores, ahumadores y losas/escaleras extra. Se desactivan por completo mecánicas 1.9+, Netherite, Cobre, Deepslate, Shulkers y mobs modernos.',
+      'Et Futurum Requiem está ajustado bloque a bloque: añade andesita, diorita, granito, maderas de 1.7 en puertas, escotillas y vallas, barriles, faroles con cadenas, compostadores, ahumadores y losas extra. Todo lo moderno (1.9+, Netherite, Cobre, Deepslate, Shulkers o mobs nuevos) queda fuera.',
     impact:
-      'Sumado a Chisel (GTNH) y BiblioCraft, los constructores ganan estanterías funcionales, atriles, mobiliario y variantes de bloques sin romper jamás el equilibrio ni la nostalgia de 1.7.10.',
+      'Junto a Chisel (GTNH) y BiblioCraft, puedes amueblar cabañas, bibliotecas y pueblos con muchísimo encanto sin sentir nunca que has salido de 1.7.10.',
     mods: [
       { name: 'Et Futurum Requiem', role: 'Bloques Vanilla+ selectos' },
       { name: 'Chisel (GTNH)', role: 'Variantes arquitectónicas' },
@@ -56,12 +56,12 @@ const EMERALD_PILLARS: Pillar[] = [
   },
   {
     number: '04',
-    eyebrow: 'Comunidad & Atmósfera',
-    title: 'Inmersión sutil y noches ágiles en grupo',
+    eyebrow: 'Ambiente & Compañía',
+    title: 'Sonido natural y noches cómodas en grupo',
     summary:
-      'Dynamic Surroundings (solo en cliente) añade viento, pájaros, eco en cuevas y partículas ambientales ligeras sin tocar nada del servidor, mientras Morpheus (solo en servidor) permite pasar la noche cuando duerme el 50% de los jugadores.',
+      'Dynamic Surroundings (solo cliente) envuelve el paisaje con viento suave, pájaros y eco en las cuevas, mientras Morpheus (solo servidor) permite avanzar al amanecer cuando duerme la mitad de los jugadores conectados.',
     impact:
-      'Un entorno tranquilo, acogedor y sin fricción, pensado para entrar a construir, explorar cuevas clásicas y desconectar.',
+      'Un refugio acogedor para charlar, construir poco a poco y disfrutar del Minecraft más sereno.',
     mods: [
       { name: 'Morpheus (Solo servidor)', role: 'Salto de noche al 50%' },
       { name: 'Dynamic Surroundings', role: 'Audio ambiental (cliente)' },
@@ -72,7 +72,7 @@ const EMERALD_PILLARS: Pillar[] = [
 
 <BaseLayout
   title="La Experiencia — DGK Emerald Edition"
-  description="Descubre en detalle DGK Emerald Edition: Minecraft 1.7.10 Vanilla+ optimizado con parches modernos GTNH, Angelica, Et Futurum Requiem, Chisel y BiblioCraft."
+  description="Descubre DGK Emerald Edition: un refugio cercano y nostálgico en Minecraft 1.7.10 Vanilla+ para desconectar a un ritmo pausado, con parches modernos GTNH y Angelica."
   canonicalPath="/emerald/experiencia"
   currentPage="experiencia"
   edition="emerald"
@@ -81,16 +81,15 @@ const EMERALD_PILLARS: Pillar[] = [
     <div class="about-hero__inner">
       <a class="about-back" href="/emerald">← Volver a Emerald</a>
       <span class="section-eyebrow">La Experiencia · DGK Emerald Edition</span>
-      <h1>Vuelve a lo Esencial: la era dorada 1.7.10, perfeccionada</h1>
+      <h1>Vuelve a lo Esencial: un rincón clásico para jugar sin prisas</h1>
       <p class="about-intro">
-        <strong>DGK — Emerald Edition</strong> rescata la pureza de Minecraft 1.7.10 (Forge) con
-        apenas <strong>10 mods en cliente</strong>. Sin añadir sistemas pesados ni cambiar el
-        combate clásico, combina rendimiento moderno, soporte de shaders y bloques Vanilla+ elegidos
-        con bisturí.
+        <strong>DGK — Emerald Edition</strong> es nuestro refugio más tranquilo y cercano: una
+        vuelta fiel a Minecraft 1.7.10 (Forge) con apenas <strong>10 mods en cliente</strong> para
+        desconectar, construir a tu ritmo y reencontrarte con la calma del Minecraft de siempre.
       </p>
 
       <nav class="exp-toc" aria-label="Secciones de esta página">
-        <a class="exp-toc__link" href="#filosofia">Filosofía</a>
+        <a class="exp-toc__link" href="#filosofia">Espíritu del servidor</a>
         <a class="exp-toc__link" href="#pilares">Los 4 pilares y mods</a>
         <a class="exp-toc__link" href="#ediciones">Las 3 ediciones</a>
       </nav>
@@ -99,30 +98,29 @@ const EMERALD_PILLARS: Pillar[] = [
 
   <main class="page-main">
     <!-- ============================================================
-         1. FILOSOFÍA
+         1. ESPÍRITU DEL SERVIDOR
          ============================================================ -->
-    <section id="filosofia" aria-label="Filosofía de Emerald Edition">
+    <section id="filosofia" aria-label="Espíritu de Emerald Edition">
       <article class="about-card">
-        <span class="section-eyebrow">Filosofía de diseño</span>
-        <h2>Por qué existe Emerald</h2>
+        <span class="section-eyebrow">Espíritu del refugio</span>
+        <h2>Un sitio al que siempre apetece volver</h2>
         <p>
-          Emerald es el refugio clásico de DGK: un servidor ligero y siempre accesible para volver
-          al ritmo pausado de <strong>Minecraft 1.7.10</strong> sin renunciar a la estabilidad
-          técnica actual ni a unas cuantas herramientas de construcción bien escogidas.
+          Entre la intensidad de las batallas de Netherite y la tensión constante de Iron, Emerald
+          ofrece justo lo contrario: <strong>calma, nostalgia y un ritmo pausado</strong>. No hay
+          prisa por llegar a ningún endgame ni sistemas abrumadores que memorizar.
         </p>
         <ul class="about-list">
           <li>
-            <strong>Progresión y combate intactos:</strong> nada de mecánicas 1.9+, nada de
-            Netherite ni cambios en el ritmo clásico de minería y combate.
+            <strong>Fiel a 1.7.10 de verdad:</strong> combate clásico, cuevas de siempre y
+            progresión sin mecánicas 1.9+ ni elementos modernos que rompan el ambiente.
           </li>
           <li>
-            <strong>Ligero y rápido de instalar:</strong> solo 10 mods en cliente (9 en servidor),
-            ideal para jugar en cualquier ordenador con 2–3 GB de RAM.
+            <strong>Ligero y siempre listo:</strong> con solo 10 mods en cliente y 2–3 GB de RAM,
+            entrar a echar un rato es cuestión de segundos.
           </li>
           <li>
-            <strong>Paridad exacta de configuración:</strong> la carpeta{' '}
-            <code>config/etfuturum/</code> se distribuye junto a la release para garantizar que
-            cliente y servidor registran exactamente los mismos bloques.
+            <strong>Estable y duradero:</strong> es una edición prácticamente congelada que solo
+            recibe mantenimiento puntual, para que tu casa y tus proyectos te esperen intactos.
           </li>
         </ul>
       </article>
@@ -133,10 +131,10 @@ const EMERALD_PILLARS: Pillar[] = [
          ============================================================ -->
     <section class="pillars-section" id="pilares" aria-label="Los 4 pilares de Emerald Edition">
       <div class="section-header">
-        <span class="section-eyebrow">Anatomía del paquete</span>
+        <span class="section-eyebrow">Qué hay dentro del paquete</span>
         <h2 class="section-title">Los 4 pilares de Emerald</h2>
         <p class="section-desc">
-          Cada uno de los mods incluidos cumple un papel exacto para pulir 1.7.10 sin recargarlo.
+          Una lista pequeña y cuidada al milímetro para pulir 1.7.10 sin recargarlo.
         </p>
       </div>
 
@@ -178,11 +176,11 @@ const EMERALD_PILLARS: Pillar[] = [
          4. CIERRE / CTA
          ============================================================ -->
     <section class="about-card" aria-label="Empezar en Emerald">
-      <span class="section-eyebrow">¿Te apetece desconectar?</span>
-      <h2>Tu partida clásica te espera</h2>
+      <span class="section-eyebrow">Cuando te apetezca desconectar</span>
+      <h2>Tu refugio clásico te está esperando</h2>
       <p>
-        Descarga el paquete más reciente de Emerald (<code>emerald-26.X.Y</code>) con sus 10 mods y
-        la carpeta <code>config/etfuturum/</code>, y entra al instante.
+        Descarga el ZIP de la última release (<code>emerald-26.X.Y</code>), prepara tu instancia
+        1.7.10 y entra a disfrutar sin prisas.
       </p>
       <div class="about-cta-wrap">
         <a class="button" href="/emerald#releases">Descargar paquete</a>
