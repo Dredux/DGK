@@ -61,17 +61,10 @@ const EMERALD_PILLARS: Pillar[] = [
   edition="emerald"
 >
   <!-- ============================================================
-       HERO — Deep forest obsidian & pure emerald green.
+       HERO — Pure atmospheric forest obsidian & emerald glow.
        ============================================================ -->
   <header class="hero">
-    <div class="hero__backdrop" aria-hidden="true">
-      <img
-        class="hero__bg-img"
-        src="/assets/img/paisajes/crater-esmeralda.webp"
-        alt=""
-        loading="eager"
-        decoding="async"
-      />
+    <div class="hero__backdrop hero__backdrop--pure" aria-hidden="true">
       <div class="hero__overlay"></div>
       <div class="hero__glow"></div>
     </div>
@@ -142,7 +135,7 @@ const EMERALD_PILLARS: Pillar[] = [
          INTRO
          ============================================================ -->
     <section class="modpack-intro" aria-label="Presentación de DGK Emerald Edition">
-      <div class="modpack-card">
+      <div class="modpack-card modpack-card--no-media">
         <div class="modpack-body">
           <span class="section-eyebrow">Nostalgia Vanilla+</span>
           <h2 class="section-title">El Minecraft de siempre, más fino que nunca</h2>
@@ -158,22 +151,10 @@ const EMERALD_PILLARS: Pillar[] = [
             <li>Ultra ligero</li>
           </ul>
           <div class="modpack-actions">
-            <a class="button small" href="#releases">Descargar paquete</a>
-            <a class="button small secondary" href="#pilares">Ver mods incluidos</a>
+            <a class="button small" href="/emerald/experiencia">Explorar la experiencia</a>
+            <a class="button small secondary" href="#releases">Descargar paquete</a>
           </div>
         </div>
-
-        <figure class="modpack-media">
-          <img
-            src="/assets/img/paisajes/sendero-bosque.webp"
-            alt="Sendero tranquilo entre árboles en el bosque"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption class="modpack-media__caption">
-            Supervivencia clásica, ligera y atemporal · DGK Emerald
-          </figcaption>
-        </figure>
       </div>
     </section>
 
@@ -231,22 +212,29 @@ const EMERALD_PILLARS: Pillar[] = [
           <article class="pillar-card">
             <div class="pillar-card__body">
               <div class="pillar-card__head">
-                <span class="pillar-card__number">{pillar.number}</span>
-                <span class="section-eyebrow">{pillar.eyebrow}</span>
+                <span class="pillar-card__num" aria-hidden="true">{pillar.number}</span>
+                <div>
+                  <span class="section-eyebrow">{pillar.eyebrow}</span>
+                  <h3 class="pillar-card__title">{pillar.title}</h3>
+                </div>
               </div>
-              <h3 class="pillar-card__title">{pillar.title}</h3>
               <p class="pillar-card__summary">{pillar.summary}</p>
-              <ul class="pillar-mods">
+              <ul class="mod-chips" aria-label={`Mods principales de ${pillar.eyebrow}`}>
                 {pillar.mods.map((mod) => (
-                  <li class="pillar-mod">
-                    <span class="pillar-mod__name">{mod.name}</span>
-                    <span class="pillar-mod__role">{mod.role}</span>
+                  <li class="mod-chip">
+                    <span class="mod-chip__name">{mod.name}</span>
+                    <span class="mod-chip__role">{mod.role}</span>
                   </li>
                 ))}
               </ul>
             </div>
           </article>
         ))}
+      </div>
+      <div class="pillars-cta">
+        <a class="button small secondary" href="/emerald/experiencia">
+          Ver desglose completo en La Experiencia →
+        </a>
       </div>
     </section>
 

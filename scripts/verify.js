@@ -27,6 +27,8 @@ const indexHtml = readDist('index.html');
 const ironHtml = readDist('iron/index.html');
 const emeraldHtml = readDist('emerald/index.html');
 const expHtml = readDist('experiencia/index.html');
+const ironExpHtml = readDist('iron/experiencia/index.html');
+const emeraldExpHtml = readDist('emerald/experiencia/index.html');
 const aboutHtml = readDist('about/index.html');
 const notFoundHtml = readDist('404.html');
 const headers = readDist('_headers');
@@ -36,6 +38,8 @@ ok('dist/index.html exists', existsDist('index.html'));
 ok('dist/iron/index.html exists', existsDist('iron/index.html'));
 ok('dist/emerald/index.html exists', existsDist('emerald/index.html'));
 ok('dist/experiencia/index.html exists', existsDist('experiencia/index.html'));
+ok('dist/iron/experiencia/index.html exists', existsDist('iron/experiencia/index.html'));
+ok('dist/emerald/experiencia/index.html exists', existsDist('emerald/experiencia/index.html'));
 ok('dist/about/index.html redirect exists', existsDist('about/index.html'));
 ok('dist/404.html exists', existsDist('404.html'));
 ok('dist/robots.txt exists', existsDist('robots.txt'));
@@ -55,7 +59,12 @@ ok('gitlab-project meta', /name="gitlab-project"\s+content="he4d_crew%2Fdgk_mine
 ok('preconnect mcsrvstat', /preconnect[^>]+api\.mcsrvstat\.us/.test(indexHtml));
 ok('preconnect gitlab', /preconnect[^>]+gitlab\.com/.test(indexHtml));
 ok('nav links to /experiencia', indexHtml.includes('href="/experiencia"'));
+ok('iron nav links to /iron/experiencia', ironHtml.includes('href="/iron/experiencia"'));
+ok('emerald nav links to /emerald/experiencia', emeraldHtml.includes('href="/emerald/experiencia"'));
 ok('experiencia links to /iron & /emerald', expHtml.includes('href="/iron"') && expHtml.includes('href="/emerald"'));
+ok('iron/experiencia has iron edition', ironExpHtml.includes('data-edition="iron"') && ironExpHtml.includes('Los 6 pilares de Iron'));
+ok('emerald/experiencia has emerald edition', emeraldExpHtml.includes('data-edition="emerald"') && emeraldExpHtml.includes('Los 4 pilares de Emerald'));
+ok('galleries & section photos hidden', !expHtml.includes('id="galeria"') && !indexHtml.includes('world-preview') && !ironHtml.includes('modpack-media') && !emeraldHtml.includes('modpack-media'));
 ok('about redirects to /experiencia', aboutHtml.includes('url=/experiencia'));
 
 const requiredIds = [
@@ -93,6 +102,8 @@ for (const [name, html] of [
   ['iron/index.html', ironHtml],
   ['emerald/index.html', emeraldHtml],
   ['experiencia/index.html', expHtml],
+  ['iron/experiencia/index.html', ironExpHtml],
+  ['emerald/experiencia/index.html', emeraldExpHtml],
   ['about/index.html', aboutHtml],
   ['404.html', notFoundHtml],
 ]) {

@@ -33,7 +33,14 @@ const EDITION_BASE_PATH: Record<EditionId, string> = {
   emerald: '/emerald',
 };
 
+const EDITION_EXPERIENCE_PATH: Record<EditionId, string> = {
+  netherite: '/experiencia',
+  iron: '/iron/experiencia',
+  emerald: '/emerald/experiencia',
+};
+
 const basePath = EDITION_BASE_PATH[edition];
+const experiencePath = EDITION_EXPERIENCE_PATH[edition];
 const anchorPrefix = basePath === '/' ? '/#' : `${basePath}#`;
 ---
 
@@ -84,19 +91,17 @@ const anchorPrefix = basePath === '/' ? '/#' : `${basePath}#`;
         </a>
 
         <div class="site-nav__links">
+          <a class="site-nav__link" href={`${anchorPrefix}pilares`}>Pilares</a>
           <a class="site-nav__link" href={`${anchorPrefix}news`}>Novedades</a>
           <a class="site-nav__link" href={`${anchorPrefix}releases`}>Releases</a>
           <a class="site-nav__link" href={`${anchorPrefix}install-steps`}>Cómo unirse</a>
-          <a class="site-nav__link" href={`${anchorPrefix}rules`}>Normas</a>
-          {edition === 'netherite' && (
-            <a
-              class="site-nav__link"
-              href="/experiencia"
-              aria-current={currentPage === 'experiencia' ? 'page' : undefined}
-            >
-              La Experiencia
-            </a>
-          )}
+          <a
+            class="site-nav__link"
+            href={experiencePath}
+            aria-current={currentPage === 'experiencia' ? 'page' : undefined}
+          >
+            La Experiencia
+          </a>
         </div>
 
         <div class="site-nav__controls" role="navigation" aria-label="Ediciones de DGK">

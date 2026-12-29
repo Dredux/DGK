@@ -464,6 +464,30 @@ img {
   background: var(--accent-soft);
 }
 
+/* Single-column intro card when photos are hidden */
+.modpack-card--no-media {
+  grid-template-columns: 1fr;
+}
+
+.modpack-card--no-media .modpack-body {
+  max-width: 780px;
+}
+
+/* Pure atmospheric hero grid texture (when no hero photo is used) */
+.hero__backdrop--pure {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    var(--bg);
+  background-size: 48px 48px, 48px 48px, auto;
+}
+
+.pillars-cta {
+  margin-top: 22px;
+  display: flex;
+  justify-content: flex-start;
+}
+
 @media (max-width: 860px) {
   .edition-highlights {
     grid-template-columns: 1fr;

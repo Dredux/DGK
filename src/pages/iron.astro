@@ -76,17 +76,10 @@ const IRON_PILLARS: Pillar[] = [
   edition="iron"
 >
   <!-- ============================================================
-       HERO — Cold steel & crimson alert backdrop.
+       HERO — Pure atmospheric cold steel & crimson glow.
        ============================================================ -->
   <header class="hero">
-    <div class="hero__backdrop" aria-hidden="true">
-      <img
-        class="hero__bg-img"
-        src="/assets/img/paisajes/pagoda-pantano.webp"
-        alt=""
-        loading="eager"
-        decoding="async"
-      />
+    <div class="hero__backdrop hero__backdrop--pure" aria-hidden="true">
       <div class="hero__overlay"></div>
       <div class="hero__glow"></div>
     </div>
@@ -157,7 +150,7 @@ const IRON_PILLARS: Pillar[] = [
          INTRO & KEY MECHANICS
          ============================================================ -->
     <section class="modpack-intro" aria-label="Presentación de DGK Iron Edition">
-      <div class="modpack-card">
+      <div class="modpack-card modpack-card--no-media">
         <div class="modpack-body">
           <span class="section-eyebrow">Supervivencia Hardcore</span>
           <h2 class="section-title">Sobrevive sin red de seguridad</h2>
@@ -173,22 +166,10 @@ const IRON_PILLARS: Pillar[] = [
             <li>Sin Magia ni Dimensiones</li>
           </ul>
           <div class="modpack-actions">
-            <a class="button small" href="#releases">Descargar modpack</a>
-            <a class="button small secondary" href="#pilares">Ver mecánicas</a>
+            <a class="button small" href="/iron/experiencia">Explorar la experiencia</a>
+            <a class="button small secondary" href="#releases">Descargar modpack</a>
           </div>
         </div>
-
-        <figure class="modpack-media">
-          <img
-            src="/assets/img/paisajes/fiordo-nevado.webp"
-            alt="Territorio hostil e invernal en el mundo de DGK"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption class="modpack-media__caption">
-            Clima estacional, sed y supervivencia realista · DGK Iron
-          </figcaption>
-        </figure>
       </div>
     </section>
 
@@ -247,22 +228,29 @@ const IRON_PILLARS: Pillar[] = [
           <article class="pillar-card">
             <div class="pillar-card__body">
               <div class="pillar-card__head">
-                <span class="pillar-card__number">{pillar.number}</span>
-                <span class="section-eyebrow">{pillar.eyebrow}</span>
+                <span class="pillar-card__num" aria-hidden="true">{pillar.number}</span>
+                <div>
+                  <span class="section-eyebrow">{pillar.eyebrow}</span>
+                  <h3 class="pillar-card__title">{pillar.title}</h3>
+                </div>
               </div>
-              <h3 class="pillar-card__title">{pillar.title}</h3>
               <p class="pillar-card__summary">{pillar.summary}</p>
-              <ul class="pillar-mods">
+              <ul class="mod-chips" aria-label={`Mods principales de ${pillar.eyebrow}`}>
                 {pillar.mods.map((mod) => (
-                  <li class="pillar-mod">
-                    <span class="pillar-mod__name">{mod.name}</span>
-                    <span class="pillar-mod__role">{mod.role}</span>
+                  <li class="mod-chip">
+                    <span class="mod-chip__name">{mod.name}</span>
+                    <span class="mod-chip__role">{mod.role}</span>
                   </li>
                 ))}
               </ul>
             </div>
           </article>
         ))}
+      </div>
+      <div class="pillars-cta">
+        <a class="button small secondary" href="/iron/experiencia">
+          Ver desglose completo en La Experiencia →
+        </a>
       </div>
     </section>
 

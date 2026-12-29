@@ -1,0 +1,235 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EditionsCompare from '../../components/EditionsCompare.astro';
+
+interface Pillar {
+  number: string;
+  title: string;
+  eyebrow: string;
+  summary: string;
+  impact: string;
+  mods: { name: string; role: string }[];
+}
+
+const IRON_PILLARS: Pillar[] = [
+  {
+    number: '01',
+    eyebrow: 'Mundo Post-Apocalíptico',
+    title: 'Ciudades en ruinas sobre continentes salvajes',
+    summary:
+      'The Lost Cities funciona con un perfil exclusivo de DGK (dgk_iron) sobre Continents, Terralith y Sparse Structures: rascacielos de hasta 11 plantas invadidos por vegetación, autopistas y puentes transitables, sin electricidad y con zonas urbanas separadas por naturaleza hostil.',
+    impact:
+      'Se han desactivado Monumentos Oceánicos y Portales Arruinados para mantener la coherencia realista; las Ancient Cities se conservan sin Warden y las Strongholds tienen el portal del End sellado.',
+    mods: [
+      { name: 'The Lost Cities (dgk_iron)', role: 'Ciudades abandonadas' },
+      { name: 'Continents & Terralith', role: 'Geografía y biomas' },
+      { name: 'Sparse Structures', role: 'Estructuras espaciadas' },
+      { name: "YUNG's Better Strongholds", role: 'Ruinas subterráneas' },
+      { name: 'Serene Seasons', role: 'Estaciones y clima extremo' },
+    ],
+  },
+  {
+    number: '02',
+    eyebrow: 'Apocalipsis Zombi',
+    title: 'Hordas constantes, infección y enemigos inteligentes',
+    summary:
+      'Los zombis no arden con la luz del día, te detectan por el ruido, la sangre y la luz, y atacan en hordas organizadas. Además, In Control! elimina criaturas fantásticas como esqueletos, enderman, creepers, wardens, evokers, vex y breezes.',
+    impact:
+      'Morir infectado transforma tu cuerpo en un Zombie Player persistente que camina con todo tu inventario; si caes sin infección, Corpse protege tu botín para intentar recuperarlo.',
+    mods: [
+      { name: 'The Hordes', role: 'Hordas e infección' },
+      { name: 'Zombie Awareness', role: 'Detección sensorial' },
+      { name: 'Enhanced AI', role: 'Comportamiento táctico' },
+      { name: 'In Control!', role: 'Control total de spawns' },
+      { name: 'Corpse', role: 'Recuperación sin infección' },
+    ],
+  },
+  {
+    number: '03',
+    eyebrow: 'Supervivencia Realista & Vidas',
+    title: 'Sed, temperatura, extremidades y 8 vidas compartidas',
+    summary:
+      'Legendary Survival Overhaul introduce hidratación, temperatura corporal ligada a las estaciones y daño localizado por extremidades. Todo el servidor opera en modo Hardcore con un sistema propio en KubeJS de 8 vidas comunitarias compartidas.',
+    impact:
+      'Cada 20 días sobrevividos el grupo recupera +1 vida (hasta un máximo de 8), y Hardcore Revival permite reanimar a compañeros caídos antes de perder una vida. Si el contador llega a 0, la temporada termina.',
+    mods: [
+      { name: 'Legendary Survival Overhaul', role: 'Sed, clima y extremidades' },
+      { name: 'Hardcore Revival', role: 'Rescate de compañeros' },
+      { name: 'KubeJS (04_iron_community_lives)', role: 'Sistema de vidas 8/8' },
+      { name: 'KubeJS (05_iron_mca_immunity)', role: 'Protección inicial MCA' },
+      { name: 'MCA Reborn', role: 'Supervivientes y aldeas' },
+    ],
+  },
+  {
+    number: '04',
+    eyebrow: 'Combate Táctico & Movilidad',
+    title: 'Armas de fuego, equipo militar y parkour urbano',
+    summary:
+      'Sin arcos mágicos ni espadas encantadas, el combate gira en torno a armas de fuego modernas, gestión de munición y accesorios tácticos, combinados con parkour fluido para cruzar edificios y combate cuerpo a cuerpo preciso.',
+    impact:
+      'Cada enfrentamiento exige posicionamiento, cobertura y munición preparada: entrar a saquear un rascacielos a ciegas puede costarle una vida al servidor entero.',
+    mods: [
+      { name: 'TaCZ (Timeless & Classics Zero)', role: 'Armamento de fuego' },
+      { name: 'LesRaisins Tactical Equipements', role: 'Equipamiento militar' },
+      { name: 'TaCZ Tweaks', role: 'Balance de balística' },
+      { name: 'ParCool!', role: 'Escalada y parkour' },
+      { name: 'Better Combat', role: 'Combate cuerpo a cuerpo' },
+    ],
+  },
+  {
+    number: '05',
+    eyebrow: 'Ingeniería sin Nether',
+    title: 'Create 6 adaptado 100% al Overworld',
+    summary:
+      'Create 6 llega acompañado de Create Aeronautics, Submarine y Aero Structures (sin teletransportadores ni magia). Mediante KubeJS, MoreJS y LootJS, las recetas heated y de netherrack se han reescrito usando Magma Block como sustituto del Blaze Burner.',
+    impact:
+      'El cuarzo se genera de forma natural en el subsuelo del Overworld (Y -32 a 48), permitiendo automatizar fábricas, munición y vehículos físicos sin pisar jamás el Nether.',
+    mods: [
+      { name: 'Create 6', role: 'Automatización industrial' },
+      { name: 'Create: Aeronautics', role: 'Aeronaves físicas' },
+      { name: 'Create Submarine', role: 'Exploración submarina' },
+      { name: 'Create Aero Structures', role: 'Estructuras mecánicas' },
+      { name: 'KubeJS + MoreJS + LootJS', role: 'Recetas y loot a medida' },
+    ],
+  },
+  {
+    number: '06',
+    eyebrow: 'Cero Magia & Alquimia Limitada',
+    title: 'Sin encantamientos y pociones estrictamente físicas',
+    summary:
+      'Se han bloqueado las mesas de encantamientos y eliminado los libros encantados de cofres, pesca (Tide 2) y tradeos (MCA Reborn), manteniendo el yunque únicamente para reparar y renombrar. El soporte de pociones y el polvo de blaze se craftean sin Blazes.',
+    impact:
+      'La alquimia se reduce a seis efectos prácticos de supervivencia: Curación, Rapidez, Visión Nocturna, Apnea, Salto y Debilidad (necesaria para curar aldeanos zombi).',
+    mods: [
+      { name: 'KubeJS (02_potions & 03_no_enchants)', role: 'Reglas de alquimia' },
+      { name: 'Tide 2', role: 'Pesca sin libros mágicos' },
+      { name: 'Sophisticated Backpacks & Storage', role: 'Logística de suministros' },
+      { name: "Farmer's Delight", role: 'Provisiones y cocina' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="La Experiencia — DGK Iron Edition"
+  description="Conoce en detalle DGK Iron Edition: ciudades en ruinas dgk_iron, hordas zombi, armas tácticas TaCZ, vidas comunitarias 8/8, ingeniería sin Nether y cero magia."
+  canonicalPath="/iron/experiencia"
+  currentPage="experiencia"
+  edition="iron"
+>
+  <header class="about-hero">
+    <div class="about-hero__inner">
+      <a class="about-back" href="/iron">← Volver a Iron</a>
+      <span class="section-eyebrow">La Experiencia · DGK Iron Edition</span>
+      <h1>No más Magia: supervivencia hardcore al límite</h1>
+      <p class="about-intro">
+        <strong>DGK — Iron Edition</strong> transforma Minecraft 1.21.1 (NeoForge) en un mundo
+        post-apocalíptico realista de <strong>129 mods</strong> donde desaparecen el Nether, el End,
+        los dragones y los encantamientos. Cada salida en busca de suministros exige táctica,
+        ingeniería y trabajo en equipo bajo un contador de vidas compartido.
+      </p>
+
+      <nav class="exp-toc" aria-label="Secciones de esta página">
+        <a class="exp-toc__link" href="#filosofia">Filosofía</a>
+        <a class="exp-toc__link" href="#pilares">Los 6 pilares y mods</a>
+        <a class="exp-toc__link" href="#ediciones">Las 3 ediciones</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <!-- ============================================================
+         1. FILOSOFÍA
+         ============================================================ -->
+    <section id="filosofia" aria-label="Filosofía de Iron Edition">
+      <article class="about-card">
+        <span class="section-eyebrow">Filosofía de diseño</span>
+        <h2>Por qué existe Iron</h2>
+        <p>
+          Iron nace como el contrapunto extremo a Netherite: un servidor de{' '}
+          <strong>temporadas Hardcore</strong> donde cada error cuenta y la progresión se basa en
+          ingeniería, munición y cooperación real en lugar de armaduras mágicas.
+        </p>
+        <ul class="about-list">
+          <li>
+            <strong>Coherencia temática absoluta:</strong> sin dimensiones mágicas, sin encantamientos
+            y sin mobs fantásticos; todo el mundo gira en torno al apocalipsis urbano.
+          </li>
+          <li>
+            <strong>Tensión compartida (8/8 vidas):</strong> la supervivencia es colectiva. Proteger
+            a un compañero herido importa tanto como asegurar tu propia base.
+          </li>
+          <li>
+            <strong>Scripts propios en KubeJS:</strong> desde las recetas industriales sin Nether hasta
+            el contador <code>/vidas</code> y la inmunidad inicial en MCA Reborn.
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         2. LOS 6 PILARES EN PROFUNDIDAD
+         ============================================================ -->
+    <section class="pillars-section" id="pilares" aria-label="Los 6 pilares de Iron Edition">
+      <div class="section-header">
+        <span class="section-eyebrow">Anatomía del modpack</span>
+        <h2 class="section-title">Los 6 pilares de Iron</h2>
+        <p class="section-desc">
+          Desglose completo de los sistemas, mods y reglas personalizadas que dan forma al
+          apocalipsis de DGK Iron.
+        </p>
+      </div>
+
+      <div class="pillars-list">
+        {IRON_PILLARS.map((pillar) => (
+          <article class="pillar-card">
+            <div class="pillar-card__body">
+              <div class="pillar-card__head">
+                <span class="pillar-card__num" aria-hidden="true">{pillar.number}</span>
+                <div>
+                  <span class="section-eyebrow">{pillar.eyebrow}</span>
+                  <h3 class="pillar-card__title">{pillar.title}</h3>
+                </div>
+              </div>
+
+              <p class="pillar-card__summary">{pillar.summary}</p>
+              <p class="pillar-card__impact">{pillar.impact}</p>
+
+              <ul class="mod-chips" aria-label={`Mods principales de ${pillar.eyebrow}`}>
+                {pillar.mods.map((mod) => (
+                  <li class="mod-chip">
+                    <span class="mod-chip__name">{mod.name}</span>
+                    <span class="mod-chip__role">{mod.role}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. COMPARATIVA DE EDICIONES
+         ============================================================ -->
+    <EditionsCompare current="iron" />
+
+    <!-- ============================================================
+         4. CIERRE / CTA
+         ============================================================ -->
+    <section class="about-card" aria-label="Empezar en Iron">
+      <span class="section-eyebrow">¿Preparado para la temporada?</span>
+      <h2>Equípate antes de salir a las ruinas</h2>
+      <p>
+        Descarga el paquete más reciente de Iron (<code>iron-26.X.Y</code>) con sus carpetas{' '}
+        <code>mods/</code>, <code>config/</code> y <code>kubejs/</code>, y coordínate con el grupo
+        en Discord.
+      </p>
+      <div class="about-cta-wrap">
+        <a class="button" href="/iron#releases">Descargar modpack</a>
+        <a class="button secondary" href="/iron#install-steps">Cómo unirse</a>
+        <a class="button secondary" href="/iron">Volver a Iron</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

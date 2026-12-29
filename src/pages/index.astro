@@ -3,6 +3,69 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getServerByEdition } from '../scripts/servers';
 
 const server = getServerByEdition('netherite');
+
+interface PillarSummary {
+  number: string;
+  eyebrow: string;
+  title: string;
+  summary: string;
+  mods: { name: string; role: string }[];
+}
+
+const NETHERITE_PILLARS: PillarSummary[] = [
+  {
+    number: '01',
+    eyebrow: 'Mundo & Exploración',
+    title: 'Continentes reales, estaciones y horizontes infinitos',
+    summary:
+      'Océanos navegables, biomas monumentales, ciclos de estaciones, excavaciones y fortalezas espaciadas con criterio para que cada expedición tenga escala y recompensa.',
+    mods: [
+      { name: 'Continents & Terralith', role: 'Biomas y continentes' },
+      { name: 'Distant Horizons', role: 'Horizonte lejano (LOD)' },
+      { name: 'Hollowmarch & Dungeons Arise', role: 'Fortalezas y ruinas' },
+      { name: "YUNG's & Serene Seasons", role: 'Estructuras y estaciones' },
+    ],
+  },
+  {
+    number: '02',
+    eyebrow: 'Ingeniería & Transporte',
+    title: 'Fábricas cinéticas, submarinos y aeronaves físicas',
+    summary:
+      'Create 6 lleva la automatización más allá de los engranajes estáticos: construye redes ferroviarias, tubos neumáticos, barcos, submarinos y aeronaves con físicas reales.',
+    mods: [
+      { name: 'Create 6', role: 'Automatización cinética' },
+      { name: 'Create: Aeronautics & Sable', role: 'Aeronaves con físicas' },
+      { name: 'Create Submarine', role: 'Exploración submarina' },
+      { name: 'Hypertube & Teleporters', role: 'Transporte rápido' },
+    ],
+  },
+  {
+    number: '03',
+    eyebrow: 'Dragones & Fauna Viva',
+    title: 'Cielos dominados por dragones y ecosistemas vivos',
+    summary:
+      'Dragones domesticables con vuelo y relaciones ecológicas calibradas a medida para DGK, acompañados de fauna salvaje, cuevas vivas y pesca profunda.',
+    mods: [
+      { name: 'Book of Dragons & DragonLift', role: 'Dragones y vuelo físico' },
+      { name: "Alex's Mobs & Alex's Caves", role: 'Fauna y cuevas' },
+      { name: 'Tide 2 & Upgrade Aquatic', role: 'Pesca y océanos' },
+      { name: 'Naturalist & Critters', role: 'Vida silvestre' },
+    ],
+  },
+  {
+    number: '04',
+    eyebrow: 'Combate, Jefes & Comunidad',
+    title: 'Clases RPG, jefes colosales y aldeas con vida propia',
+    summary:
+      'Combate táctico con combos, esquivas, árboles de talento, hechizos rúnicos y jefes multifase, equilibrado con construcción acogedora y aldeas dinámicas.',
+    mods: [
+      { name: 'Better Combat & RPG Series', role: 'Clases y combos' },
+      { name: 'Skill Tree & Spell Engine', role: 'Progresión y magia' },
+      { name: "L_Ender's Cataclysm & Mowzie's", role: 'Jefes colosales' },
+      { name: 'MCA Reborn & Sophisticated', role: 'Comunidad y almacenaje' },
+    ],
+  },
+];
 ---
 
 <BaseLayout
@@ -13,17 +76,10 @@ const server = getServerByEdition('netherite');
   edition="netherite"
 >
   <!-- ============================================================
-       HERO — Atmospheric Netherite backdrop, status widget, CTAs.
+       HERO — Pure atmospheric Netherite obsidian & violet glow.
        ============================================================ -->
   <header class="hero">
-    <div class="hero__backdrop" aria-hidden="true">
-      <img
-        class="hero__bg-img"
-        src="/assets/img/paisajes/hero-aurora-dragon.webp"
-        alt=""
-        loading="eager"
-        decoding="async"
-      />
+    <div class="hero__backdrop hero__backdrop--pure" aria-hidden="true">
       <div class="hero__overlay"></div>
       <div class="hero__glow"></div>
     </div>
@@ -91,17 +147,17 @@ const server = getServerByEdition('netherite');
 
   <main class="page-main">
     <!-- ============================================================
-         MODPACK INTRO — Editorial split with real server screenshot.
+         INTRO
          ============================================================ -->
     <section class="modpack-intro" aria-label="Presentación breve del modpack">
-      <div class="modpack-card">
+      <div class="modpack-card modpack-card--no-media">
         <div class="modpack-body">
           <span class="section-eyebrow">El proyecto</span>
           <h2 class="section-title">Un mundo eterno</h2>
           <p class="modpack-lead">
             DGK — Netherite Edition construye un Minecraft moderno y ampliado en todos los sentidos,
-            donde la exploración, la supervivencia, la ingeniería y la colaboración encajan en una
-            experiencia profunda y viva.
+            donde la exploración, la supervivencia, la ingeniería, los dragones y la colaboración
+            encajan en una experiencia profunda y viva.
           </p>
           <ul class="modpack-specs">
             <li>NeoForge 1.21.1</li>
@@ -114,58 +170,90 @@ const server = getServerByEdition('netherite');
             <a class="button small secondary" href="#releases">Descargar modpack</a>
           </div>
         </div>
-
-        <figure class="modpack-media">
-          <img
-            src="/assets/img/paisajes/isla-flotante-barco.webp"
-            alt="Galeón navegando bajo una isla flotante en DGK Netherite Edition"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption class="modpack-media__caption">
-            Isla flotante y galeón en alta mar · Captura in-game
-          </figcaption>
-        </figure>
       </div>
     </section>
 
     <!-- ============================================================
-         WORLD PREVIEW — 3 real in-game captures linking to /experiencia.
+         HIGHLIGHTS
          ============================================================ -->
-    <section class="world-preview" aria-label="Un vistazo al mundo de Netherite">
-      <div class="world-preview__grid">
-        <figure class="world-preview__item">
-          <img
-            src="/assets/img/paisajes/acantilados-aeronaves.webp"
-            alt="Acantilados blancos con isla aérea y navío en el horizonte"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Cielos, mares e ingeniería · Create &amp; Aeronautics</figcaption>
-        </figure>
-        <figure class="world-preview__item">
-          <img
-            src="/assets/img/paisajes/pagoda-pantano.webp"
-            alt="Fortaleza pagoda emergiendo entre la niebla del pantano"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Fortalezas y jefes · Dungeons Arise &amp; Cataclysm</figcaption>
-        </figure>
-        <figure class="world-preview__item">
-          <img
-            src="/assets/img/paisajes/atardecer-termal.webp"
-            alt="Atardecer sobre costas geotermales con Distant Horizons"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Horizontes infinitos · Terralith &amp; Distant Horizons</figcaption>
-        </figure>
+    <section aria-label="Claves de Netherite Edition">
+      <div class="edition-highlights">
+        <article class="highlight-card highlight-card--alert">
+          <span class="highlight-card__label">Edición Principal</span>
+          <h3 class="highlight-card__title">Progresión a Largo Plazo</h3>
+          <p class="highlight-card__desc">
+            Pensado como un mundo persistente con backups diarios off-site, donde construir bases,
+            redes de transporte con Create y expediciones contra jefes cobra verdadero sentido.
+          </p>
+        </article>
+
+        <article class="highlight-card">
+          <span class="highlight-card__label">Ajuste Propio</span>
+          <h3 class="highlight-card__title">Ecosistema Calibrado</h3>
+          <p class="highlight-card__desc">
+            Datapacks propios equilibran el vuelo y comportamiento de los dragones de Book of Dragons
+            frente a fauna de otros mods, aldeas seguras y jefes colosales.
+          </p>
+        </article>
+
+        <article class="highlight-card">
+          <span class="highlight-card__label">Mantenimiento Vivo</span>
+          <h3 class="highlight-card__title">Parches los Martes</h3>
+          <p class="highlight-card__desc">
+            Los mods se revisan y actualizan cada martes cuando existe plena compatibilidad, con
+            notas de parche publicadas en la web y en Discord.
+          </p>
+        </article>
       </div>
     </section>
 
     <!-- ============================================================
-         NEWS — Live from GitLab /news/ (Option A).
+         PILARES FUNDAMENTALES
+         ============================================================ -->
+    <section id="pilares" aria-label="Pilares fundamentales de DGK Netherite">
+      <div class="section-header">
+        <span class="section-eyebrow">Qué ofrece el servidor</span>
+        <h2 class="section-title">Pilares fundamentales</h2>
+        <p class="section-desc">
+          Un resumen de los grandes bloques del modpack. Si quieres conocer en profundidad todos los
+          sistemas y mods incluidos, visita la página completa de La Experiencia.
+        </p>
+      </div>
+
+      <div class="pillars-list">
+        {NETHERITE_PILLARS.map((pillar) => (
+          <article class="pillar-card">
+            <div class="pillar-card__body">
+              <div class="pillar-card__head">
+                <span class="pillar-card__num" aria-hidden="true">{pillar.number}</span>
+                <div>
+                  <span class="section-eyebrow">{pillar.eyebrow}</span>
+                  <h3 class="pillar-card__title">{pillar.title}</h3>
+                </div>
+              </div>
+              <p class="pillar-card__summary">{pillar.summary}</p>
+              <ul class="mod-chips" aria-label={`Mods principales de ${pillar.eyebrow}`}>
+                {pillar.mods.map((mod) => (
+                  <li class="mod-chip">
+                    <span class="mod-chip__name">{mod.name}</span>
+                    <span class="mod-chip__role">{mod.role}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="pillars-cta">
+        <a class="button small secondary" href="/experiencia">
+          Ver desglose completo en La Experiencia →
+        </a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         NEWS — Live from GitLab /news/.
          ============================================================ -->
     <section class="news" id="news" aria-label="Novedades del servidor">
       <div class="section-header">
@@ -175,12 +263,7 @@ const server = getServerByEdition('netherite');
           Actualizaciones generales del servidor, notas de parche, eventos y anuncios.
         </p>
       </div>
-      <div
-        id="news-list"
-        class="news-list"
-        aria-live="polite"
-        aria-busy="true"
-      ></div>
+      <div id="news-list" class="news-list" aria-live="polite" aria-busy="true"></div>
     </section>
 
     <!-- ============================================================
@@ -191,20 +274,16 @@ const server = getServerByEdition('netherite');
         <span class="section-eyebrow">Última versión</span>
         <h2 class="section-title">Releases</h2>
         <p class="section-desc">
-          Cada release incluye el modpack completo. Descarga la versión más reciente e impórtala en
-          tu carpeta de mods en CurseForge.
+          Cada release incluye el modpack completo (formato <code>v26.X.Y</code> o{' '}
+          <code>netherite-26.X.Y</code>). Descarga la versión más reciente e impórtala en tu
+          carpeta de mods en CurseForge.
         </p>
       </div>
-      <div
-        id="releases-list"
-        class="releases-list"
-        aria-live="polite"
-        aria-busy="true"
-      ></div>
+      <div id="releases-list" class="releases-list" aria-live="polite" aria-busy="true"></div>
     </section>
 
     <!-- ============================================================
-         INSTALL STEPS — CurseForge → Modpack ZIP → Join.
+         INSTALL STEPS
          ============================================================ -->
     <section class="install-steps" id="install-steps" aria-label="Cómo unirse al servidor">
       <div class="section-header">
@@ -270,7 +349,7 @@ const server = getServerByEdition('netherite');
     </section>
 
     <!-- ============================================================
-         RULES & FAQ — Two-column editorial panels.
+         RULES & FAQ
          ============================================================ -->
     <div class="info-grid" id="rules">
       <section class="info-panel" aria-label="Normas del servidor">
