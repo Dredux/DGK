@@ -30,7 +30,7 @@ export const SERVERS_BY_EDITION: Record<EditionId, ServerConfig> = {
     port: 25565,
     mode: 'live',
     type: 'modded',
-    releasePrefixes: ['netherite-', 'v'],
+    releasePrefixes: ['N-', 'netherite-', 'v'],
     taglines: [
       'NETHERITE EDITION · NEOFORGE 1.21.1',
       'CURATED BY DREDUX & GHOSTKAGE · HE4D GAMING',
@@ -53,7 +53,7 @@ export const SERVERS_BY_EDITION: Record<EditionId, ServerConfig> = {
     port: 25566,
     mode: 'live',
     type: 'modded',
-    releasePrefixes: ['iron-'],
+    releasePrefixes: ['I-', 'iron-'],
     taglines: [
       'IRON EDITION · HARDCORE APOCALIPSIS · NEOFORGE 1.21.1',
       'SIN NETHER · SIN END · SIN MAGIA NI ENCANTAMIENTOS',
@@ -76,7 +76,7 @@ export const SERVERS_BY_EDITION: Record<EditionId, ServerConfig> = {
     port: 25566,
     mode: 'live',
     type: 'modded',
-    releasePrefixes: ['emerald-'],
+    releasePrefixes: ['E-', 'emerald-'],
     taglines: [
       'EMERALD EDITION · VANILLA+ CLÁSICO · FORGE 1.7.10',
       'COMBATE Y PROGRESIÓN 100% ORIGINALES DE 1.7.10',

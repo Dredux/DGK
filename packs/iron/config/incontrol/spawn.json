@@ -1,0 +1,28 @@
+[
+  {
+    "mob": [
+      "minecraft:skeleton",
+      "minecraft:stray",
+      "minecraft:bogged",
+      "minecraft:wither_skeleton",
+      "minecraft:enderman",
+      "minecraft:endermite",
+      "minecraft:shulker",
+      "minecraft:warden",
+      "minecraft:creeper",
+      "minecraft:evoker",
+      "minecraft:vex",
+      "minecraft:breeze",
+      "minecraft:blaze",
+      "minecraft:ghast",
+      "minecraft:magma_cube",
+      "minecraft:hoglin",
+      "minecraft:zoglin",
+      "minecraft:piglin",
+      "minecraft:piglin_brute",
+      "minecraft:zombified_piglin",
+      "minecraft:wither"
+    ],
+    "result": "deny"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "materials": [
+    {
+      "item": {
+        "item": "create:sturdy_sheet"
+      },
+      "count": 3
+    },
+    {
+      "item": {
+        "tag": "c:ingots/gold"
+      },
+      "count": 8
+    }
+  ],
+  "result": {
+    "type": "attachment",
+    "id": "tacz:ammo_mod_hp"
+  },
+  "type": "tacz:gun_smith_table_crafting"
+}

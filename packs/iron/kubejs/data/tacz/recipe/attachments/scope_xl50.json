@@ -1,0 +1,57 @@
+{
+  "materials": [
+    {
+      "item": {
+        "tag": "c:ingots/iron"
+      },
+      "count": 24
+    },
+    {
+      "item": {
+        "tag": "c:ingots/copper"
+      },
+      "count": 16
+    },
+    {
+      "item": {
+        "tag": "c:gems/amethyst"
+      },
+      "count": 12
+    },
+    {
+      "item": {
+        "tag": "c:dusts/redstone"
+      },
+      "count": 24
+    },
+    {
+      "item": {
+        "item": "minecraft:glow_ink_sac"
+      },
+      "count": 16
+    },
+    {
+      "item": {
+        "item": "create:electron_tube"
+      },
+      "count": 8
+    },
+    {
+      "item": {
+        "item": "minecraft:observer"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "item": "create:precision_mechanism"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "attachment",
+    "id": "tacz:scope_xl50"
+  },
+  "type": "tacz:gun_smith_table_crafting"
+}

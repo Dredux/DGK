@@ -1,0 +1,11 @@
+[
+  {
+    "block": "minecraft:end_portal_frame",
+    "helditem": "minecraft:ender_eye",
+    "result": "deny"
+  },
+  {
+    "block": "minecraft:enchanting_table",
+    "result": "deny"
+  }
+]

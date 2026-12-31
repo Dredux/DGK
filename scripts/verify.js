@@ -48,6 +48,7 @@ ok('dist/assets/img/favicon_dark.ico exists', existsDist('assets/img/favicon_dar
 ok('dist/assets/img/og-image.png exists', existsDist('assets/img/og-image.png'));
 ok('dist/assets/img/paisajes/hero-aurora-dragon.webp exists', existsDist('assets/img/paisajes/hero-aurora-dragon.webp'));
 ok('dist/mods/ NOT published to dist', !existsDist('mods'));
+ok('dist/packs/ NOT published to dist', !existsDist('packs'));
 
 console.log('\n--- editions, subtitles & dark-only mode ---');
 ok('Netherite edition + subtitle', indexHtml.includes('data-edition="netherite"') && indexHtml.includes('Forja tu Leyenda'));

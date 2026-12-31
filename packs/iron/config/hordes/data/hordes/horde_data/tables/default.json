@@ -1,0 +1,13 @@
+[
+	"minecraft:zombie-35-0-20",
+	"minecraft:zombie_villager-4-0-30",
+	"minecraft:husk-30-15-40",
+	"minecraft:zombie_horse-3-20-40",
+	"minecraft:drowned-12-20-45",
+	"minecraft:zombie-25-20-0",
+	"minecraft:husk-35-35-0",
+	"minecraft:drowned-15-35-0",
+	"minecraft:zombie_villager-8-30-0",
+	"minecraft:zombie_horse{Passengers:[{id:\"minecraft:husk\"}]}-5-40-0",
+	"minecraft:zombie_horse{Passengers:[{id:\"minecraft:zombie\"}]}-5-40-0"
+]

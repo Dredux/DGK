@@ -193,6 +193,17 @@ function renderList(container: HTMLElement, items: NewsItem[]) {
   }
 }
 
+function resolveEntryEdition(entry: NewsManifestEntry): string {
+  if (entry.edition && entry.edition.trim()) {
+    return entry.edition.trim().toLowerCase();
+  }
+  const normalized = (entry.file || '').replace(/^\/+/, '').toLowerCase();
+  if (normalized.startsWith('iron/')) return 'iron';
+  if (normalized.startsWith('emerald/')) return 'emerald';
+  if (normalized.startsWith('netherite/')) return 'netherite';
+  return 'netherite';
+}
+
 async function fetchNews() {
   const container = document.getElementById('news-list');
   if (!container) return;
@@ -219,7 +230,7 @@ async function fetchNews() {
     const currentEdition = getEditionFromDocument();
     const filteredManifest = Array.isArray(manifest)
       ? manifest.filter((entry) => {
-          const entryEdition = (entry.edition || 'netherite').toLowerCase();
+          const entryEdition = resolveEntryEdition(entry);
           return entryEdition === currentEdition || entryEdition === 'all';
         })
       : [];

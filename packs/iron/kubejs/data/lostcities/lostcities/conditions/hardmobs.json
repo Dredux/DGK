@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "factor": 2,
+      "value": "minecraft:husk"
+    },
+    {
+      "factor": 1,
+      "value": "minecraft:cave_spider"
+    },
+    {
+      "factor": 1,
+      "value": "minecraft:witch"
+    }
+  ]
+}

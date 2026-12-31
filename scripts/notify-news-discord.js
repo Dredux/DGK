@@ -14,6 +14,22 @@ if (!WEBHOOK) {
   process.exit(0);
 }
 
+const EDITION_META = {
+  netherite: { label: 'Netherite Edition', path: '/#news', color: 11032055 },
+  iron: { label: 'Iron Edition', path: '/iron#news', color: 14431557 },
+  emerald: { label: 'Emerald Edition', path: '/emerald#news', color: 1096065 },
+  all: { label: 'Todas las Ediciones', path: '/#news', color: 3066993 }
+};
+
+function resolveEdition(fname, meta) {
+  if (meta && meta.edition) return String(meta.edition).trim().toLowerCase();
+  const norm = String(fname || '').replace(/^\/+/, '').toLowerCase();
+  if (norm.startsWith('iron/')) return 'iron';
+  if (norm.startsWith('emerald/')) return 'emerald';
+  if (norm.startsWith('netherite/')) return 'netherite';
+  return 'netherite';
+}
+
 async function postWebhook(url, payload, label) {
   if (!url) return;
 
@@ -49,14 +65,19 @@ function getChangedFiles(before, after) {
   if (!diff) return [];
   return diff.split('\n').map(line => {
     const parts = line.split('\t');
-    return { status: parts[0].trim(), path: parts[1] };
+    // Handle renames (R100\told\tnew) as well as A/M
+    const status = parts[0].trim();
+    const filePath = status.startsWith('R') ? parts[2] : parts[1];
+    return { status, path: filePath };
   });
 }
 
 (async () => {
   try {
     const changed = getChangedFiles(BEFORE, AFTER);
-    const addedMd = changed.filter(c => c.status === 'A' && c.path && c.path.startsWith('news/') && c.path.endsWith('.md')).map(c => c.path.replace('news/', ''));
+    const addedMd = changed
+      .filter(c => c.status === 'A' && c.path && c.path.startsWith('news/') && c.path.endsWith('.md'))
+      .map(c => c.path.replace(/^news\//, ''));
     const indexChanged = changed.find(c => c.path === 'news/index.json');
 
     let newFiles = new Set(addedMd);
@@ -66,9 +87,12 @@ function getChangedFiles(before, after) {
       const newIndexRaw = run(`git show ${AFTER}:news/index.json`);
       const oldIndex = safeJSON(oldIndexRaw) || [];
       const newIndex = safeJSON(newIndexRaw) || [];
-      const oldFiles = new Set(oldIndex.map(e => e.file));
+      // Compare by basename too so moving an old file into news/netherite/ doesn't re-notify
+      const oldBasenames = new Set(oldIndex.map(e => path.basename(e.file || '')));
       for (const entry of newIndex) {
-        if (!oldFiles.has(entry.file)) newFiles.add(entry.file);
+        if (!oldBasenames.has(path.basename(entry.file || ''))) {
+          newFiles.add(entry.file);
+        }
       }
     }
 
@@ -78,7 +102,6 @@ function getChangedFiles(before, after) {
       process.exit(0);
     }
 
-    // Leer index.json actual – CORREGIDO: valor por defecto es array vacío
     let indexRaw = '[]';
     try { indexRaw = fs.readFileSync('news/index.json', 'utf8'); } catch (e) { indexRaw = '[]'; }
     const index = safeJSON(indexRaw) || [];
@@ -86,16 +109,21 @@ function getChangedFiles(before, after) {
 
     const embeds = [];
     for (const fname of files) {
-      const meta = indexMap.get(fname) || {};
-      const title = meta.title || fname;
-      const url = `${SITE_URL}/#news`;
       const newsPath = path.join('news', fname);
+      if (!fs.existsSync(newsPath)) continue;
+
+      const meta = indexMap.get(fname) || {};
+      const edition = resolveEdition(fname, meta);
+      const edInfo = EDITION_META[edition] || EDITION_META.netherite;
+      const title = meta.title || path.basename(fname);
+      const url = `${SITE_URL}${edInfo.path}`;
       const markdown = fs.readFileSync(newsPath, 'utf8').trim();
 
-      // Envío a Make solo si la variable existe
       if (MAKE_WEBHOOK) {
         await postWebhook(MAKE_WEBHOOK, {
           kind: 'news',
+          edition,
+          edition_label: edInfo.label,
           subject: title,
           title,
           date: meta.date || null,
@@ -110,15 +138,14 @@ function getChangedFiles(before, after) {
         console.log(`MAKE_WEBHOOK_URL not set — skipping email for ${fname}`);
       }
 
-      const embed = {
+      embeds.push({
         title: title,
-        description: '📢 Consulta los detalles en la web.',
-        url: url
-      };
-      embeds.push(embed);
+        description: `📢 **DGK — ${edInfo.label}** · Consulta los detalles completos en la web.`,
+        url: url,
+        color: edInfo.color
+      });
     }
 
-    // Discord máximo 10 embeds por mensaje
     const chunks = [];
     for (let i = 0; i < embeds.length; i += 10) chunks.push(embeds.slice(i, i + 10));
 

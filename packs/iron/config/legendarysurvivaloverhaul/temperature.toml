@@ -1,0 +1,372 @@
+# Whether the temperature system is enabled.
+# Season related temperature options are in seasons.toml.
+"Temperature Enabled" = true
+# If enabled, players will take damage from the effects of high temperature.
+"Dangerous Heat Temperature Effects" = true
+# If enabled, players will take damage from the effects of low temperature.
+"Dangerous Cold Temperature Effects" = true
+# Chance of the ferns to become a gold fern when grow mature.
+# Default: 0.01
+# Range: 0.0 ~ 2.0
+"Gold Fern Chance" = 0.01
+# Chance of the ferns to become a gold fern when generated in the world.
+# Default: 2.0E-4
+# Range: 0.0 ~ 2.0
+"Gold Fern Worldgen Chance" = 2.0E-4
+# How much of an effect being on fire has on a player's temperature.
+# Default: 12.5
+# Range: -1000.0 ~ 1000.0
+"Player On Fire Modifier" = 12.5
+# How much of an effect sprinting has on a player's temperature.
+# Default: 1.5
+# Range: -1000.0 ~ 1000.0
+"Player Sprint Modifier" = 1.5
+# How much of an effect altitude has on player's temperature.
+# Each 64 blocks further from sea level will impact player's temperature by this value.
+# The sea level can be defined via datapack under the dimension's temperature.
+# As an example, a value of -6 will reduce the player's temperature by 6 for each 64 blocks (the calculus is done linearly).
+# Default: -6.0
+# Range: -1000.0 ~ 1000.0
+"Altitude Modifier" = -3.0
+
+[temperature-immunity]
+	# If enabled, players will be immune to temperature effects after death.
+	"Temperature Immunity On Death Enabled" = true
+	# Temperature immunity period in ticks while the player is immune to temperature effects after death.
+	# Default: 1800
+	# Range: 0 ~ 100000
+	"Temperature Immunity On Death Time" = 6000
+	# If enabled, players will be immune to temperature effects on first spawn in a world.
+	"Temperature Immunity On First Spawn Enabled" = true
+	# Temperature immunity period in ticks while the player is immune to temperature effects on first spawn.
+	# Default: 1800
+	# Range: 0 ~ 100000
+	"Temperature Immunity On First Spawn Time" = 6000
+
+[secondary_effects]
+	# If enabled, players will also suffer other consequences of their current temperature state.
+	# If the player is too hot, hydration will deplete faster.
+	"Heat Temperature Secondary Effects" = true
+	# If enabled, players will also suffer other consequences of their current temperature state.
+	# If the player is too cold, hunger will deplete faster.
+	"Cold Temperature Secondary Effects" = true
+	# How much thirst exhaustion will be added every 50 ticks when the player is too hot.
+	# Default: 0.2
+	# Range: 0.0 ~ 1000.0
+	"Heat Thirst Effect Modifier" = 0.2
+	# How much food exhaustion will be added every 50 ticks when the player is too cold.
+	# As reference, the hunger effect add 0.025 food exhaustion every 50 ticks.
+	# Default: 0.1
+	# Range: 0.0 ~ 1000.0
+	"Cold Hunger Modifier" = 0.1
+
+[wetness]
+	# Enable the wetness mechanic.
+	"Wetness Enabled" = true
+	# List of mounts that provide a wetness immunity.
+	"Wetness Immunity Mounts" = ["alexscaves:submarine", "immersive_machinery:bamboo_bee", "immersive_machinery:tunnel_digger", "immersive_machinery:redstone_sheep", "immersive_machinery:copperfin"]
+	# How much being wet influences the player's temperature.
+	# It means that for a value of -10, the body temperature of the player is reduced by 10.
+	# Default: -10.0
+	# Range: -1000.0 ~ 1000.0
+	"Wetness Modifier" = -5.0
+	# How frequently the wetness is modified.
+	# By default, every 10 ticks, the wetness will either increase or decrease, based on the conditions.
+	# Default: 10
+	# Range: 1 ~ 100000
+	"Wetness Tick Timer" = 10
+	# How much the wetness decrease when out of water.
+	# Default: -3
+	# Range: -1000 ~ 0
+	"Wetness Decrease" = -3
+	# How much the wetness increase when under rain.
+	# Default: 7
+	# Range: 0 ~ 1000
+	"Wetness Under Rain Increase" = 7
+	# How much the wetness increase when the player is in a fluid, scale by the amount of fluid in the block.
+	# The defined value is for a full block of fluid, and goes up to 2 times this value when fully immerge.
+	# Default: 10
+	# Range: 0 ~ 1000
+	"Wetness In Fluid Increase" = 10
+
+[huddling]
+	# How much nearby players increase the ambient temperature by.
+	# Note that this value stacks!
+	# Default: 0.5
+	# Range: -1000.0 ~ 1000.0
+	"Player Huddling Modifier" = 0.5
+	# The radius, in blocks, around which players will add to each other's temperature.
+	# Default: 1
+	# Range: 0 ~ 10
+	"Player Huddling Radius" = 1
+
+[body-heat]
+	# How much the player's own body heat increases their temperature in a space just big enough for them.
+	# The bigger the enclosed space, the smaller the increase. 0 deactivates it.
+	# Default: 3.0
+	# Range: 0.0 ~ 1000.0
+	"Body Heat Modifier" = 4.5
+	# The biggest enclosed space, in blocks of air, the player can warm up with their body heat. 0 deactivates it.
+	# Any opening, like an open door, lets the heat out. For example, a 3x3 room 3 blocks high has a volume of 27.
+	# Default: 30
+	# Range: 0 ~ 512
+	"Body Heat Maximum Volume" = 60
+
+[biomes]
+	# How much a biome's temperature effects are multiplied.
+	# Default: 18.0
+	# Range: 0.0 ~ 1000.0
+	"Biome Temperature Multiplier" = 12.0
+	# Whether biomes will have an effect on a player's temperature.
+	"Biomes affect Temperature" = true
+	# How much hot biome's dryness will make nights really cold.
+	# Affects only dry (minecraft down fall <0.2) and hot biome.
+	# 1 means no dryness effect; 0.5 means the biome temp will be divided by 2 at the middle of the night.
+	# Default: 0.2
+	# Range: 0.0 ~ 1.0
+	"Biome's Dryness Multiplier" = 0.2
+
+# The underground effect starts apply at Start Distance to the world surface.
+# The underground effect will linearly apply a multiplier on the biome temperature, and averages the time and season temperature effects.
+[underground]
+	# How much a biomes temperature effects are multiplied when player is underground
+	# Default: 0.8
+	# Range: 0.0 ~ 1000.0
+	"Underground Biome Temperature Multiplier" = 0.8
+	# Distance to the World Surface where underground effect will start to be applied.
+	# Smaller distance, no underground effect are applied.
+	# Default: 10
+	# Range: 0 ~ 400
+	"Start Distance To World Surface For Underground Effect" = 10
+	# Distance to the World Surface where underground effect will be maximal.
+	# Bigger distance, the underground effect is maximal. Between the Start and End Distance, the increase of underground effect is linear.
+	# Default: 16
+	# Range: 0 ~ 400
+	"End Distance To World Surface For Underground Effect" = 16
+
+[weather]
+	# How much of an effect rain has on temperature.
+	# It means that for a value of -2, the body temperature of the player is reduced by 2.
+	# Default: -2.0
+	# Range: -1000.0 ~ 1000.0
+	"Rain Temperature Modifier" = -2.0
+	# How much of an effect snow has on temperature.
+	# It means that for a value of -6, the body temperature of the player is reduced by 6.
+	# Default: -6.0
+	# Range: -1000.0 ~ 1000.0
+	"Snow Temperature Modifier" = -3.0
+
+# Freeze effect increases while inside snow powder.
+[freeze]
+	# If enabled, the player suffers vanilla freeze when inside powder snow.
+	"Vanilla Freeze Enabled" = false
+	# How much of an effect freeze has on temperature when reaching maximum tick time. Starts at 0 and increases linearly.
+	# Default: -10.0
+	# Range: -1000.0 ~ 1000.0
+	"Max Freeze Temperature Modifier" = -10.0
+	# How long in tick before freeze modifier reaches its maximum effect.
+	# Default: 400
+	# Range: 0 ~ 100000
+	"Max Freeze Effect Tick" = 400
+
+[time]
+	# How much Time has effect on Temperature.
+	# Maximum effect at noon (positive) and midnight (negative), following a sinusoidal
+	# Default: 2.0
+	# Range: 0.0 ~ Infinity
+	"Time Based Temperature Modifier" = 2.0
+	# How strongly time in extreme temperature biomes affect player's temperature.
+	# Extreme temperature biomes (like snowy taiga, deserts, ...) will multiply the time based temperature by this value, while temperate biome won't be affected by this value, following a linear.
+	# Default: 1.75
+	# Range: 1.0 ~ Infinity
+	"Biome Time Multiplier" = 1.75
+	# Staying in the shade or during cloudy weather will reduce player's temperature by this amount based on time of the day (maximum effect at noon, following sinusoidal).
+	# It means that for a value of -6, the body temperature of the player is reduced by 6.
+	# Only effective when reaching the threshold and during day time!
+	# Default: -6.0
+	# Range: -1000.0 ~ 1000.0
+	"Shade Time Modifier" = -6.0
+	# Defines when the biome temperature added by the season temperature (if seasons mod loaded) will trigger a shade effect.
+	# Default: 9.0
+	# Range: 0.0 ~ 10000.0
+	"Shade Time Modifier Threshold" = 9.0
+
+# The heat, cold and thermal resistances (coats, armors, curios, potions, mounts) insulate the player:
+# they don't change the temperature the player goes to, they slow down how fast the body temperature gets there.
+# Heat resistance slows it down when getting hotter, cold resistance when getting colder, thermal resistance both.
+[resistance]
+	# How much each point of resistance slows down the body temperature, in percentage of its normal speed.
+	# Default: 4.0
+	# Range: 0.0 ~ 100.0
+	"Speed Reduction Per Resistance Point" = 8.0
+	# The most the resistances can slow down the body temperature, in percentage of its normal speed.
+	# At 96, the body temperature changes at 4% of its normal speed. At 100, it doesn't change at all.
+	# Default: 96.0
+	# Range: 0.0 ~ 100.0
+	"Maximum Speed Reduction" = 96.0
+	# If enabled, the resistances also slow down the way back to the normal temperature,
+	# like cooling down after being too hot with cold resistance.
+	"Resistance Slows Recovery" = false
+
+# Temperature coats add resistance points on armors by using the sewing table.
+# See the resistance section for what each point does.
+[coat]
+
+	# Cold resistance points, slows down getting colder.
+	[coat.heating]
+		# Default: 2.0
+		# Range: 0.0 ~ 1000.0
+		"Heating Coat I" = 2.0
+		# Default: 3.0
+		# Range: 0.0 ~ 1000.0
+		"Heating Coat II" = 3.0
+		# Default: 4.0
+		# Range: 0.0 ~ 1000.0
+		"Heating Coat III" = 4.0
+
+	# Heat resistance points, slows down getting hotter.
+	[coat.cooling]
+		# Default: 2.0
+		# Range: 0.0 ~ 1000.0
+		"Cooling Coat I" = 2.0
+		# Default: 3.0
+		# Range: 0.0 ~ 1000.0
+		"Cooling Coat II" = 3.0
+		# Default: 4.0
+		# Range: 0.0 ~ 1000.0
+		"Cooling Coat III" = 4.0
+
+	# Thermal resistance points, slows down getting both hotter and colder.
+	[coat.thermal]
+		# Default: 2.0
+		# Range: 0.0 ~ 1000.0
+		"Thermal Coat I" = 2.0
+		# Default: 3.0
+		# Range: 0.0 ~ 1000.0
+		"Thermal Coat II" = 3.0
+		# Default: 4.0
+		# Range: 0.0 ~ 1000.0
+		"Thermal Coat III" = 4.0
+
+# A Hot Stone gives the temperature of the heat source blocks next to it to the water it touches,
+# and to all the water connected to it. Whoever is in that water gets this temperature.
+[hot-springs]
+	# Most blocks of water a hot spring heats. In a larger body of water, only the water closest to the hot stones is heated.
+	# It also limits what a search costs: the water of a spring is only searched when a block changes in it.
+	# Default: 4096
+	# Range: 1 ~ 65536
+	"Hot Spring Max Blocks" = 4096
+	# Temperature from which the water of a hot spring steams.
+	# Default: 20.0
+	# Range: 0.0 ~ 1000.0
+	"Hot Spring Steam Temperature" = 20.0
+
+[advanced]
+	# Maximum influence distance, in blocks, where thermal sources will have an effect on temperature.
+	# Default: 20
+	# Range: 1 ~ 40
+	"Temperature Influence Maximum Distance" = 20
+	# How strongly influence distance above the player is reduced for thermal sources to have an effect on temperature.
+	# Example max dist is 10, up mult is 0.75 -> max distance is 10 * 0.75 = 7.5 blocks above the player.
+	# Logic is that heat goes up, the strength of the heat source above the player is decreased faster with distance.
+	# Default: 0.75
+	# Range: 0.0 ~ 1.0
+	"Temperature Influence Up Distance Multiplier" = 0.75
+	# How strongly influence distance in water is reduced for thermal sources to have an effect on temperature.
+	# The under water maximum distance is defined as the maximum distance * this value
+	# Default: 0.25
+	# Range: 0.0 ~ 1.0
+	"Temperature Influence In Water Distance Multiplier" = 0.25
+	# How strongly influence distance outside a structure is reduced for thermal sources to have an effect on temperature.
+	# The outside maximum distance is defined as the maximum distance * this value
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	"Temperature Influence Outside Distance Multiplier" = 0.5
+
+	# The player's temperature will be adjusted at each temperature tick time,
+	# by an amount of temperature defined between the minimum and the maximum temperature modification adjusted linearly.
+	[advanced.temperature-modification]
+		# Amount of time in ticks between 2 player temperature modification. The bigger is this value, the more time it takes between temperature adjustments.
+		# Default: 20
+		# Range: > 5
+		"Temperature Tick Time" = 60
+		# Maximum amount of temperature the player's temperature can be modified at each temperature tick time.
+		# Correspond to the amount of temperature given when temperature difference is maximum, meaning the Reference Temperature Delta.
+		# Default: 1.0
+		# Range: 0.1 ~ 2.147483647E9
+		"Maximum Temperature Modification" = 0.5
+		# Minimum amount of temperature the player's temperature can be modified at each temperature tick time.
+		# Correspond to the amount of temperature given when there is no temperature difference
+		# Default: 0.2
+		# Range: 0.1 ~ 2.147483647E9
+		"Minimum Temperature Modification" = 0.1
+		# Temperature difference between the player and the target temperature for which the Maximum Temperature Modification is given.
+		# Smaller differences give proportionally less, down to the Minimum Temperature Modification.
+		# It sets how fast the body temperature moves, it isn't a limit of the temperature.
+		# Default: 40.0
+		# Range: 1.0 ~ 1000.0
+		"Reference Temperature Delta" = 40.0
+		# Amount of time in ticks between 2 searches of the heat and cold source blocks around a player, the expensive part of the temperature.
+		# Everything else (weather, fire, sprint, wetness...) is still computed at every temperature tick time.
+		# Players are spread over the interval so they aren't all computed on the same tick,
+		# and the search is done at once after a dimension change or a teleport.
+		# Frostbite and heat stroke damage the player every 50 ticks. 0 searches at every temperature tick time.
+		# Default: 50
+		# Range: 0 ~ 1200
+		"Block Temperature Refresh Interval" = 50
+
+	# How the temperature of heat and cold source blocks around the player is computed.
+	[advanced.block-sources]
+		# LEGACY: the temperature spreads from the player like a flood fill, stopped by walls, weaker with distance and outside.
+		# INDEXED: the heat and cold sources of the loaded chunks are indexed per chunk section, and each source counts
+		# in its radius like the legacy engine, but the search is only run near a source. Much faster.
+		# Near the moving structures of Create Aeronautics, INDEXED is always used: LEGACY can't see their blocks.
+		#Allowed Values: LEGACY, INDEXED
+		"Block Temperature Engine" = "INDEXED"
+		# INDEXED engine only. How the sources around the player are combined.
+		# LEGACY_SHAPED: like the legacy engine, the strongest hot and cold sources plus a small logarithmic bonus for the others.
+		# RAW_SUM: the plain sum of every source, a lava lake gets very hot.
+		# SATURATING: the plain sum, limited to plus or minus the Indexed Saturation Limit.
+		#Allowed Values: LEGACY_SHAPED, RAW_SUM, SATURATING
+		"Indexed Source Aggregation" = "LEGACY_SHAPED"
+		# INDEXED engine only. How the sources get weaker with distance.
+		# LEGACY_CURVE: same as the legacy engine, stays strong longer then fades faster near the radius.
+		# LINEAR: fades regularly until the radius.
+		# NONE: full temperature in the whole cube of the radius, the outside, water and up multipliers are ignored.
+		#Allowed Values: NONE, LINEAR, LEGACY_CURVE
+		"Indexed Distance Falloff" = "LEGACY_CURVE"
+		# INDEXED engine only. Whether the walls stop the heat, which then has to go around them, like the legacy engine.
+		# If disabled, the heat goes straight through the walls, which is faster near many sources, but the Nether gets a lot hotter.
+		"Indexed Walls Block Heat" = true
+		# INDEXED engine with SATURATING aggregation only. Largest temperature the block sources can give, hot or cold.
+		# Default: 30.0
+		# Range: 0.0 ~ 1000.0
+		"Indexed Saturation Limit" = 30.0
+		# INDEXED engine only. Radius in blocks a source block counts in, for the temperature blocks with no radius
+		# in their json. 0 uses the Temperature Influence Maximum Distance - 1.
+		# Default: 0
+		# Range: 0 ~ 64
+		"Indexed Default Source Radius" = 0
+		# INDEXED engine only. Most chunk sections (16x16x16 blocks) of newly loaded chunks read for sources per level tick.
+		# Sections without any source block are skipped, 32 of them count as one.
+		# Sections not scanned yet don't count in the temperature.
+		# Default: 64
+		# Range: 1 ~ 4096
+		"Index Scan Sections Per Tick" = 64
+		# INDEXED engine only. Most chunk sections near players scanned again per level tick, to catch block changes
+		# the index wasn't told about (pistons, some mods). 0 deactivates it.
+		# Default: 4
+		# Range: 0 ~ 256
+		"Index Reconcile Sections Per Tick" = 4
+
+	# If TerraFirmaCraft is installed, then biome, time, season (if serene seasons installed) and altitude modifiers will be disabled, and TerraFirmaCraft calculation used instead.
+	# All other modifiers remain to calculate Player temperature.
+	[integration.terrafirmacraft]
+		# How much the heat of the item provided by TerraFirmaCraft is multiplied. 0 deactivates the impact on temperature.
+		# Default: 0.01
+		# Range: 0.0 ~ 1000.0
+		"TerraFirmaCraft Item Heat Multiplier" = 0.01
+		# How much the temperature given from TerraFirmaCraft is multiplied. 0 deactivates the impact on temperature.
+		# Default: 1.0
+		# Range: 0.0 ~ 1000.0
+		"TerraFirmaCraft Temperature Multiplier" = 1.0

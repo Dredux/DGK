@@ -1,0 +1,19 @@
+[
+  {
+    "mob": "minecraft:witch",
+    "random": 0.5,
+    "item": "minecraft:nether_wart",
+    "itemcount": "1-2"
+  },
+  {
+    "mob": [
+      "minecraft:zombie",
+      "minecraft:husk",
+      "minecraft:drowned",
+      "minecraft:zombie_villager"
+    ],
+    "random": 0.4,
+    "item": "minecraft:bone",
+    "itemcount": "1-2"
+  }
+]

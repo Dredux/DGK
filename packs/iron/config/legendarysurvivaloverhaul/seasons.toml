@@ -1,0 +1,96 @@
+# Temperature options for the Serene Seasons integration.
+[serene-seasons]
+	# If Serene Seasons is installed, whether the seasons have an effect on the player's temperature.
+	"Serene Seasons Enabled" = true
+	# If the tropical seasons are disabled, the normal summer-autumn-winter-spring seasons are applied.
+	# If disabled, dry and wet seasons are applied for hot biomes.
+	"Tropical Seasons Enabled" = false
+	# If season cards are enabled, season cards will appear at every season changes.
+	"Season Cards Enabled" = false
+	# If default season is enabled, when serene season defines no season effect in a biome, the normal season temperature will be applied.
+	# If disabled, when serene season defines no season effects, no season temperature will be applied.
+	"Default Season Enabled" = true
+
+	# Temperature modifiers per season in temperate biomes. The value is reached at the middle of the sub season, and smoothly transition from one to another.
+	[serene-seasons.temperate]
+
+		[serene-seasons.temperate.spring]
+			# Default: -3.0
+			# Range: -1000.0 ~ 1000.0
+			"Early Spring Modifier" = -1.5
+			# Default: 0.0
+			# Range: -1000.0 ~ 1000.0
+			"Mid Spring Modifier" = 0.0
+			# Default: 3.0
+			# Range: -1000.0 ~ 1000.0
+			"Late Spring Modifier" = 1.5
+
+		[serene-seasons.temperate.summer]
+			# Default: 6.0
+			# Range: -1000.0 ~ 1000.0
+			"Early Summer Modifier" = 3.5
+			# Default: 10.0
+			# Range: -1000.0 ~ 1000.0
+			"Mid Summer Modifier" = 6.0
+			# Default: 6.0
+			# Range: -1000.0 ~ 1000.0
+			"Late Summer Modifier" = 3.5
+
+		[serene-seasons.temperate.autumn]
+			# Default: 3.0
+			# Range: -1000.0 ~ 1000.0
+			"Early Autumn Modifier" = 1.5
+			# Default: 0.0
+			# Range: -1000.0 ~ 1000.0
+			"Mid Autumn Modifier" = 0.0
+			# Default: -3.0
+			# Range: -1000.0 ~ 1000.0
+			"Late Autumn Modifier" = -1.5
+
+		[serene-seasons.temperate.winter]
+			# Default: -7.0
+			# Range: -1000.0 ~ 1000.0
+			"Early Winter Modifier" = -3.5
+			# Default: -12.0
+			# Range: -1000.0 ~ 1000.0
+			"Mid Winter Modifier" = -6.0
+			# Default: -7.0
+			# Range: -1000.0 ~ 1000.0
+			"Late Winter Modifier" = -3.5
+
+	# Temperature modifiers per season in tropical biomes.
+	[serene-seasons.tropical]
+
+		[serene-seasons.tropical.wet-season]
+			# Default: -1.0
+			# Range: -1000.0 ~ 1000.0
+			"Early Wet Season Modifier" = -1.0
+			# Default: -5.0
+			# Range: -1000.0 ~ 1000.0
+			"Mid Wet Season Modifier" = -5.0
+			# Default: -1.0
+			# Range: -1000.0 ~ 1000.0
+			"Late Wet Season Modifier" = -1.0
+
+		[serene-seasons.tropical.dry-season]
+			# Default: 3.0
+			# Range: -1000.0 ~ 1000.0
+			"Early Dry Season Modifier" = 3.0
+			# Default: 7.0
+			# Range: -1000.0 ~ 1000.0
+			"Mid Dry Season Modifier" = 7.0
+			# Default: 3.0
+			# Range: -1000.0 ~ 1000.0
+			"Late Dry Season Modifier" = 3.0
+
+# Temperature options for the Ecliptic Seasons integration.
+[ecliptic-seasons]
+	# If Ecliptic Seasons is installed, whether the seasons have an effect on the player's temperature.
+	"Ecliptic Seasons Enabled" = true
+
+	# Temperature modifiers per season. Each season is subdivided in 6 sub seasons. The value is reached at the middle of the sub season, and smoothly transition from one to another.
+	[ecliptic-seasons.temperature]
+		"Spring Modifier" = [-10.0, -7.0, -5.0, -3.0, -1.0, 0.0]
+		"Summer Modifier" = [1.0, 3.0, 5.0, 7.0, 9.0, 10.0]
+		"Autumn Modifier" = [9.0, 7.0, 5.0, 3.0, 1.0, 0.0]
+		"Winter Modifier" = [-1.0, -3.0, -5.0, -7.0, -10.0, -12.0]

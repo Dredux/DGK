@@ -1,0 +1,104 @@
+# Whether the thirst system is enabled.
+"Thirst Enabled" = true
+# If enabled, players will take damage from the complete dehydration.
+"Dangerous Dehydration" = true
+# If enabled, each time the player receives a thirst effect, its duration will be added to the thirst effect duration if already on the player.
+"Cumulative Thirst Effect Duration" = true
+# Scaling of the damages dealt when completely dehydrated. Each tick damage will be increased by this value.
+# Default: 0.3
+# Range: 0.0 ~ 1000.0
+"Dehydration Damage Scaling" = 0.3
+# How much thirst exhaustion will be added every 50 ticks when the player suffers from non amplified Thirst Effect.
+# The player will suffer Thirst Effect from dirty water for example.
+# Default: 0.25
+# Range: 0.0 ~ 1000.0
+"Thirst Effect Modifier" = 0.25
+
+[exhaustion]
+	# Hydration exhausted every 10 ticks.
+	# Default: 0.03
+	# Range: 0.0 ~ 1000.0
+	"Base Hydration Exhaustion" = 0.03
+	# Hydration exhausted when sprinting, replacing the base hydration exhausted.
+	# Default: 0.1
+	# Range: 0.0 ~ 1000.0
+	"Sprinting Hydration Exhaustion" = 0.1
+	# Hydration exhausted on every jump.
+	# Default: 0.15
+	# Range: 0.0 ~ 1000.0
+	"On Jump Hydration Exhaustion" = 0.15
+	# Hydration exhausted on every block break.
+	# Default: 0.07
+	# Range: 0.0 ~ 1000.0
+	"On Block Break Hydration Exhaustion" = 0.07
+	# Hydration exhausted on every attack.
+	# Default: 0.3
+	# Range: 0.0 ~ 1000.0
+	"On Attack Hydration Exhaustion" = 0.3
+
+[canteen]
+	# If enabled, the player can water himself by using the canteen while crouching.
+	# This will increase the player wetness and remove fire.
+	"Self Watering Canteen Enabled" = true
+	# If Self Watering Canteen and Wetness are enabled, defines how much wetness is added to the player.
+	# Set this value to 0 to have no wetness added. By default, the maximum wetness is 400.
+	# Default: 400
+	# Range: 0 ~ 10000
+	"Self Watering Canteen Wetness" = 400
+	# Capacity of the canteen used to store water.
+	# Default: 10
+	# Range: 0 ~ 1000
+	"Canteen Capacity" = 10
+	# Capacity of the large canteen used to store water.
+	# Default: 20
+	# Range: 0 ~ 1000
+	"Large Canteen Capacity" = 20
+	# Allow override of purified water stored in canteen with normal water.
+	"Allow Override Purified Water" = true
+
+# Allows drinking from lava. Can be used as bauble.
+[nether_chalice]
+	# Amount of hydration recovered when drinking from lava.
+	# Default: 6
+	# Range: 0 ~ 20
+	"Lava Hydration" = 6
+	# Amount of saturation recovered when drinking from lava.
+	# Default: 4.0
+	# Range: 0.0 ~ 20.0
+	"Lava Saturation" = 4.0
+
+[juices]
+	# Whether the player retrieves a glass bottle after drinking a juice.
+	"Glass Bottle Loot After Drinking A Juice" = true
+
+		# Temperature won't increase while on fire
+		# Immune to wetness
+		# Can drink lava
+		[integration.origins.blazeborn]
+			# Amount of hydration recovered when drinking from lava.
+			# Default: 3
+			# Range: 0 ~ 20
+			"Lava Hydration For Blazeborn" = 3
+			# Amount of saturation recovered when drinking from lava.
+			# Default: 1.0
+			# Range: 0.0 ~ 20.0
+			"Lava Saturation For Blazeborn" = 1.0
+
+		# Thirst depletes slightly faster
+		[integration.origins.shulk]
+			# Amount of thirst exhaustion added every 20 ticks.
+			# Default: 0.1
+			# Range: 0.0 ~ 1000.0
+			"Extra Thirst Exhaustion For Shulk" = 0.1
+
+		# Thirst depletes slightly faster
+		[integration.origins.phantom]
+			# Amount of thirst exhaustion added every 20 ticks.
+			# Default: 0.1
+			# Range: 0.0 ~ 1000.0
+			"Extra Thirst Exhaustion For Phantom" = 0.1
+
+	[integration.vampirism]
+		# If Vampirism is installed and if thirst enabled while being a vampire, keep the thirst system in addition to the vampiric one.
+		# If disabled, the thirst system will be disabled for vampires.
+		"Thirst Enabled If Vampire" = false
