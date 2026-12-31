@@ -20,7 +20,10 @@ const { current } = Astro.props;
   </div>
 
   <div class="editions-grid">
-    <article class:list={['edition-card', current === 'netherite' && 'edition-card--current']}>
+    <article
+      class:list={['edition-card', current === 'netherite' && 'edition-card--current']}
+      data-edition="netherite"
+    >
       <div class="edition-card__top">
         <span class="edition-badge edition-badge--netherite">
           {current === 'netherite' ? 'Estás aquí · Fantasía' : 'Fantasía · RPG'}
@@ -43,7 +46,10 @@ const { current } = Astro.props;
       )}
     </article>
 
-    <article class:list={['edition-card', current === 'iron' && 'edition-card--current']}>
+    <article
+      class:list={['edition-card', current === 'iron' && 'edition-card--current']}
+      data-edition="iron"
+    >
       <div class="edition-card__top">
         <span class="edition-badge edition-badge--iron">
           {current === 'iron' ? 'Estás aquí · Hardcore' : 'Hardcore · Apocalipsis'}
@@ -66,7 +72,10 @@ const { current } = Astro.props;
       )}
     </article>
 
-    <article class:list={['edition-card', current === 'emerald' && 'edition-card--current']}>
+    <article
+      class:list={['edition-card', current === 'emerald' && 'edition-card--current']}
+      data-edition="emerald"
+    >
       <div class="edition-card__top">
         <span class="edition-badge edition-badge--emerald">
           {current === 'emerald' ? 'Estás aquí · Clásico' : 'Clásico · Vanilla+'}

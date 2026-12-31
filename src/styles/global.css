@@ -1601,14 +1601,14 @@ img {
   gap: 12px;
   padding: 26px;
   border: 1px solid var(--border);
-  background: var(--bg-card);
+  background: var(--bg-card-solid);
   box-shadow: var(--shadow-sm);
 }
 
 .edition-card--current {
   border-color: var(--border-strong);
   box-shadow: var(--shadow-glow);
-  background: linear-gradient(180deg, var(--accent-soft) 0%, var(--bg-card) 48%);
+  background: linear-gradient(180deg, var(--accent-soft) 0%, var(--bg-card-solid) 48%);
 }
 
 .edition-card__top {
@@ -1629,9 +1629,9 @@ img {
 }
 
 .edition-badge--netherite {
-  color: var(--accent-bright);
-  border-color: var(--border-strong);
-  background: var(--accent-soft);
+  color: #c084fc;
+  border-color: rgba(192, 132, 252, 0.38);
+  background: rgba(168, 85, 247, 0.14);
 }
 
 .edition-badge--iron {
