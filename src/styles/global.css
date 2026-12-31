@@ -1611,6 +1611,10 @@ img {
   background: linear-gradient(180deg, var(--accent-soft) 0%, var(--bg-card-solid) 48%);
 }
 
+.edition-card[data-edition="iron"]:not(.edition-card--current) {
+  background: linear-gradient(180deg, rgba(220, 38, 38, 0.09) 0%, var(--bg-card-solid) 52%);
+}
+
 .edition-card__top {
   display: flex;
   flex-direction: column;
