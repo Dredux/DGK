@@ -1,5 +1,12 @@
 [
   {
+    "id": "N-27.1.1",
+    "edition": "netherite",
+    "title": "Hotfix N-27.1.1 — Rollback de compatibilidad de Book of Dragons 1.4.2",
+    "date": "2027-01-01",
+    "file": "netherite/2027-01-01-N-27.1.1-patchNotes.md"
+  },
+  {
     "id": "N-27.1.0",
     "edition": "netherite",
     "title": "Notas del parche N-27.1.0 — Lanzamiento de Año Nuevo",
