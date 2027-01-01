@@ -1,5 +1,12 @@
 [
   {
+    "id": "I-27.1.1",
+    "edition": "iron",
+    "title": "Notas del parche I-27.1.1 — TACZ Turrets y ajustes de Iron",
+    "date": "2027-01-01",
+    "file": "iron/2027-01-01-I-27.1.1-patchNotes.md"
+  },
+  {
     "id": "N-27.1.1",
     "edition": "netherite",
     "title": "Hotfix N-27.1.1 — Rollback de compatibilidad de Book of Dragons 1.4.2",
