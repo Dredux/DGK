@@ -1,5 +1,12 @@
 [
   {
+    "id": "N-27.1.2",
+    "edition": "netherite",
+    "title": "Notas del parche N-27.1.2 — Nuevas clases RPG: Bard, Forcemaster y Witcher",
+    "date": "2027-01-01",
+    "file": "netherite/2027-01-01-N-27.1.2-patchNotes.md"
+  },
+  {
     "id": "I-27.1.1",
     "edition": "iron",
     "title": "Notas del parche I-27.1.1 — TACZ Turrets y ajustes de Iron",
